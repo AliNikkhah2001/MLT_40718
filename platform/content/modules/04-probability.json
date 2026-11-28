@@ -1,0 +1,65 @@
+{
+  "id": "04-probability",
+  "title": "04 · Probability spaces & expectation",
+  "order": 4,
+  "slides": [
+    {
+      "id": "prob-space",
+      "title": "Probability space $(\\Omega,\\mathcal{F},\\mathbb{P})$",
+      "html": "\n<p>$\\Omega$ = outcomes · $\\mathcal{F}$ = allowed events · $\\mathbb{P}$ = scores in $[0,1]$.</p>\n<div class=\"box thm\"><span class=\"label\">Axioms</span>\n$\\mathbb{P}(\\Omega)=1$, and for pairwise disjoint $A_n$,\n$$\\mathbb{P}\\Big(\\bigcup_n A_n\\Big)=\\sum_n\\mathbb{P}(A_n).$$\nCountable additivity is essential for continuity of $\\mathbb{P}$ and Borel–Cantelli.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 2"
+        },
+        {
+          "type": "video",
+          "id": "mit-ocw-prob",
+          "label": "MIT 6.041 intro"
+        }
+      ]
+    },
+    {
+      "id": "expectation-variance",
+      "title": "Expectation, variance, indicators",
+      "html": "\n<ul>\n<li>Linearity always: $\\mathbb{E}[aX+bY]=a\\mathbb{E}X+b\\mathbb{E}Y$ (no independence needed).</li>\n<li>$\\mathrm{Var}(X)=\\mathbb{E}(X-\\mathbb{E}X)^2$.</li>\n<li>Indicators: $\\mathbb{E}1_A=\\mathbb{P}(A)$; empirical averages are indicator averages.</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">HW1 use</span>\nEmpirical CDF at fixed $t$ is the mean of Bern$(F(t))$ bits.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 2–3"
+        }
+      ]
+    },
+    {
+      "id": "mgf-intuition",
+      "title": "Moment generating functions (why Chernoff works)",
+      "kicker": "The MGF turns a hard tail into a calculus problem.",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Definition</span>\n$M_X(s)=\\mathbb{E}[e^{sX}]$ for $s$ in a neighborhood of $0$.\n</div>\n<ol>\n<li>Markov on $e^{sX}$: $\\mathbb{P}(X\\ge t)=\\mathbb{P}(e^{sX}\\ge e^{st})\\le e^{-st}M_X(s)$.</li>\n<li>Optimize over $s&gt;0$ (Chernoff method).</li>\n<li>Independence: $M_{X+Y}(s)=M_X(s)M_Y(s)$ — products become sums in the exponent.</li>\n</ol>\n<p class=\"kicker\">Hoeffding’s lemma bounds $M_X(s)$ for bounded centered $X$ by a Gaussian-like $e^{s^2\\sigma^2/2}$.</p>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Chernoff / MGF"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4"
+        }
+      ]
+    },
+    {
+      "id": "independence-iid",
+      "title": "Independence and i.i.d. samples",
+      "html": "\n<p>Independence lets MGFs multiply — the algebraic heart of Hoeffding.\ni.i.d. = independent and identically distributed; write $S\\sim P^n$ for a sample.</p>\n<p class=\"kicker\">Majority amplification and McDiarmid both fail without an independence structure.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 2"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Hoeffding proof"
+        }
+      ]
+    }
+  ]
+}

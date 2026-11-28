@@ -1,0 +1,49 @@
+{
+  "id": "05-convergence",
+  "title": "05 · Modes of convergence & Borel–Cantelli",
+  "order": 5,
+  "slides": [
+    {
+      "id": "modes",
+      "title": "In probability vs almost sure",
+      "html": "\n<ul>\n<li><em>In probability:</em> $\\mathbb{P}(|Y_n-Y|\\ge\\varepsilon)\\to 0$ for every $\\varepsilon&gt;0$.</li>\n<li><em>Almost sure:</em> $\\mathbb{P}(Y_n\\to Y)=1$.</li>\n</ul>\n<p>a.s. ⇒ in probability. Upgrade tool: if $\\sum_n\\mathbb{P}(|Y_n-Y|\\ge\\varepsilon)&lt;\\infty$, Borel–Cantelli I gives a.s. convergence.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 2 ladder"
+        },
+        {
+          "type": "video",
+          "id": "statquest-lln",
+          "label": "LLN intuition"
+        }
+      ]
+    },
+    {
+      "id": "limsup",
+      "title": "$\\limsup$ of events = infinitely often",
+      "html": "\n<p>$$\\limsup_n A_n=\\bigcap_k\\bigcup_{n\\ge k}A_n.$$</p>\n<p>Membership means: no matter how large $k$ is, some later $A_n$ still occurs.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 2"
+        }
+      ]
+    },
+    {
+      "id": "bci",
+      "title": "Borel–Cantelli lemma I",
+      "html": "\n<div class=\"box thm\"><span class=\"label\">Theorem</span>\n$$\\sum_n\\mathbb{P}(A_n)&lt;\\infty \\implies \\mathbb{P}(\\limsup_n A_n)=0.$$\nNo independence required.\n</div>\n<ol>\n<li>$B_k=\\bigcup_{n\\ge k}A_n\\downarrow\\limsup A_n$</li>\n<li>$\\mathbb{P}(B_k)\\le\\sum_{n\\ge k}\\mathbb{P}(A_n)\\to 0$</li>\n<li>Continuity of $\\mathbb{P}$ ⇒ done</li>\n</ol>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson pp. 18–20"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri App. C"
+        }
+      ]
+    }
+  ]
+}

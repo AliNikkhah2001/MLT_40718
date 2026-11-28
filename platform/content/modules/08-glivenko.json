@@ -1,0 +1,56 @@
+{
+  "id": "08-glivenko",
+  "title": "08 · Empirical CDF & Glivenko–Cantelli",
+  "order": 8,
+  "slides": [
+    {
+      "id": "ecdf",
+      "title": "Empirical distribution function",
+      "html": "\n<p>$$\\widehat F_n(t)=\\frac1n\\sum_i 1_{\\{X_i\\le t\\}},\\quad \\mathbb{E}=F(t),\\ \\mathrm{Var}=F(1-F)/n.$$</p>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"ecdf\" width=\"640\" height=\"260\"></canvas>\n<figcaption>True $F$ (gray) vs staircase $\\widehat F_n$ (blue).</figcaption>\n</figure>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 6"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT GC exercise"
+        }
+      ]
+    },
+    {
+      "id": "why-monotone",
+      "title": "Why monotonicity saves you",
+      "html": "\n<p>An arbitrary function class can be huge; CDFs are <em>monotone</em>.\nControl a finite increasing grid $t_1&lt;\\cdots&lt;t_m$ of quantiles, then interpolate:</p>\n$$|\\widehat F(t)-F(t)|\\le \\max_j|\\widehat F(t_j)-F(t_j)| + \\tfrac1m.$$\n<p>Choose $m$ large enough that the additive $1/m$ is &lt; $\\varepsilon/2$, then bound the grid with Hoeffding + union.</p>\n<div class=\"box ok\"><span class=\"label\">Transferable idea</span>\nWhenever a class has a monotone / Lipschitz structure, discretize, bound finitely many points, lift.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 6"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT PS1"
+        }
+      ]
+    },
+    {
+      "id": "gc-proof",
+      "title": "Glivenko–Cantelli proof architecture",
+      "html": "\n<ol>\n<li>Pointwise a.s. at each $t$ (Hoeffding + BC)</li>\n<li>Quantile grid of size $m$</li>\n<li>Monotonicity: $\\sup$ error $\\le 1/m+$ grid errors</li>\n<li>Union bound → $4(m-1)e^{-2n\\varepsilon^2}$</li>\n<li>$m=n$ + BC I ⇒ uniform a.s. convergence</li>\n</ol>\n<div class=\"box thm\"><span class=\"label\">Theorem</span>\n$\\sup_t|\\widehat F_n(t)-F(t)|\\xrightarrow{a.s.}0$.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 6"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri / threshold class"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MLT · Interactive Theory Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<link rel="stylesheet" href="assets/css/deck.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/deck.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>Contents</h1>
+    <p class="course" id="course-title">Machine Learning Theory</p>
+    <nav id="toc" aria-label="Table of contents"></nav>
+  </aside>
+  <main class="stage" aria-live="polite"></main>
+  <div class="controls">
+    <button type="button" id="btn-toc" title="Toggle TOC (T)">TOC</button>
+    <button type="button" id="btn-prev" title="Previous (←)">Prev</button>
+    <div class="progress" id="progress"></div>
+    <button type="button" id="btn-next" title="Next (→ / Space)">Next</button>
+    <button type="button" id="btn-fs" title="Fullscreen (F)">Full</button>
+  </div>
+</div>
+</body>
+</html>

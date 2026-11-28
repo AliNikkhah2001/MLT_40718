@@ -1,0 +1,70 @@
+{
+  "id": "03-convex",
+  "title": "03 · Convex optimization (preview)",
+  "order": 3,
+  "slides": [
+    {
+      "id": "convex-sets-fns",
+      "title": "Convex sets and convex functions",
+      "kicker": "Not required to finish HW1 proofs, but central to the course’s algorithmic side and UML Ch. 12–14.",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Definitions</span>\nA set $C$ is convex if $x,y\\in C\\Rightarrow tx+(1-t)y\\in C$ for $t\\in[0,1]$.\nA function $f$ is convex if its epigraph is convex, equivalently\n$f(tx+(1-t)y)\\le t f(x)+(1-t)f(y)$.\n</div>\n<ul>\n<li>Local minima of convex $f$ are global.</li>\n<li>ERM with convex losses over convex hypothesis sets is a convex program.</li>\n<li>Gradient / projected gradient methods apply under mild smoothness.</li>\n</ul>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "boyd-convex",
+          "label": "Boyd EE364a"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML Ch. 12–14"
+        }
+      ]
+    },
+    {
+      "id": "gradients",
+      "title": "Gradients, subgradients, first-order methods",
+      "html": "\n<ul>\n<li>Differentiable convex $f$: $f(y)\\ge f(x)+\\langle\\nabla f(x), y-x\\rangle$.</li>\n<li>Nondifferentiable: use a <em>subgradient</em> $g$ with the same inequality.</li>\n<li>Projected gradient: $x\\leftarrow\\Pi_C(x-\\eta\\nabla f(x))$ keeps iterates in a convex set $C$.</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">Course split</span>\nPart 1 HW1 asks for <em>statistical</em> guarantees (concentration). Convexity explains when\nERM is computable — UML Ch. 12–14 / Boyd EE364a.\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "boyd-convex",
+          "label": "Boyd EE364a"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML convex chapters"
+        }
+      ]
+    },
+    {
+      "id": "convex-vs-concentration",
+      "title": "Where convexity meets concentration",
+      "html": "\n<p>Theory often splits:</p>\n<ol>\n<li><strong>Statistics / generalization:</strong> concentration &amp; uniform convergence (this deck’s core).</li>\n<li><strong>Optimization:</strong> computing an ERM or regularized ERM efficiently (convexity helps).</li>\n</ol>\n<p>HW1 lives almost entirely in (1). Keep (2) as the bridge to later lectures.</p>\n",
+      "refs": [
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML (library)"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML convex ch."
+        }
+      ]
+    },
+    {
+      "id": "regularized-erm",
+      "title": "Regularized ERM (preview)",
+      "html": "\n<p>Often one solves $\\min_h \\widehat R_n(h)+\\lambda\\Omega(h)$ with convex $\\Omega$ (e.g. $\\|w\\|_2^2$).\nRegularization can make the optimum unique and improve generalization; the analysis later uses\nRademacher / stability arguments.</p>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    }
+  ]
+}

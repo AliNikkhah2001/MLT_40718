@@ -1,0 +1,102 @@
+{
+  "id": "06-concentration",
+  "title": "06 · Concentration inequalities",
+  "order": 6,
+  "slides": [
+    {
+      "id": "markov-chebyshev",
+      "title": "Markov → Chebyshev",
+      "html": "\n<p>Markov: $X\\ge 0\\Rightarrow\\mathbb{P}(X\\ge t)\\le\\mathbb{E}X/t$.</p>\n<p>Chebyshev: $\\mathbb{P}(|X-\\mathbb{E}X|\\ge t)\\le\\mathrm{Var}(X)/t^2$.</p>\n<div class=\"box ok\"><span class=\"label\">MoM block</span>\nBlock mean variance $\\sigma^2/m$; at $t=2\\sigma/\\sqrt{m}$ get probability $\\le 1/4$.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Intro notes §3"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4"
+        }
+      ]
+    },
+    {
+      "id": "union-bound",
+      "title": "Union bound — the workhorse of finite classes",
+      "html": "\n<p>$$\\mathbb{P}\\Big(\\bigcup_{i=1}^m A_i\\Big)\\le\\sum_{i=1}^m\\mathbb{P}(A_i).$$</p>\n<ul>\n<li>Finite $\\mathcal{H}$: replace $\\delta$ by $\\delta/|\\mathcal{H}|$ ⇒ $+\\log|\\mathcal{H}|$ in sample size.</li>\n<li>GC grid of size $m$: factor $m$ in front of $e^{-2n\\varepsilon^2}$.</li>\n<li>ER balanced cuts: $\\le 2^n$ events — need exponential rate with $n^2$ in the exponent.</li>\n</ul>\n<p class=\"kicker\">Loose but transparent. Sharper tools (chaining, VC) come in Part 2.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 5"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "type": "video",
+          "id": "mit-ocw-chernoff",
+          "label": "Chernoff (MIT)"
+        }
+      ]
+    },
+    {
+      "id": "chernoff-ladder",
+      "title": "The concentration ladder (intuition map)",
+      "html": "\n<div class=\"two-col\">\n<div>\n<ol>\n<li><strong>Markov</strong> — nonnegative only, slow $1/t$</li>\n<li><strong>Chebyshev</strong> — uses variance, $1/t^2$</li>\n<li><strong>Chernoff / Hoeffding</strong> — exponential tails</li>\n<li><strong>McDiarmid</strong> — functions of many independent bits</li>\n</ol>\n</div>\n<div>\n<div class=\"box ok\"><span class=\"label\">When to use which</span>\n<ul>\n<li>Only mean known → Markov</li>\n<li>Finite variance, no bounds → Chebyshev / MoM</li>\n<li>Bounded independent summands → Hoeffding</li>\n<li>$f$ with small sensitivity → McDiarmid</li>\n</ul>\n</div>\n</div>\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Full notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4"
+        }
+      ]
+    },
+    {
+      "id": "hoeffding",
+      "title": "Chernoff method & Hoeffding",
+      "html": "\n<p>Independent bounded $X_i\\in[a_i,b_i]$:\n$$\\mathbb{P}(|S-\\mathbb{E}S|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum(b_i-a_i)^2}\\Big).$$</p>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"hoeffding-vs-chebyshev\" width=\"640\" height=\"260\"></canvas>\n<figcaption>Same $\\varepsilon=0.1$: Hoeffding tails drop exponentially in $n$; Chebyshev only like $1/n$.</figcaption>\n</figure>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Full Hoeffding proof"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri App. D"
+        }
+      ]
+    },
+    {
+      "id": "mcdiarmid",
+      "title": "McDiarmid bounded differences",
+      "html": "\n<p>If changing coordinate $i$ of independent inputs changes $f$ by at most $c_i$, then\n$$\\mathbb{P}(|f-\\mathbb{E}f|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum c_i^2}\\Big).$$</p>\n<ul>\n<li>Empirical CDF: $c_i=1/n$</li>\n<li>Chromatic number via vertex exposure: $c_i=1$</li>\n<li>Peak count: $c_i=3$</li>\n</ul>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "McDiarmid section"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4"
+        }
+      ]
+    },
+    {
+      "id": "invert",
+      "title": "Inverting a tail → sample complexity",
+      "html": "\n<p>From $2e^{-2n\\varepsilon^2}\\le\\delta$ deduce\n$\\varepsilon\\ge\\sqrt{\\log(2/\\delta)/(2n)}$, or solve for $n$.</p>\n<p>Same pattern for majority vote: $N\\ge\\frac1{2\\gamma^2}\\log\\frac1\\varepsilon$.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 4 invert"
+        }
+      ]
+    }
+  ]
+}

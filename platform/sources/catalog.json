@@ -1,0 +1,199 @@
+{
+  "note": "Commercial textbooks are cited and linked, not redistributed. Open notes are stored under sources/open/.",
+  "course": {
+    "id": "MLT_40718",
+    "title": "Machine Learning Theory",
+    "instructor": "Dr. Najafi",
+    "term": "Fall 1405 / 2026"
+  },
+  "sources": [
+    {
+      "id": "najafi-part1",
+      "title": "Part 1 lesson notes \u2014 From random data to uniform convergence",
+      "authors": "Najafi / course notes",
+      "type": "course",
+      "local": "open/najafi-part1-lesson.pdf",
+      "url": null,
+      "chapters": {
+        "probability": "Ch. 2",
+        "estimation": "Ch. 3",
+        "concentration": "Ch. 4",
+        "uniform": "Ch. 5",
+        "glivenko": "Ch. 6",
+        "error-decomp": "Ch. 7",
+        "rademacher": "Ch. 8"
+      }
+    },
+    {
+      "id": "mohri-fml",
+      "title": "Foundations of Machine Learning (2nd ed.)",
+      "authors": "Mohri, Rostamizadeh, Talwalkar",
+      "type": "textbook",
+      "local": null,
+      "url": "https://mitpress.mit.edu/9780262039406/foundations-of-machine-learning/",
+      "chapters": {
+        "framework": "Ch. 2",
+        "concentration": "App. D",
+        "rademacher": "Ch. 3"
+      },
+      "note": "Primary course textbook \u2014 obtain via library / MIT Press."
+    },
+    {
+      "id": "shalev-uml",
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "authors": "Shalev-Shwartz, Ben-David",
+      "type": "textbook-open",
+      "local": "open/shalev-shwartz-uml.pdf",
+      "url": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/",
+      "chapters": {
+        "pac": "Ch. 2\u20134",
+        "uniform": "Ch. 4\u20136",
+        "convex": "Ch. 12\u201314"
+      }
+    },
+    {
+      "id": "wainwright-hds",
+      "title": "High-Dimensional Statistics: A Non-Asymptotic Viewpoint",
+      "authors": "Wainwright",
+      "type": "textbook",
+      "local": null,
+      "url": "https://www.cambridge.org/core/books/highdimensional-statistics/8A78288376F7F42C699ED705B3379FFD",
+      "chapters": {
+        "concentration": "Ch. 2",
+        "rademacher": "Ch. 4 / Ch. 26 (notes map)"
+      },
+      "note": "Cited in course study map as \u0647\u0627\u06cc\u06a9\u2013\u0631\u0627\u06af\u06cc\u0646\u0633\u06a9\u06cc / Wainwright."
+    },
+    {
+      "id": "concentration-intro",
+      "title": "Introduction to Concentration Inequalities",
+      "authors": "Abhishek, Maheshwari, Gujar",
+      "type": "arxiv",
+      "local": "open/concentration-abhishek-2019.pdf",
+      "url": "https://arxiv.org/abs/1910.02884",
+      "topics": [
+        "markov",
+        "chebyshev",
+        "chernoff",
+        "hoeffding",
+        "mcdiarmid"
+      ]
+    },
+    {
+      "id": "lerasle-mom",
+      "title": "Selected topics on robust statistical learning theory",
+      "authors": "Lerasle",
+      "type": "arxiv",
+      "local": "open/lerasle-robust-learning-2019.pdf",
+      "url": "https://arxiv.org/abs/1908.10761",
+      "topics": [
+        "median-of-means",
+        "concentration"
+      ]
+    },
+    {
+      "id": "mit-18657-ps1",
+      "title": "MIT 18.657 Mathematics of ML \u2014 Problem Set 1",
+      "authors": "Rigollet",
+      "type": "ocw",
+      "local": "open/mit-18657-ps1.pdf",
+      "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/",
+      "topics": [
+        "glivenko-cantelli",
+        "empirical-cdf"
+      ]
+    },
+    {
+      "id": "hw1-theory-guide",
+      "title": "HW1 interactive theory guide (Q&A with solutions)",
+      "authors": "course study pack",
+      "type": "local-html",
+      "local": null,
+      "url": "../Homeworks/HW1/study/hw1-theory-guide.html",
+      "note": "Open while deck is served from course root (scripts/serve.sh)."
+    },
+    {
+      "id": "vershynin-hdp",
+      "title": "High-Dimensional Probability (draft / book site)",
+      "authors": "Vershynin",
+      "type": "textbook-open",
+      "local": null,
+      "url": "https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html",
+      "topics": [
+        "concentration",
+        "subgaussian",
+        "random-matrices"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "3b1b-essence-calc",
+      "title": "Essence of calculus",
+      "channel": "3Blue1Brown",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+      "topics": [
+        "calculus",
+        "derivatives",
+        "integrals"
+      ]
+    },
+    {
+      "id": "3b1b-essence-la",
+      "title": "Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+      "topics": [
+        "linear-algebra",
+        "matrices"
+      ]
+    },
+    {
+      "id": "statquest-lln",
+      "title": "The law of large numbers",
+      "channel": "StatQuest",
+      "url": "https://www.youtube.com/watch?v=yCntfHKCFMA",
+      "topics": [
+        "lln",
+        "probability"
+      ]
+    },
+    {
+      "id": "mit-ocw-prob",
+      "title": "MIT 6.041 Probabilistic Systems \u2014 Lecture 1",
+      "channel": "MIT OpenCourseWare",
+      "url": "https://www.youtube.com/watch?v=j9WZyLZCBzs",
+      "topics": [
+        "probability-space"
+      ]
+    },
+    {
+      "id": "boyd-convex",
+      "title": "Convex Optimization I (Stanford EE364a)",
+      "channel": "Stanford / Boyd",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMJqBxm4kKH6PXll3vmJ8xc",
+      "topics": [
+        "convex-optimization"
+      ]
+    },
+    {
+      "id": "statquest-central-limit",
+      "title": "Central Limit Theorem",
+      "channel": "StatQuest",
+      "url": "https://www.youtube.com/watch?v=YAlJXsXXvsA",
+      "topics": [
+        "clt"
+      ]
+    },
+    {
+      "id": "mit-ocw-chernoff",
+      "title": "Chernoff bounds (MIT 6.042)",
+      "channel": "MIT OCW",
+      "url": "https://www.youtube.com/watch?v=AEquW16n9C8",
+      "topics": [
+        "chernoff",
+        "concentration"
+      ]
+    }
+  ]
+}

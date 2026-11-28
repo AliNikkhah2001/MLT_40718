@@ -1,0 +1,67 @@
+{
+  "id": "02-linalg",
+  "title": "02 · Linear algebra prerequisites",
+  "order": 2,
+  "slides": [
+    {
+      "id": "vectors-norms",
+      "title": "Vectors, inner products, norms",
+      "kicker": "Part 1 of MLT is mostly scalar concentration; norms appear more in Part 2 / Rademacher.",
+      "html": "\n<ul>\n<li>Vector $x\\in\\mathbb{R}^d$, inner product $\\langle x,y\\rangle=\\sum_i x_i y_i$</li>\n<li>Euclidean norm $\\|x\\|_2=\\sqrt{\\langle x,x\\rangle}$</li>\n<li>Lipschitz: $|f(x)-f(y)|\\le L\\|x-y\\|$ — the continuous analogue of bounded differences</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">For HW1</span>\nYou mainly need: summing coordinates, independence across coordinates, and\n“changing one coordinate moves $f$ by at most $c_i$” (McDiarmid).\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-la",
+          "label": "3Blue1Brown linear algebra"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML appendices"
+        }
+      ]
+    },
+    {
+      "id": "matrices-light",
+      "title": "Matrices (light touch)",
+      "html": "\n<p>Matrix–vector products and PSD quadratic forms show up in convex ERM and later high-dimensional statistics.\nFor HW1 coloring / cuts, think combinatorial matrices (adjacency) only as intuition.</p>\n<p class=\"kicker\">If a slide later says “Lipschitz in Euclidean norm,” translate to:\nsmall input move ⇒ small output move — same spirit as McDiarmid’s $c_i$.</p>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-la",
+          "label": "Essence of linear algebra"
+        }
+      ]
+    },
+    {
+      "id": "lipschitz-mcdiarmid",
+      "title": "Lipschitz ↔ bounded differences",
+      "html": "\n<p>Continuous world: $|f(x)-f(y)|\\le L\\|x-y\\|$.</p>\n<p>Discrete sample world (McDiarmid): change one coordinate $x_i$ by any amount in its range,\nand $f$ moves by at most $c_i$. Then\n$$\\mathbb{P}(|f-\\mathbb{E}f|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum_i c_i^2}\\Big).$$</p>\n<div class=\"box def\"><span class=\"label\">Dictionary</span>\n<ul>\n<li>$\\widehat F_n$: one sample flip changes the average by $1/n$ ⇒ $c_i=1/n$</li>\n<li>Chromatic number under vertex exposure: $c_i\\le 1$</li>\n<li>Peak indicators: one $X_i$ touches three triples ⇒ $c_i=3$</li>\n</ul>\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "McDiarmid"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-la",
+          "label": "Norms intuition"
+        }
+      ]
+    },
+    {
+      "id": "adjacency-cuts",
+      "title": "Adjacency / cut view of graphs",
+      "html": "\n<p>An undirected graph on $n$ vertices can be stored as a symmetric $0/1$ adjacency matrix $A$.\nA cut $(S,S^c)$ looks at the sum of possible cross-edges\n$\\sum_{i\\in S,\\,j\\notin S} A_{ij}$.</p>\n<p>In $G(n,p)$ those $A_{ij}$ are i.i.d. Bernoullis — so cut densities are empirical means,\nand Hoeffding applies with $m=|S|(n-|S|)$ trials.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "HW cut problems"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 guide"
+        }
+      ]
+    }
+  ]
+}

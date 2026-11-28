@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MLT HW1 · Theory Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<link rel="stylesheet" href="assets/hw-guide.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}
+  ], throwOnError:false});"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>Machine Learning Theory · Homework 1</h1>
+  <div class="meta">
+    Sharif University of Technology · CE · Fall 1405 · Dr.&nbsp;Najafi<br/>
+    Theory sheet · 100 pts + 20 bonus · notes: <code>Content/part1-lesson.pdf</code>
+  </div>
+</header>
+
+<div class="toolbar">
+  <button type="button" id="btn-open-q">Expand questions</button>
+  <button type="button" id="btn-open-a">Expand solutions</button>
+  <button type="button" id="btn-close-all">Collapse all</button>
+</div>
+
+<div class="legend">
+  <div><span class="swatch sw-q"></span>Question (collapsible)</div>
+  <div><span class="swatch sw-a"></span>Solution (collapsible)</div>
+  <div><span class="swatch sw-def"></span>Definition</div>
+  <div><span class="swatch sw-thm"></span>Theorem</div>
+  <div><span class="swatch sw-lem"></span>Lemma / fact</div>
+  <div><span class="swatch sw-ex"></span>Concept / technique</div>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#overview">Overview &amp; prerequisites</a></li>
+    <li><a href="#topics">Topic library</a></li>
+    <li><a href="#p1">Problem 1 — Glivenko–Cantelli</a></li>
+    <li><a href="#p2">Problem 2 — Median of means</a></li>
+    <li><a href="#p3">Problem 3 — Infinite coins</a></li>
+    <li><a href="#p4">Problem 4 — Graph coloring</a></li>
+    <li><a href="#p5">Problem 5 — Peaks (bonus)</a></li>
+    <li><a href="#p6">Problem 6 — Amplification</a></li>
+    <li><a href="#p7">Problem 7 — Balanced cuts</a></li>
+  </ol>
+</nav>
+
+<section id="overview" class="anchor-target">
+  <h2>Overview</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Course spine</h3>
+      <p>Part&nbsp;1 notes build: <em>risk → empirical risk → concentration → uniform convergence → ERM</em>.</p>
+      <p class="muted">Primary text: Mohri, Rostamizadeh, Talwalkar — <em>Foundations of Machine Learning</em>. Study map also cites Shalev-Shwartz &amp; Ben-David and Wainwright.</p>
+    </div>
+    <div class="card">
+      <h3>HW1 drills</h3>
+      <div class="pill-row">
+        <span class="pill">probability spaces</span>
+        <span class="pill">Borel–Cantelli I</span>
+        <span class="pill">Hoeffding / McDiarmid</span>
+        <span class="pill">Glivenko–Cantelli</span>
+        <span class="pill">median of means</span>
+        <span class="pill">pointwise vs uniform</span>
+      </div>
+      <p class="muted" style="margin-top:.6rem">No coding part in <code>MLT_HW1.pdf</code>.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.4rem">Question → topic map</h3>
+  <table class="map">
+    <thead><tr><th>Q</th><th>Theme</th><th>Need</th><th>Lesson</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Empirical CDF → GC</td><td>axioms, continuity, BC I, McDiarmid, discretization</td><td>Ch.&nbsp;2,4–6</td></tr>
+      <tr><td>2</td><td>Median of means</td><td>Chebyshev, Bernoulli, Hoeffding</td><td>Ch.&nbsp;3–4</td></tr>
+      <tr><td>3</td><td>Infinite coins</td><td>pointwise vs uniform</td><td>Ch.&nbsp;2,4–5</td></tr>
+      <tr><td>4</td><td>$\chi(G(n,p))$</td><td>vertex exposure, McDiarmid</td><td>Ch.&nbsp;4</td></tr>
+      <tr><td>5</td><td>Peaks</td><td>bounded differences, BC</td><td>Ch.&nbsp;4–5</td></tr>
+      <tr><td>6</td><td>Majority amplification</td><td>Hoeffding + invert</td><td>Ch.&nbsp;4</td></tr>
+      <tr><td>7</td><td>Cut densities</td><td>union bound, nested BC</td><td>Ch.&nbsp;4–5</td></tr>
+    </tbody>
+  </table>
+
+  <article class="teach ex" style="margin-top:1rem">
+    <header><span class="kind">Prerequisites</span><h3>From the notes’ “before you start”</h3></header>
+    <div class="body">
+      <ul>
+        <li>Calculus: limits, series.</li>
+        <li>Basic probability: events, r.v.s, expectation, independence.</li>
+        <li>$\sigma$-algebras at the level of Ch.&nbsp;2.</li>
+        <li>Helpful for Q4–Q7: chromatic number, cut size.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="topics" class="anchor-target">
+  <h2>Topic library</h2>
+  <p class="muted">Each card is a short tutorial: prerequisites, intuition, building blocks,
+  formal statement, worked example, and a check-yourself prompt. Solution steps link here via
+  <span class="why">why?</span>.</p>
+
+<article class="teach def anchor-target" id="topic-prob-space">
+  <header><span class="kind">Definition</span><h3>Probability space $(\Omega,\mathcal{F},\mathbb{P})$</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Set operations (union, intersection, complement) and the difference between finite and countable collections.
+  No measure theory beyond “a consistent rule that assigns sizes to some sets.”
+</div>
+<h4>Intuition</h4>
+<p>A probability space is the formal stage for a random experiment.
+$\Omega$ is the cast of all possible endings; $\mathcal{F}$ is the menu of yes/no questions about the ending that we are allowed to ask;
+$\mathbb{P}$ scores those answers with numbers in $[0,1]$.</p>
+<p class="intuition-line">If an event is not in $\mathcal{F}$, you are not allowed to assign it a probability.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li><em>Sample space</em> $\Omega$: every conceivable outcome, exactly once.</li>
+  <li><em>$\sigma$-algebra</em> $\mathcal{F}$: contains $\Omega$, closed under complements and countable unions (hence countable intersections).</li>
+  <li><em>Probability</em> $\mathbb{P}$: normalized and <em>countably</em> additive on disjoint events. Finite additivity alone is not enough for Borel–Cantelli or a.s. limits.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$(\Omega,\mathcal{F},\mathbb{P})$ with the $\sigma$-algebra axioms and
+$$\mathbb{P}\Big(\bigcup_{n=1}^\infty A_n\Big)=\sum_{n=1}^\infty\mathbb{P}(A_n)$$
+for pairwise disjoint $A_n\in\mathcal{F}$, together with $\mathbb{P}(\Omega)=1$.</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Coin tosses</span>
+One toss: $\Omega=\{H,T\}$, $\mathcal{F}=2^\Omega$, equal masses $1/2$.<br/>
+Infinite tosses live in $\{0,1\}^{\mathbb{N}}$ with the product $\sigma$-algebra generated by cylinder sets.
+HW1 never needs the construction details — it needs the axioms so later lemmas are legal.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Why can’t we take “all subsets of $[0,1]$” with Lebesgue length as $\mathcal{F}$?
+(Not every subset is measurable.)
+</div>
+<p class="sources">Lesson Ch.&nbsp;2 · Mohri App.&nbsp;C · Shalev App.&nbsp;B</p>
+</div>
+</article>
+
+
+<article class="teach lem anchor-target" id="topic-continuity-P">
+  <header><span class="kind">Lemma</span><h3>Continuity of $\mathbb{P}$ for nested events</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-prob-space">Probability space</a> (especially countable additivity) and nested sequences of sets.
+</div>
+<h4>Intuition</h4>
+<p>If events shrink $B_1\supseteq B_2\supseteq\cdots$, the probability of “still being inside” must settle to the
+probability of the ultimate intersection. Probability cannot jump at infinity.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Peel into disjoint shells $D_k=B_k\setminus B_{k+1}$.</li>
+  <li>Write $B_1$ as the intersection plus all shells (disjoint union).</li>
+  <li>Countable additivity turns the leftover shell mass into a series tail → $0$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>If $B_1\supseteq B_2\supseteq\cdots$, then
+$$\mathbb{P}\Big(\bigcap_{k=1}^\infty B_k\Big)=\lim_{k\to\infty}\mathbb{P}(B_k).$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Shrinking intervals</span>
+On $[0,1]$ with Lebesgue measure, $B_k=(0,1/k)$. Then $\bigcap B_k=\emptyset$ and $\mathbb{P}(B_k)=1/k\to 0$,
+matching the lemma.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Prove continuity from below for increasing $A_k$ by applying the decreasing case to complements.
+</div>
+<p class="sources">Lesson Ch.&nbsp;2 · engine inside Borel–Cantelli</p>
+</div>
+</article>
+
+
+<article class="teach def anchor-target" id="topic-limsup">
+  <header><span class="kind">Definition</span><h3>$\limsup$ of events = “infinitely often”</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-prob-space">Probability space</a>; countable unions/intersections.
+</div>
+<h4>Intuition</h4>
+<p>Think of a timeline of trials with a red tick whenever $A_n$ occurs.
+An outcome lies in $\limsup A_n$ exactly when infinitely many ticks hit it —
+no matter how far you go, another hit still comes.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="10" y="18" font-size="12" font-family="Helvetica,sans-serif" fill="#555">timeline of trials n = 1,2,3,…</text>
+  <line x1="20" y1="70" x2="420" y2="70" stroke="#111"/>
+  <!-- events as ticks that hit -->
+  <g stroke="#6b1d1d" stroke-width="3">
+    <line x1="50" y1="55" x2="50" y2="85"/><line x1="95" y1="55" x2="95" y2="85"/>
+    <line x1="180" y1="55" x2="180" y2="85"/><line x1="260" y1="55" x2="260" y2="85"/>
+    <line x1="340" y1="55" x2="340" y2="85"/><line x1="390" y1="55" x2="390" y2="85"/>
+  </g>
+  <text x="50" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">A₁</text>
+  <text x="95" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">A₂</text>
+  <text x="180" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">A₅</text>
+  <text x="260" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">A₈</text>
+  <text x="340" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">A₁₂</text>
+  <text x="390" y="48" text-anchor="middle" font-size="10" fill="#6b1d1d">…</text>
+  <text x="220" y="118" text-anchor="middle" font-size="12" font-family="Georgia,serif">ω ∈ limsup Aₙ  ⇔  infinitely many ticks hit ω</text>
+</svg>
+<figcaption>$\limsup A_n$ = “$A_n$ happens infinitely often”. BC I says: if $\sum\mathbb{P}(A_n)&lt;\infty$, that set has probability 0.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>$\bigcup_{n\ge k}A_n$ = “at least one hit at or after time $k$”.</li>
+  <li>Intersecting over every horizon $k$ = infinitely often.</li>
+  <li>Equivalently: membership in infinitely many of the sets $A_n$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\limsup_{n\to\infty} A_n=\bigcap_{k=1}^\infty\bigcup_{n=k}^\infty A_n.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Heads i.o.</span>
+Independent fair coins, $A_n=$ “$n$-th toss heads”. Then $\sum\mathbb{P}(A_n)=\infty$, so BC I is silent;
+with independence, BC II says $\mathbb{P}(\limsup A_n)=1$.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Express $\liminf A_n$ (“all but finitely many”) with unions/intersections, and verify $(\limsup A_n)^c=\liminf A_n^c$.
+</div>
+<p class="sources">Lesson Ch.&nbsp;2 · Durrett</p>
+</div>
+</article>
+
+
+<article class="teach thm anchor-target" id="topic-borel-cantelli">
+  <header><span class="kind">Theorem</span><h3>Borel–Cantelli lemma I</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-limsup">$\limsup$ / i.o.</a>,
+  <a href="#topic-union">union bound</a>,
+  <a href="#topic-continuity-P">continuity of $\mathbb{P}$</a>,
+  and tails of convergent series.
+</div>
+<h4>Intuition</h4>
+<p>If the expected number of bad events across all time is finite, then almost surely only finitely many occur.
+Independence is not required — dependence may be arbitrary.</p>
+<p class="intuition-line">Finite expected hits ⇒ almost surely finitely many hits.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Set $B_k=\bigcup_{n\ge k}A_n$, so $B_k\downarrow\limsup A_n$.</li>
+  <li>Union bound: $\mathbb{P}(B_k)\le\sum_{n\ge k}\mathbb{P}(A_n)$.</li>
+  <li>Summability ⇒ tails → $0$ ⇒ $\mathbb{P}(B_k)\to 0$.</li>
+  <li>Continuity from above ⇒ $\mathbb{P}(\bigcap B_k)=0$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\sum_n\mathbb{P}(A_n)<\infty \implies \mathbb{P}(\limsup_n A_n)=0.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Concentration → a.s.</span>
+If $\mathbb{P}(|Y_n-Y|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$, the sum over $n$ converges, so a.s. only finitely many $\varepsilon$-failures occur.
+Doing this for every $\varepsilon=1/m$ yields a.s. convergence — the upgrade used throughout HW1.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Why doesn’t $\mathbb{P}(A_n)=1/n$ trigger BC I? What extra assumption does BC II need?
+</div>
+<p class="sources">Lesson Ch.&nbsp;2 (pp.&nbsp;18–20) · Mohri App.&nbsp;C</p>
+</div>
+</article>
+
+
+<article class="teach def anchor-target" id="topic-modes">
+  <header><span class="kind">Definition</span><h3>Modes of convergence</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Random variables as measurable maps; $\varepsilon$-limits;
+  <a href="#topic-borel-cantelli">Borel–Cantelli I</a> for the upgrade path.
+</div>
+<h4>Intuition</h4>
+<p><em>In probability</em>: for every fixed tolerance $\varepsilon$, the chance of being wrong by $\ge\varepsilon$ fades to $0$.
+<em>Almost sure</em>: on a single probability-$1$ set of worlds, the whole sequence converges — failures happen only finitely often.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convergence ladder">
+  <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker></defs>
+  <rect x="20" y="35" width="100" height="36" fill="#fff" stroke="#111"/>
+  <text x="70" y="57" text-anchor="middle" font-size="13" font-family="Georgia,serif">a.s.</text>
+  <line x1="125" y1="53" x2="165" y2="53" stroke="#333" marker-end="url(#arr)"/>
+  <rect x="170" y="35" width="110" height="36" fill="#fff" stroke="#111"/>
+  <text x="225" y="57" text-anchor="middle" font-size="13" font-family="Georgia,serif">in probability</text>
+  <line x1="285" y1="53" x2="325" y2="53" stroke="#333" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+  <rect x="330" y="35" width="70" height="36" fill="#f7f7f7" stroke="#888"/>
+  <text x="365" y="57" text-anchor="middle" font-size="12" font-family="Georgia,serif">L¹</text>
+  <text x="210" y="98" text-anchor="middle" font-size="11" fill="#555" font-family="Helvetica,sans-serif">solid = always; dashed = needs extra conditions (e.g. BC I)</text>
+</svg>
+<figcaption>Lesson Ch. 2 “convergence ladder”: almost-sure is stronger than in-probability; climbing up needs Borel–Cantelli.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>In probability: $\forall\varepsilon>0:\ \mathbb{P}(|Y_n-Y|\ge\varepsilon)\to 0$.</li>
+  <li>Almost sure: $\mathbb{P}(Y_n\to Y)=1$.</li>
+  <li>Always a.s. $\Rightarrow$ in probability; the converse needs work.</li>
+  <li>Upgrade: if $\sum_n\mathbb{P}(|Y_n-Y|\ge\varepsilon)<\infty$ for each $\varepsilon$, BC I gives a.s. convergence.</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Why Chebyshev is not enough for a.s.</span>
+Chebyshev may give $\mathbb{P}(|\bar X_n-\mu|\ge\varepsilon)\le C/(n\varepsilon^2)$. The sum over $n$ diverges (harmonic),
+so BC I does not apply. HW1 therefore switches to exponential tails before claiming a.s. results.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Recall an example of convergence in probability but not a.s. (e.g. the “moving bump” on $[0,1]$).
+</div>
+<p class="sources">Lesson Ch.&nbsp;2</p>
+</div>
+</article>
+
+
+<article class="teach lem anchor-target" id="topic-chebyshev">
+  <header><span class="kind">Lemma</span><h3>Markov → Chebyshev</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Expectation of nonnegative r.v.s; variance; indicator variables.
+</div>
+<h4>Intuition</h4>
+<p>Markov: a nonnegative random variable cannot put much mass far above its mean — otherwise the mean would be pulled up.
+Chebyshev applies Markov to $(X-\mu)^2$ to get two-sided control from variance alone.</p>
+<p class="intuition-line">Weak bound, weak assumptions — ideal when you refuse boundedness.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Markov: $X\ge 0$ ⇒ $\mathbb{P}(X\ge t)\le\mathbb{E}X/t$, from $X\ge t\,1_{X\ge t}$.</li>
+  <li>Chebyshev: set $X=(Y-\mu)^2$ ⇒ $\mathbb{P}(|Y-\mu|\ge\varepsilon)\le\mathrm{Var}(Y)/\varepsilon^2$.</li>
+  <li>For i.i.d. averages with variance $\sigma^2$, plug in $\mathrm{Var}=\sigma^2/m$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\mathbb{P}(|X-\mathbb{E}X|\ge t)\le\frac{\mathrm{Var}(X)}{t^2}.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">MoM block</span>
+Block mean of $m$ samples: $\mathrm{Var}=\sigma^2/m$. At $t=2\sigma/\sqrt{m}$,
+$\mathbb{P}(|Y-\mu|\ge t)\le 1/4$. So in expectation at most a quarter of blocks are bad — the median can ignore them.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+When is Chebyshev sharp? Why is it too weak alone for a.s. LLNs?
+</div>
+<p class="sources">Lesson Ch.&nbsp;4 · Mohri Lem.&nbsp;D.1–D.2</p>
+</div>
+</article>
+
+
+<article class="teach thm anchor-target" id="topic-hoeffding">
+  <header><span class="kind">Theorem</span><h3>Hoeffding inequality</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Independence; Chernoff method / MGFs at Lesson Ch.&nbsp;4 level; reading exponential tails.
+</div>
+<h4>Intuition</h4>
+<p>If each summand is trapped in a fixed interval, the average cannot misbehave too wildly.
+Hoeffding turns that geometric constraint into a sub-Gaussian tail — exponential in $n\varepsilon^2$ — with no variance needed.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="20" y="22" font-size="12" font-family="Helvetica,sans-serif" fill="#555">average of n bounded variables</text>
+  <!-- bell-ish curve -->
+  <path d="M40,120 C80,120 100,40 160,40 C220,40 240,120 280,120" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+  <line x1="160" y1="35" x2="160" y2="125" stroke="#111" stroke-dasharray="2 2"/>
+  <text x="160" y="140" text-anchor="middle" font-size="12">μ</text>
+  <rect x="210" y="40" width="70" height="80" fill="rgba(107,29,29,0.08)" stroke="#6b1d1d"/>
+  <text x="245" y="30" text-anchor="middle" font-size="11" fill="#6b1d1d">tail ≥ ε</text>
+  <text x="360" y="70" font-size="13" font-family="Georgia,serif">≤ 2e^{−2nε²}</text>
+  <text x="360" y="92" font-size="11" fill="#555" font-family="Helvetica,sans-serif">independent of variance</text>
+</svg>
+<figcaption>Hoeffding: only needs bounds $[a_i,b_i]$, not a variance. Doubling $n$ squares the exponent.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Chernoff: bound $\mathbb{P}(S\ge t)$ via $\mathbb{E}e^{\lambda S}$.</li>
+  <li>Hoeffding’s lemma: a mean-zero r.v. in $[a,b]$ has MGF $\le\exp(\lambda^2(b-a)^2/8)$.</li>
+  <li>Independence multiplies MGFs; optimize $\lambda$; get the quadratic exponent.</li>
+  <li>Two-sided bound: both tails, factor $2$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>Independent $X_i\in[a_i,b_i]$, $S=\sum X_i$:
+$$\mathbb{P}(|S-\mathbb{E}S|\ge t)\le 2\exp\Big(-\frac{2t^2}{\sum_i(b_i-a_i)^2}\Big).$$
+For $[0,1]$ averages: $2e^{-2n\varepsilon^2}$.</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Coin-flip mean</span>
+$\mathbb{P}(|\widehat p_n-1/2|\ge 0.1)\le 2e^{-2n\cdot 0.01}$. Already small at a few hundred samples —
+far sharper than Chebyshev’s $1/(4n\varepsilon^2)$.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Where does independence enter? What fails under mere uncorrelatedness?
+</div>
+<p class="sources">Lesson Ch.&nbsp;4 · Mohri Thm.&nbsp;D.1–D.2 · Boucheron–Lugosi–Massart</p>
+</div>
+</article>
+
+
+<article class="teach lem anchor-target" id="topic-union">
+  <header><span class="kind">Lemma</span><h3>Union bound</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-prob-space">Probability axioms</a> (monotonicity / subadditivity).
+</div>
+<h4>Intuition</h4>
+<p>The chance that <em>something</em> bad happens is at most the sum of the chances of each bad thing,
+even with heavy overlaps. Overcounting is the price of simplicity.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img">
+  <circle cx="130" cy="60" r="38" fill="rgba(26,58,92,.12)" stroke="#1a3a5c"/>
+  <circle cx="170" cy="60" r="38" fill="rgba(26,58,92,.12)" stroke="#1a3a5c"/>
+  <circle cx="210" cy="60" r="38" fill="rgba(26,58,92,.12)" stroke="#1a3a5c"/>
+  <text x="300" y="45" font-size="12" font-family="Georgia,serif">P(∪ Aᵢ) ≤ ∑ P(Aᵢ)</text>
+  <text x="300" y="70" font-size="11" fill="#555" font-family="Helvetica,sans-serif">overlaps counted twice</text>
+  <text x="300" y="90" font-size="11" fill="#555" font-family="Helvetica,sans-serif">→ pay log |H| in sample size</text>
+</svg>
+<figcaption>Finite-class uniform convergence (Lesson Ch. 5): union bound turns one Hoeffding into $|\mathcal{H}|$ many.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Two events: $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)\le\mathbb{P}(A)+\mathbb{P}(B)$.</li>
+  <li>Extend by induction / disjointification.</li>
+  <li>In learning: replace $\delta$ by $\delta/M$ for each of $M$ hypotheses — pay $\log M$ samples.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\mathbb{P}\Big(\bigcup_k A_k\Big)\le\sum_k\mathbb{P}(A_k).$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">GC discretization</span>
+Control $2(m-1)$ grid points each with failure $2e^{-2n\varepsilon^2}$.
+Union bound gives $4(m-1)e^{-2n\varepsilon^2}$ — the Q1(h) constant.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+If $M=2^n$ events each have probability $e^{-cn}$, when is the union bound useful?
+</div>
+<p class="sources">Lesson Ch.&nbsp;5</p>
+</div>
+</article>
+
+
+<article class="teach thm anchor-target" id="topic-mcdiarmid">
+  <header><span class="kind">Theorem</span><h3>McDiarmid's inequality (bounded differences)</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-hoeffding">Hoeffding</a> as the special case f = sum;
+  independent coordinates; Lipschitz thinking ("one input has limited veto power").
+</div>
+<h4>Intuition</h4>
+<p>Many statistics are not sums — ERM risk, chromatic number, peak counts, $\sup_t|\widehat F_n-F|$.
+McDiarmid says: if each coordinate can move the output by at most $c_i$, you still get a Hoeffding-like
+tail with denominator $\sum c_i^2$.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="16" y="20" font-size="12" fill="#555" font-family="Helvetica,sans-serif">f(Z₁,…,Zₙ) with |Δᵢ f| ≤ cᵢ</text>
+  <g font-family="Georgia,serif" font-size="13">
+    <rect x="30" y="45" width="40" height="28" fill="#fff" stroke="#111"/><text x="50" y="63" text-anchor="middle">Z₁</text>
+    <rect x="85" y="45" width="40" height="28" fill="#fff" stroke="#111"/><text x="105" y="63" text-anchor="middle">Z₂</text>
+    <rect x="140" y="45" width="40" height="28" fill="#faf4f4" stroke="#6b1d1d" stroke-width="2"/><text x="160" y="63" text-anchor="middle">Zᵢ</text>
+    <text x="195" y="63">…</text>
+    <rect x="220" y="45" width="40" height="28" fill="#fff" stroke="#111"/><text x="240" y="63" text-anchor="middle">Zₙ</text>
+  </g>
+  <path d="M160,78 L160,95 L300,95 L300,78" fill="none" stroke="#6b1d1d"/>
+  <text x="300" y="112" font-size="12" font-family="Helvetica,sans-serif">change Zᵢ ⇒ f moves ≤ cᵢ</text>
+  <text x="360" y="55" font-size="12" font-family="Georgia,serif">2e^{−2t²/∑cᵢ²}</text>
+</svg>
+<figcaption>McDiarmid = Hoeffding for Lipschitz functions of independent inputs. Same proof idea as bounded martingale differences.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Bounded differences: $|f(z)-f(z^{(i)})|\le c_i$.</li>
+  <li>Reveal coordinates one by one (Doob martingale); each step moves by $\le c_k$.</li>
+  <li>Azuma-Hoeffding on that martingale gives the tail.</li>
+  <li>Sanity check: sums recover classical Hoeffding.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\mathbb{P}(|f(Z)-\mathbb{E}f|\ge t)\le 2\exp\Big(-\frac{2t^2}{\sum_i c_i^2}\Big).$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Two faces in HW1</span>
+Empirical CDF: $c_i=1/n$ gives $2e^{-2n\varepsilon^2}$.<br/>
+Chromatic number: $c_i=1$ gives $2e^{-2t^2/n}$.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+For peaks $P_n$, why $c_i=3$? Match the HW exponent $9n$.
+</div>
+<p class="sources">Lesson Ch.&nbsp;4 · Mohri Thm.&nbsp;D.3 · Wainwright</p>
+</div>
+</article>
+
+
+<article class="teach ex anchor-target" id="topic-pointwise-vs-uniform">
+  <header><span class="kind">Concept</span><h3>Pointwise, simultaneous, and uniform convergence</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-modes">Modes of convergence</a>; quantifiers; countable unions of null sets.
+</div>
+<h4>Intuition</h4>
+<p>Three sentences that sound alike:</p>
+<ol class="build-list">
+  <li><em>Pointwise:</em> fix an index $j$, then let $n\to\infty$.</li>
+  <li><em>Simultaneous over a countable set:</em> still OK (countable union of null sets).</li>
+  <li><em>Uniform:</em> the worst index may depend on $n$ — can fail even when (1)-(2) hold.</li>
+</ol>
+
+<figure class="viz">
+<svg viewBox="0 0 460 160" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="20" y="20" font-size="12" font-family="Helvetica,sans-serif" fill="#555">each row = one coin j; each column = time n</text>
+  <!-- grid of dots: each row converges, but a bad red moves rightward -->
+  <g fill="#1a3a5c">
+    <circle cx="60" cy="50" r="3"/><circle cx="100" cy="50" r="3"/><circle cx="140" cy="50" r="3"/><circle cx="180" cy="50" r="3"/><circle cx="220" cy="50" r="3"/><circle cx="260" cy="50" r="3"/>
+    <circle cx="60" cy="75" r="3"/><circle cx="100" cy="75" r="3"/><circle cx="140" cy="75" r="3"/><circle cx="180" cy="75" r="3"/><circle cx="220" cy="75" r="3"/><circle cx="260" cy="75" r="3"/>
+    <circle cx="60" cy="100" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="140" cy="100" r="3"/><circle cx="180" cy="100" r="3"/><circle cx="220" cy="100" r="3"/><circle cx="260" cy="100" r="3"/>
+    <circle cx="60" cy="125" r="3"/><circle cx="100" cy="125" r="3"/><circle cx="140" cy="125" r="3"/><circle cx="180" cy="125" r="3"/><circle cx="220" cy="125" r="3"/><circle cx="260" cy="125" r="3"/>
+  </g>
+  <g fill="#6b1d1d">
+    <circle cx="60" cy="50" r="5"/><circle cx="100" cy="75" r="5"/><circle cx="140" cy="100" r="5"/><circle cx="180" cy="125" r="5"/><circle cx="220" cy="50" r="5"/><circle cx="260" cy="100" r="5"/>
+  </g>
+  <text x="320" y="70" font-size="12" font-family="Georgia,serif">blue: each fixed j → ½</text>
+  <text x="320" y="95" font-size="12" font-family="Georgia,serif" fill="#6b1d1d">red: argmaxⱼ drifts with n</text>
+  <text x="320" y="120" font-size="12" font-family="Georgia,serif">⇒ supⱼ stays large</text>
+</svg>
+<figcaption>Problem 3 picture: pointwise (even simultaneous over countable j) ≠ uniform in j.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Write quantifiers in order; they do not commute with limits.</li>
+  <li>Countable simultaneous a.s. statements: union of null sets.</li>
+  <li>Uniform statements need nets / discretization / complexity (Lesson Ch.&nbsp;5-8).</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Infinite coins</span>
+Each coin $\widehat p_n(j)\to 1/2$ a.s., even simultaneously over $j$.
+Yet for each $n$ some coin has $\widehat p_n=1$, so $\sup_j|\widehat p_n-1/2|=1/2$ forever.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Why doesn't pointwise concentration of $\widehat R_n(h)$ control $\widehat R_n(\hat h)$ for ERM?
+</div>
+<p class="sources">Lesson Ch.&nbsp;5-6 · HW1 Problem 3</p>
+</div>
+</article>
+
+
+<article class="teach def anchor-target" id="topic-empirical-cdf">
+  <header><span class="kind">Definition</span><h3>Empirical distribution function</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  CDF $F(t)=\mathbb{P}(X\le t)$; i.i.d. samples; Bernoulli mean/variance.
+</div>
+<h4>Intuition</h4>
+<p>The empirical CDF is the CDF of the uniform distribution on the sample — a staircase jumping $1/n$ at each point.
+At one fixed $t$ it is simply "what fraction of points fell at most $t$?"</p>
+
+<figure class="viz">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" role="img">
+  <line x1="40" y1="120" x2="400" y2="120" stroke="#111"/>
+  <line x1="40" y1="120" x2="40" y2="20" stroke="#111"/>
+  <path d="M40,120 C120,120 140,80 220,55 C300,30 340,25 400,20" fill="none" stroke="#888" stroke-width="2"/>
+  <path d="M40,120 L90,120 L90,95 L150,95 L150,70 L240,70 L240,45 L320,45 L320,28 L400,28" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+  <text x="300" y="55" font-size="12" fill="#888" font-family="Georgia,serif">F</text>
+  <text x="250" y="90" font-size="12" fill="#1a3a5c" font-family="Georgia,serif">F̂ₙ</text>
+  <line x1="200" y1="55" x2="200" y2="70" stroke="#6b1d1d"/>
+  <text x="210" y="65" font-size="11" fill="#6b1d1d">|F̂ₙ−F|</text>
+</svg>
+<figcaption>Glivenko–Cantelli: the whole staircase tracks $F$ uniformly, not just at one $t$.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>$\widehat F_n(t)=\frac1n\sum_i 1_{\{X_i\le t\}}$.</li>
+  <li>Fixed $t$: average of Bern$(F(t))$ with mean $F(t)$, variance $F(1-F)/n$.</li>
+  <li>LLN gives pointwise; concentration gives rates; GC gives uniform in $t$.</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Numeric</span>
+Samples $\{0.1,0.4,0.4,0.8\}$: $\widehat F_n(0.4)=3/4$, $\widehat F_n(0.39)=1/4$. Left limits matter at ties.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Why is $\mathrm{Var}(\widehat F_n(t))\le 1/(4n)$ for every $t$?
+</div>
+<p class="sources">Lesson Ch.&nbsp;6</p>
+</div>
+</article>
+
+
+<article class="teach thm anchor-target" id="topic-glivenko">
+  <header><span class="kind">Theorem</span><h3>Glivenko-Cantelli theorem</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  <a href="#topic-empirical-cdf">Empirical CDF</a>,
+  <a href="#topic-mcdiarmid">McDiarmid/Hoeffding</a>,
+  <a href="#topic-union">union bound</a>,
+  <a href="#topic-borel-cantelli">BC I</a>,
+  monotone CDFs.
+</div>
+<h4>Intuition</h4>
+<p>Not only does the staircase match $F$ at each fixed $t$ — the whole staircase eventually stays uniformly close to $F$.
+This is the prototype uniform LLN and the ancestor of hypothesis classes that generalize.</p>
+<h4>Building blocks (HW architecture)</h4>
+<ol class="build-list">
+  <li>Pointwise a.s. convergence at each $t$.</li>
+  <li>Discretize the range of $F$ into $m$ quantile levels.</li>
+  <li>Monotonicity: uniform error at most $1/m$ plus max grid error.</li>
+  <li>Union bound on the grid + Hoeffding.</li>
+  <li>Set $m=n$, apply BC I.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\sup_t|\widehat F_n(t)-F(t)|\xrightarrow{a.s.}0.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Why monotonicity matters</span>
+Without monotone structure, values at finitely many $t_j$ say nothing about oscillations between them.
+CDFs cannot oscillate — that is the gift here.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+In $4(m-1)e^{-2n\varepsilon^2}$, where does the $4$ come from?
+</div>
+<p class="sources">Lesson Ch.&nbsp;6 · DKW · Mohri / Shalev threshold class</p>
+</div>
+</article>
+
+
+<article class="teach def anchor-target" id="topic-mom">
+  <header><span class="kind">Definition</span><h3>Median-of-means estimator</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Sample mean; <a href="#topic-chebyshev">Chebyshev</a>;
+  <a href="#topic-hoeffding">Hoeffding</a>;
+  <a href="#topic-median-geometry">median geometry</a>.
+</div>
+<h4>Intuition</h4>
+<p>The ordinary mean is fragile under heavy tails: one outlier owns the average.
+MoM splits into blocks, averages inside (Chebyshev applies), then takes a median across blocks so a minority of awful blocks cannot dictate the answer.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="16" y="20" font-size="12" fill="#555" font-family="Helvetica,sans-serif">N samples → k block means → median</text>
+  <g font-size="11" font-family="Helvetica,sans-serif">
+    <rect x="20" y="40" width="70" height="50" fill="#eef3f7" stroke="#1a3a5c"/><text x="55" y="68" text-anchor="middle">block 1</text>
+    <rect x="100" y="40" width="70" height="50" fill="#eef3f7" stroke="#1a3a5c"/><text x="135" y="68" text-anchor="middle">block 2</text>
+    <rect x="180" y="40" width="70" height="50" fill="#faf4f4" stroke="#6b1d1d"/><text x="215" y="68" text-anchor="middle">outlier</text>
+    <rect x="260" y="40" width="70" height="50" fill="#eef3f7" stroke="#1a3a5c"/><text x="295" y="68" text-anchor="middle">block k</text>
+  </g>
+  <path d="M55,95 L55,110 L295,110 L295,95" fill="none" stroke="#111"/>
+  <text x="175" y="132" text-anchor="middle" font-size="13" font-family="Georgia,serif">median(Y₁,…,Yₖ) ignores a minority of bad blocks</text>
+</svg>
+<figcaption>Only need $\mathrm{Var}&lt;\infty$ (Chebyshev on blocks) + Hoeffding on the $0/1$ “bad-block” bits.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Partition into an odd number $k$ of blocks of size $m$.</li>
+  <li>Block means: unbiased, variance $\sigma^2/m$.</li>
+  <li>Bad-block bits $Z_j$ with $\mathbb{E}Z_j\le 1/4$ at the Chebyshev threshold.</li>
+  <li>Median bad only if a majority of blocks are bad.</li>
+  <li>Hoeffding on the $Z_j$ gives an exponential tail in $k\asymp\log(1/\delta)$.</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Roles of $m$ and $k$</span>
+Large $m$: accurate blocks. Large $k$: reliable median.
+HW spends $k\asymp\log(1/\delta)$ and the rest on $m$, achieving $O(\sigma\sqrt{\log(1/\delta)/N})$ from variance alone.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+What changes if $k$ is even?
+</div>
+<p class="sources">Lerasle MoM notes · UW Stat 542 Lec&nbsp;14 · Lesson Ch.&nbsp;3-4</p>
+</div>
+</article>
+
+
+<article class="teach lem anchor-target" id="topic-median-geometry">
+  <header><span class="kind">Fact</span><h3>Median deviation forces a majority of bad blocks</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Median of an odd-length list; order statistics; proof by contrapositive.
+</div>
+<h4>Intuition</h4>
+<p>The median is a majority vote among block means. If most means sit in a safe interval around $\mu$,
+the median is trapped there. Escaping requires at least half (rounded up) of the blocks to escape.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>$k=2\ell+1$; median is the $(\ell+1)$-st order statistic.</li>
+  <li>At least $\ell+1$ points in an interval forces the median into that interval.</li>
+  <li>Contrapositive: median outside implies at least $(k+1)/2$ bad blocks.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>For odd $k$,
+$$|\mathrm{median}(Y_j)-\mu|\ge\varepsilon \implies \sum_j 1_{|Y_j-\mu|\ge\varepsilon}\ge\frac{k+1}{2}.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">k = 5</span>
+Need at least 3 bad blocks before the median can leave the safe interval — two outliers are not enough.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Sketch five points on a line with a shaded safe interval and mark the median.
+</div>
+<p class="sources">Standard MoM lemma</p>
+</div>
+</article>
+
+
+<article class="teach lem anchor-target" id="topic-chromatic">
+  <header><span class="kind">Fact</span><h3>Chromatic number changes by at most 1 under vertex edits</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Graph coloring: $\chi(G)$; induced subgraph $G-v$.
+</div>
+<h4>Intuition</h4>
+<p>Deleting a vertex cannot make coloring harder. Putting it back needs at most one fresh color —
+in the worst case every existing color already appears among its neighbors.</p>
+
+<figure class="viz">
+<svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img">
+  <circle cx="80" cy="65" r="14" fill="#fff" stroke="#111"/><text x="80" y="69" text-anchor="middle" font-size="12">1</text>
+  <circle cx="160" cy="40" r="14" fill="#fff" stroke="#111"/><text x="160" y="44" text-anchor="middle" font-size="12">2</text>
+  <circle cx="160" cy="90" r="14" fill="#fff" stroke="#111"/><text x="160" y="94" text-anchor="middle" font-size="12">3</text>
+  <circle cx="260" cy="65" r="16" fill="#faf4f4" stroke="#6b1d1d" stroke-width="2"/><text x="260" y="69" text-anchor="middle" font-size="12">i</text>
+  <line x1="94" y1="65" x2="244" y2="65" stroke="#6b1d1d" stroke-width="2"/>
+  <line x1="172" y1="48" x2="246" y2="58" stroke="#6b1d1d" stroke-width="2"/>
+  <line x1="172" y1="82" x2="246" y2="72" stroke="#6b1d1d" stroke-width="2"/>
+  <text x="320" y="55" font-size="12" font-family="Georgia,serif">Zᵢ = edges from i</text>
+  <text x="320" y="75" font-size="12" font-family="Georgia,serif">to {1..i−1}</text>
+  <text x="320" y="100" font-size="11" fill="#555" font-family="Helvetica,sans-serif">Δ χ ≤ 1 ⇒ cᵢ ≤ 1</text>
+</svg>
+<figcaption>Vertex exposure: rewrite $\chi(G)$ as a bounded-difference function of independent edge-bundles $Z_i$.</figcaption>
+</figure>
+
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>$\chi(G-v)\le\chi(G)$ by restriction.</li>
+  <li>$\chi(G)\le\chi(G-v)+1$ by adding one color for $v$ if needed.</li>
+  <li>Edge edits at $v$ leave $G-v$ fixed, so $\chi$ moves by at most $1$.</li>
+</ol>
+<h4>Formal statement</h4>
+<p>$$\chi(G-v)\le\chi(G)\le\chi(G-v)+1.$$</p>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Odd cycle</span>
+$C_5$ has $\chi=3$. Delete a vertex: a path with $\chi=2$. Sandwich: $2\le 3\le 2+1$.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Why does this give McDiarmid constants $c_i\le 1$ under vertex exposure?
+</div>
+<p class="sources">Graph theory + Lesson Ch.&nbsp;4</p>
+</div>
+</article>
+
+
+<article class="teach def anchor-target" id="topic-er-graph">
+  <header><span class="kind">Definition</span><h3>Erdős-Rényi graphs and cut densities</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Independent Bernoullis; graph cuts;
+  <a href="#topic-hoeffding">Hoeffding</a> and <a href="#topic-union">union bound</a>.
+</div>
+<h4>Intuition</h4>
+<p>$G(n,p)$ flips every edge with probability $p$. A cut density asks what fraction of possible cross-edges appeared.
+Balanced cuts have $\Theta(n^2)$ possible edges — one cut concentrates tightly; the work is doing all of them at once.</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Edge indicators i.i.d. Bern$(p)$.</li>
+  <li>$e(S,S^c)$ has mean $p|S|(n-|S|)$; $\widehat p_n(S)$ has mean $p$.</li>
+  <li>Balanced window implies $|S|(n-|S|)\ge 2n^2/9$.</li>
+  <li>Union bound over at most $2^n$ cuts: need $n^2$ in the exponent to beat $n\log 2$.</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Why balanced?</span>
+$|S|=1$ has only $n-1$ cross-edges — weak concentration and an atypical cut.
+Balanced cuts match the interesting regime and supply a uniform $n^2$ factor.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+Derive $2m\ge 4n^2/9$ and match the HW exponent $-4n^2\varepsilon^2/9$.
+</div>
+<p class="sources">HW1 Q7 · ER notes</p>
+</div>
+</article>
+
+
+<article class="teach ex anchor-target" id="topic-invert">
+  <header><span class="kind">Technique</span><h3>Inverting a concentration bound</h3></header>
+  <div class="body">
+<div class="prereq"><strong>Prerequisites</strong>
+  Reading tails like $2e^{-2n\varepsilon^2}$; solving inequalities with $\log$.
+</div>
+<h4>Intuition</h4>
+<p>Tails are usually written as "error vs failure probability."
+Applications ask the inverse: how large must $n$ be for error $\varepsilon$ at confidence $1-\delta$?
+Or: for fixed $n,\delta$, how small is $\varepsilon$?</p>
+<h4>Building blocks</h4>
+<ol class="build-list">
+  <li>Start from $\mathbb{P}(\mathrm{bad})\le\exp(-c n\varepsilon^2)$.</li>
+  <li>Require RHS $\le\delta$, hence $c n\varepsilon^2\ge\log(1/\delta)$.</li>
+  <li>Solve for the missing variable.</li>
+  <li>Track constants (two-sided factors of 2, floors, odd integers).</li>
+</ol>
+<h4>Worked example</h4>
+<div class="example-block"><span class="ex-label">Lesson chalkboard</span>
+$2e^{-2n\varepsilon^2}\le\delta$ implies $\varepsilon\ge\sqrt{\log(2/\delta)/(2n)}$ —
+same pattern as amplification and MoM final rates.
+</div>
+<div class="checkpoint"><strong>Check yourself</strong>
+From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
+</div>
+<p class="sources">Lesson Ch.&nbsp;4 "inverting the bound"</p>
+</div>
+</article>
+
+</section>
+<section id="p1" class="anchor-target"><h2>Problem 1 · A little probability (20)</h2>
+
+<details class="qa q" id="q1a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(a) · Probability space</span></summary>
+  <div class="qa-body"><p>What is a probability space $(\Omega,\mathcal{F},\mathbb{P})$? Define its components and write the axioms of probability.</p></div>
+</details>
+<details class="qa a" id="q1a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(a) · Probability space</span></summary>
+  <div class="qa-body"><ol class="steps"><li><strong>Sample space.</strong> Let $\Omega$ be a nonempty set of all possible outcomes. <a class="why" href="#topic-prob-space">why?</a> <span class="note">Every probabilistic statement is ultimately about subsets of $\Omega$.</span></li><li><strong>Events.</strong> $\mathcal{F}$ is a $\sigma$-algebra: contains $\Omega$, closed under complements and countable unions.  <span class="note">Countable closure makes limits of events legal (BC, a.s. convergence).</span></li><li><strong>Probability.</strong> $\mathbb{P}:\mathcal{F}\to[0,1]$ with $\mathbb{P}(\Omega)=1$ and countable additivity:<div class="formula">$$\mathbb{P}\Big(\bigcup_{n=1}^\infty A_n\Big)=\sum_{n=1}^\infty\mathbb{P}(A_n).$$</div>  <span class="note">Finite additivity alone is not the working axiom in this course.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q1b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(b) · Continuity from above</span></summary>
+  <div class="qa-body"><p>If $B_1\supseteq B_2\supseteq\cdots$, prove $\mathbb{P}(\bigcap_k B_k)=\lim_k\mathbb{P}(B_k)$.</p></div>
+</details>
+<details class="qa a" id="q1b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(b) · Continuity from above</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Set $B_\infty:=\bigcap_k B_k$ and shells $D_k:=B_k\setminus B_{k+1}$. <a class="why" href="#topic-continuity-P">why?</a> <span class="note">Every point in $B_1$ either survives forever or leaves at a first index.</span></li><li>Disjoint decomposition: $B_1=B_\infty\,\dot\cup\,\bigsqcup_k D_k$.  </li><li>Countable additivity: $\mathbb{P}(B_n)=\mathbb{P}(B_\infty)+\sum_{k\ge n}\mathbb{P}(D_k)$.  </li><li>The series of shell masses converges, so its tail tends to 0; hence $\mathbb{P}(B_n)\to\mathbb{P}(B_\infty)$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q1c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(c) · Borel-Cantelli I</span></summary>
+  <div class="qa-body"><p>Prove $\sum_n\mathbb{P}(A_n)<\infty\Rightarrow\mathbb{P}(\limsup_n A_n)=0$.</p></div>
+</details>
+<details class="qa a" id="q1c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(c) · Borel-Cantelli I</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Set $B_k:=\bigcup_{n\ge k}A_n$, so $B_k\downarrow\limsup A_n$. <a class="why" href="#topic-limsup">why?</a> <span class="note">$B_k$ means at least one $A_n$ occurs at or after time $k$.</span></li><li>Union bound: $\mathbb{P}(B_k)\le\sum_{n\ge k}\mathbb{P}(A_n)$. <a class="why" href="#topic-union">why?</a> </li><li>Summability implies the tail tends to 0, so $\mathbb{P}(B_k)\to 0$.  </li><li>Continuity from above yields $\mathbb{P}(\limsup A_n)=0$. <a class="why" href="#topic-borel-cantelli">why?</a> <span class="note">No independence was used.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q1d" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(d) · Empirical CDF moments</span></summary>
+  <div class="qa-body"><p>For fixed $t$, compute $\mathbb{E}\widehat F_n(t)$, $\mathrm{Var}(\widehat F_n(t))$, and show $\widehat F_n(t)\xrightarrow{P} F(t)$.</p></div>
+</details>
+<details class="qa a" id="q1d-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(d) · Empirical CDF moments</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Write $\widehat F_n(t)=\frac1n\sum_i\xi_i$ with $\xi_i=1_{\{X_i\le t\}}$ i.i.d. Bern$(F(t))$. <a class="why" href="#topic-empirical-cdf">why?</a> </li><li>Linearity: $\mathbb{E}\widehat F_n(t)=F(t)$.  </li><li>Independence: $\mathrm{Var}=F(t)(1-F(t))/n\le 1/(4n)$.  </li><li>Chebyshev: $\mathbb{P}(|\widehat F_n-F|\ge\varepsilon)\le F(1-F)/(n\varepsilon^2)\to 0$. <a class="why" href="#topic-chebyshev">why?</a> <a class="why" href="#topic-modes">why?</a> <span class="note">Convergence in probability only — polynomial tails are too weak for BC I.</span></li></ol><div class="box result"><div class="label">Answer</div>$\mathbb{E}=F(t)$, $\mathrm{Var}=F(1-F)/n$, $\widehat F_n(t)\xrightarrow{P}F(t)$.</div></div>
+</details>
+
+
+<details class="qa q" id="q1e" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(e) · McDiarmid + BC</span></summary>
+  <div class="qa-body"><p>For $A_n^{(\varepsilon)}=\\{|\widehat F_n(t)-F(t)|\ge\varepsilon\\}$, prove $\mathbb{P}(\limsup_n A_n^{(\varepsilon)})=0$.</p></div>
+</details>
+<details class="qa a" id="q1e-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(e) · McDiarmid + BC</span></summary>
+  <div class="qa-body"><ol class="steps"><li>As a function of the sample, $\widehat F_n(t)$ changes by at most $1/n$ when one coordinate changes, so $c_i=1/n$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>McDiarmid/Hoeffding: $\mathbb{P}(A_n^{(arepsilon)})\le 2e^{-2n\varepsilon^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li><li>$\sum_n 2e^{-2n\varepsilon^2}<\infty$.  </li><li>BC I: a.s. only finitely many $\varepsilon$-deviations occur. <a class="why" href="#topic-borel-cantelli">why?</a> </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q1f" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(f) · a.s. pointwise convergence</span></summary>
+  <div class="qa-body"><p>Show $B_t=\\{{\widehat F_n(t)\not\to F(t)\\}}=\bigcup_m\limsup_n A_n^{(1/m)}$ and conclude a.s. convergence.</p></div>
+</details>
+<details class="qa a" id="q1f-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(f) · a.s. pointwise convergence</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Non-convergence means some $\varepsilon>0$ fails infinitely often, i.e. membership in $\limsup A_n^{(\varepsilon)}$.  </li><li>Taking $\varepsilon=1/m$ gives $B_t=\bigcup_m\limsup A_n^{(1/m)}$.  </li><li>Each limsup is null by (e); countable union of null sets is null. <a class="why" href="#topic-modes">why?</a> </li><li>Hence $\widehat F_n(t)\xrightarrow{a.s.}F(t)$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q1g" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(g) · Monotone discretization</span></summary>
+  <div class="qa-body"><p>Prove $\sup_t|\widehat F_n-F|\le\frac1m+\max_{1\le j\lt m}\\{|\widehat F_n(t_j)-F(t_j)|,|\widehat F_n(t_j^-)-F(t_j^-)|\\}$.</p></div>
+</details>
+<details class="qa a" id="q1g-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(g) · Monotone discretization</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Quantile construction: $F(t_j)\ge j/m$ and $F(t_j^-)\le j/m$, so consecutive $F$-levels differ by at most $1/m$. <a class="why" href="#topic-glivenko">why?</a> </li><li>Monotonicity sandwiches any $t$ between neighboring grid values up to that $1/m$ gap.  <span class="note">Monotonicity is why a finite grid controls a continuum of $t$.</span></li><li>Taking $\sup_t$ yields the bound (Lesson Ch.&nbsp;6).  </li></ol><div class="box watch"><div class="label">Watch</div>Left limits handle atoms of $F$.</div></div>
+</details>
+
+
+<details class="qa q" id="q1h" open>
+  <summary><span class="kind">Question</span><span class="summary-title">1.(h) · Glivenko-Cantelli</span></summary>
+  <div class="qa-body"><p>Prove the $4(m-1)e^{-2n\varepsilon^2}$ bound; with $m=n$ and BC I conclude a.s. uniform convergence.</p></div>
+</details>
+<details class="qa a" id="q1h-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">1.(h) · Glivenko-Cantelli</span></summary>
+  <div class="qa-body"><ol class="steps"><li>If uniform deviation exceeds $1/m+\varepsilon$, part (g) forces some grid deviation $>\varepsilon$ among $2(m-1)$ endpoints.  </li><li>Each fixed-time deviation has probability $\le 2e^{-2n\varepsilon^2}$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>Union bound: $\le 4(m-1)e^{-2n\varepsilon^2}$. <a class="why" href="#topic-union">why?</a> </li><li>Choose $m=n$ and $\varepsilon_n\to 0$ with $\sum_n n e^{-2n\varepsilon_n^2}<\infty$ (e.g. $\varepsilon_n=n^{-1/4}$).  </li><li>BC I implies a.s. only finitely many uniform failures, hence $\sup_t|\widehat F_n-F|\to 0$ a.s. <a class="why" href="#topic-glivenko">why?</a> <a class="why" href="#topic-borel-cantelli">why?</a> </li></ol></div>
+</details>
+
+</section>
+<section id="p2" class="anchor-target"><h2>Problem 2 · Median of means (15)</h2>
+<p class="muted">$X_1,\dots,X_N$ i.i.d., mean $\mu$, variance $\sigma^2\in(0,\infty)$. For (a)-(d): $N=km$, $k$ odd.</p>
+
+<details class="qa q" id="q2a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">2.(a) · Block moments</span></summary>
+  <div class="qa-body"><p>Compute $\mathbb{E}Y_j$, $\mathrm{Var}(Y_j)$, show $\mathbb{P}(|Y_j-\mu|\ge 2\sigma/\sqrt{m})\le 1/4$.</p></div>
+</details>
+<details class="qa a" id="q2a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">2.(a) · Block moments</span></summary>
+  <div class="qa-body"><ol class="steps"><li>$Y_j$ averages $m$ i.i.d. copies, so $\mathbb{E}Y_j=\mu$ and $\mathrm{Var}(Y_j)=\sigma^2/m$. <a class="why" href="#topic-mom">why?</a> </li><li>Chebyshev at $t=2\sigma/\sqrt{m}$ gives probability $\le 1/4$. <a class="why" href="#topic-chebyshev">why?</a> <span class="note">In expectation at most a quarter of blocks are bad — the median can ignore a minority.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q2b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">2.(b) · Bad-block indicators</span></summary>
+  <div class="qa-body"><p>$Z_j=1_{\{|Y_j-\mu|\ge 2\sigma/\sqrt{m}\\}}$ independent Bernoullis with $\mathbb{E}Z_j\le 1/4$.</p></div>
+</details>
+<details class="qa a" id="q2b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">2.(b) · Bad-block indicators</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Disjoint independent blocks imply independent $Y_j$ and hence independent $Z_j$.  </li><li>$Z_j\in\{0,1\}$ with mean $\le 1/4$ by (a).  <span class="note">Heavy-tailed mean estimation reduced to a bounded Bernoulli problem.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q2c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">2.(c) · Median implies majority</span></summary>
+  <div class="qa-body"><p>$|\hat\mu-\mu|\ge 2\sigma/\sqrt{m}\Rightarrow\sum Z_j\ge(k+1)/2$.</p></div>
+</details>
+<details class="qa a" id="q2c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">2.(c) · Median implies majority</span></summary>
+  <div class="qa-body"><ol class="steps"><li>If fewer than $(k+1)/2$ blocks are bad, a majority of $Y_j$ lie in $(\mu-\varepsilon,\mu+\varepsilon)$.  </li><li>For odd $k$, that majority forces the median inside the interval. <a class="why" href="#topic-median-geometry">why?</a> </li><li>Contrapositive: median outside implies $\sum Z_j\ge(k+1)/2$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q2d" open>
+  <summary><span class="kind">Question</span><span class="summary-title">2.(d) · Exponential MoM tail</span></summary>
+  <div class="qa-body"><p>$\mathbb{P}(|\hat\mu-\mu|\ge 2\sigma/\sqrt{m})\le e^{-k/8}$.</div>
+</details>
+<details class="qa a" id="q2d-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">2.(d) · Exponential MoM tail</span></summary>
+  <div class="qa-body"><ol class="steps"><li>By (c) the event sits inside $\{\sum Z_j\ge(k+1)/2\}$.  </li><li>Hoeffding on $[0,1]$ bits with mean $\le 1/4$ and deviation $\ge k/4$ yields $e^{-k/8}$. <a class="why" href="#topic-hoeffding">why?</a> <span class="note">Exponential in the number of blocks — hence $k\asymp\log(1/\delta)$ suffices.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q2e" open>
+  <summary><span class="kind">Question</span><span class="summary-title">2.(e) · Finite-sample rate</span></summary>
+  <div class="qa-body"><p>Under $N\ge 16\log(2/\delta)+4$, prove $|\hat\mu-\mu|\le 10\sigma\sqrt{\log(2/\delta)/N}$ w.p. $\ge 1-\delta$.</p></div>
+</details>
+<details class="qa a" id="q2e-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">2.(e) · Finite-sample rate</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Smallest odd $k\ge 8\log(2/\delta)$ satisfies $k\le 8\log(2/\delta)+2\le N/2$.  </li><li>$m=\lfloor N/k\rfloor\ge N/(2k)$ because $N/k\ge 2$.  </li><li>Part (d): failure probability $\le e^{-k/8}\le\delta/2\le\delta$.  </li><li>On the good event, $2/\sqrt{m}\le 2\sqrt{2k/N}\le 10\sqrt{\log(2/\delta)/N}$.  </li><li>Rate $O(\sigma\sqrt{\log(1/\delta)/N})$ w.p. $1-\delta$. <a class="why" href="#topic-invert">why?</a> </li></ol></div>
+</details>
+
+</section>
+<section id="p3" class="anchor-target"><h2>Problem 3 · Infinite coins! (15)</h2>
+
+<details class="qa q" id="q3a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">3.(a) · Simultaneous LLN</span></summary>
+  <div class="qa-body"><p>Show a.s., for all $j\ge 1$, $\widehat p_n(j)\to 1/2$.</p></div>
+</details>
+<details class="qa a" id="q3a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">3.(a) · Simultaneous LLN</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Fix coin $j$. Hoeffding: $\mathbb{P}(|\widehat p_n(j)-1/2|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li><li>Sum over $n$ is finite, so BC I gives $\widehat p_n(j)\to 1/2$ a.s. <a class="why" href="#topic-borel-cantelli">why?</a> </li><li>Let $N_j$ be the null set where coin $j$ fails. Then $\bigcup_j N_j$ is a countable union of null sets, hence null. <a class="why" href="#topic-pointwise-vs-uniform">why?</a> <span class="note">This is simultaneous pointwise convergence over a countable index — still not uniform.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q3b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">3.(b) · All-heads coin</span></summary>
+  <div class="qa-body"><p>For every $n\ge 1$, a.s. some coin is heads in all of the first $n$ rounds.</p></div>
+</details>
+<details class="qa a" id="q3b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">3.(b) · All-heads coin</span></summary>
+  <div class="qa-body"><ol class="steps"><li>One fixed coin has probability $2^{-n}$ of $n$ heads in a row.  </li><li>Among the first $m$ coins, $\mathbb{P}(\text{none all-heads})=(1-2^{-n})^m$.  </li><li>Send $m\to\infty$: this tends to 0, so probability of at least one all-heads coin is 1.  <span class="note">An infinite supply of coins makes even an exponentially rare pattern inevitable.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q3c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">3.(c) · Uniform failure</span></summary>
+  <div class="qa-body"><p>Conclude a.s. $\sup_j|\widehat p_n(j)-1/2|=1/2$ for every $n$, and why this does not contradict (a).</p></div>
+</details>
+<details class="qa a" id="q3c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">3.(c) · Uniform failure</span></summary>
+  <div class="qa-body"><ol class="steps"><li>On the event of (b), some coin has $\widehat p_n(j)=1$, so the supremum equals $1/2$.  </li><li>Intersect over countable $n$ to get one probability-1 set for all $n$.  </li><li>No contradiction: (a) fixes $j$ before $n\to\infty$; the supremum lets the worst coin depend on $n$ and run to infinity. <a class="why" href="#topic-pointwise-vs-uniform">why?</a> </li></ol><div class="box intuition"><div class="label">Moral for learning theory</div>Pointwise concentration of $\widehat R_n(h)$ does not control $\widehat R_n(\hat h)$ for data-dependent ERM — you need uniformity (Lesson Ch.&nbsp;5).</div></div>
+</details>
+
+</section>
+<section id="p4" class="anchor-target"><h2>Problem 4 · Coloring a random graph (15)</h2>
+
+<details class="qa q" id="q4a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">4.(a) · χ Lipschitz in a vertex</span></summary>
+  <div class="qa-body"><p>Prove $\chi(G-v)\le\chi(G)\le\chi(G-v)+1$, and deduce that altering edges at one vertex changes $\chi$ by at most 1.</p></div>
+</details>
+<details class="qa a" id="q4a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">4.(a) · χ Lipschitz in a vertex</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Left inequality: a proper coloring of $G$ restricts to $G-v$.  </li><li>Right inequality: color $G-v$ optimally and give $v$ a fresh color if needed. <a class="why" href="#topic-chromatic">why?</a> </li><li>Edge edits at $v$ leave $G-v$ fixed; the sandwich implies $\chi$ moves by at most 1.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q4b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">4.(b) · Vertex exposure</span></summary>
+  <div class="qa-body"><p>$Z_i$ encodes edges from $i$ to $\\{1,\dots,i-1\\}$. Show independence and $\chi(G)=g(Z)$ with $c_i\le 1$.</p></div>
+</details>
+<details class="qa a" id="q4b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">4.(b) · Vertex exposure</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Those edge bundles are disjoint families of independent edges, so the $Z_i$ are independent. <a class="why" href="#topic-er-graph">why?</a> </li><li>The edge set is a function of $(Z_i)$, hence so is $\chi$.  </li><li>Changing $Z_i$ edits edges only at vertex $i$, so by (a) the bounded-difference constants satisfy $c_i\le 1$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q4c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">4.(c) · Concentration</span></summary>
+  <div class="qa-body"><p>$\mathbb{P}(|\chi(G)-\mathbb{E}\chi(G)|\ge t)\le 2e^{-2t^2/n}$.</div>
+</details>
+<details class="qa a" id="q4c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">4.(c) · Concentration</span></summary>
+  <div class="qa-body"><ol class="steps"><li>McDiarmid with $c_i=1$ gives $\sum c_i^2=n$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>The tail is exactly $2e^{-2t^2/n}$.  <span class="note">The width does not depend on $p$ — only $\mathbb{E}\chi$ does.</span></li></ol></div>
+</details>
+
+</section>
+<section id="p5" class="anchor-target"><h2>Problem 5 · Peaks (bonus, 20)</h2>
+<p class="muted">$X_i$ i.i.d. Unif$[0,1]$; peak if $X_{i-1}&lt;X_i&gt;X_{i+1}$; $P_n=$ number of peaks.</p>
+
+<details class="qa q" id="q5a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">5.(a) · Expectation</span></summary>
+  <div class="qa-body"><p>Show $\mathbb{P}(i\text{ is a peak})=1/3$ and $\mathbb{E}P_n=(n-2)/3$.</p></div>
+</details>
+<details class="qa a" id="q5a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">5.(a) · Expectation</span></summary>
+  <div class="qa-body"><ol class="steps"><li>For continuous i.i.d. variables the triple is a.s. distinct; all $3!=6$ orderings are equally likely.  </li><li>Exactly 2 orderings have the middle value largest, so the probability is $1/3$.  </li><li>Linearity over $n-2$ sites: $\mathbb{E}P_n=(n-2)/3$.  <span class="note">Dependence between nearby indicators does not matter for expectation.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q5b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">5.(b) · Local Lipschitz</span></summary>
+  <div class="qa-body"><p>Changing one $X_i$ alters the peak status of at most three indices.</p></div>
+</details>
+<details class="qa a" id="q5b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">5.(b) · Local Lipschitz</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Site $j$ being a peak depends only on $(X_{j-1},X_j,X_{j+1})$.  </li><li>$X_i$ appears only for $j\in\{i-1,i,i+1\}$ (when in range).  </li><li>Hence $|\Delta P_n|\le 3$, i.e. McDiarmid constants $c_i=3$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q5c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">5.(c) · Concentration</span></summary>
+  <div class="qa-body"><p>$\mathbb{P}(|P_n-(n-2)/3|\ge t)\le 2\exp(-2t^2/(9n))$.</p></div>
+</details>
+<details class="qa a" id="q5c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">5.(c) · Concentration</span></summary>
+  <div class="qa-body"><ol class="steps"><li>McDiarmid with $c_i=3$ gives $\sum c_i^2=9n$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>Tail: $2\exp(-2t^2/(9n))$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q5d" open>
+  <summary><span class="kind">Question</span><span class="summary-title">5.(d) · SLLN for peaks</span></summary>
+  <div class="qa-body"><p>Prove $P_n/n\xrightarrow{a.s.}1/3$.</p></div>
+</details>
+<details class="qa a" id="q5d-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">5.(d) · SLLN for peaks</span></summary>
+  <div class="qa-body"><ol class="steps"><li>$\mathbb{E}P_n/n=(n-2)/(3n)\to 1/3$.  </li><li>With $t_n=n^{2/3}$, the McDiarmid tail is summable in $n$.  </li><li>BC I implies $(P_n-\mathbb{E}P_n)/n\to 0$ a.s., hence $P_n/n\to 1/3$ a.s. <a class="why" href="#topic-borel-cantelli">why?</a> </li></ol></div>
+</details>
+
+</section>
+<section id="p6" class="anchor-target"><h2>Problem 6 · Amplifying randomized algorithms (15)</h2>
+<p class="muted">Correct w.p. $\ge 1/2+\gamma$; $N$ independent odd runs; majority vote.</p>
+
+<details class="qa q" id="q6a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">6.(a) · Majority vs $S_N$</span></summary>
+  <div class="qa-body"><p>$\mathbb{E}S_N\ge N(1/2+\gamma)$; majority errs iff $S_N&lt;N/2$.</p></div>
+</details>
+<details class="qa a" id="q6a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">6.(a) · Majority vs $S_N$</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Each run is correct with probability $\ge 1/2+\gamma$, so linearity gives $\mathbb{E}S_N\ge N(1/2+\gamma)$.  </li><li>For odd $N$ there are no ties, so majority fails exactly when $S_N&lt;N/2$.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q6b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">6.(b) · Hoeffding tail</span></summary>
+  <div class="qa-body"><p>$\mathbb{P}(\text{majority error})\le e^{-2N\gamma^2}$.</div>
+</details>
+<details class="qa a" id="q6b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">6.(b) · Hoeffding tail</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Error $\subseteq\{S_N\le N/2\}=\{S_N-\mathbb{E}S_N\le N/2-\mathbb{E}S_N\}$.  </li><li>$N/2-\mathbb{E}S_N\le -N\gamma$.  </li><li>One-sided Hoeffding for $[0,1]$ summands yields $e^{-2N\gamma^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q6c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">6.(c) · Sample complexity</span></summary>
+  <div class="qa-body"><p>Odd $N\ge\frac1{2\gamma^2}\log\frac1\varepsilon$ implies success probability $\ge 1-\varepsilon$.</p></div>
+</details>
+<details class="qa a" id="q6c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">6.(c) · Sample complexity</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Need $e^{-2N\gamma^2}\le\varepsilon$, i.e. $N\ge\frac1{2\gamma^2}\log\frac1\varepsilon$. <a class="why" href="#topic-invert">why?</a> </li><li>Take the smallest odd integer at least this large.  </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q6d" open>
+  <summary><span class="kind">Question</span><span class="summary-title">6.(d) · Why independence?</span></summary>
+  <div class="qa-body"><p>Why is independence of runs necessary for this argument?</p></div>
+</details>
+<details class="qa a" id="q6d-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">6.(d) · Why independence?</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Hoeffding multiplies MGFs only under independence; McDiarmid likewise needs independent coordinates. <a class="why" href="#topic-hoeffding">why?</a> </li><li>Without independence, $N$ correlated copies of a weak run behave like one run — majority need not amplify.  </li></ol></div>
+</details>
+
+</section>
+<section id="p7" class="anchor-target"><h2>Problem 7 · All balanced cuts look alike (20)</h2>
+<p class="muted">$G_n\sim G(n,p)$; balanced cuts $\mathcal{S}_n$; empirical cut density $\widehat p_n(S)$.</p>
+
+<details class="qa q" id="q7a" open>
+  <summary><span class="kind">Question</span><span class="summary-title">7.(a) · One-cut concentration</span></summary>
+  <div class="qa-body"><p>For fixed $S$, find $\mathbb{E}\widehat p_n(S)$ and prove the Hoeffding tail $2e^{-2|S|(n-|S|)\varepsilon^2}$.</div>
+</details>
+<details class="qa a" id="q7a-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">7.(a) · One-cut concentration</span></summary>
+  <div class="qa-body"><ol class="steps"><li>There are $m=|S|(n-|S|)$ cross-edges, each Bern$(p)$, so $\mathbb{E}\widehat p_n(S)=p$. <a class="why" href="#topic-er-graph">why?</a> </li><li>Hoeffding for the average of $m$ $[0,1]$ variables: $2e^{-2m\varepsilon^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q7b" open>
+  <summary><span class="kind">Question</span><span class="summary-title">7.(b) · Uniform over cuts</span></summary>
+  <div class="qa-body"><p>$|\mathcal{S}_n|\le 2^n$ and $\mathbb{P}(\sup|\widehat p_n-p|\ge\varepsilon)\le 2^{n+1}e^{-4n^2\varepsilon^2/9}$.</div>
+</details>
+<details class="qa a" id="q7b-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">7.(b) · Uniform over cuts</span></summary>
+  <div class="qa-body"><ol class="steps"><li>At most $2^n$ subsets total.  </li><li>Balanced cuts: $m\ge 2n^2/9$, hence $2m\ge 4n^2/9$.  </li><li>Union bound: $\le 2^n\cdot 2e^{-2m\varepsilon^2}\le 2^{n+1}e^{-4n^2\varepsilon^2/9}$. <a class="why" href="#topic-union">why?</a> <span class="note">The $n^2$ in the exponent beats the $2^n$ combinatorial factor for large $n$.</span></li></ol></div>
+</details>
+
+
+<details class="qa q" id="q7c" open>
+  <summary><span class="kind">Question</span><span class="summary-title">7.(c) · High-probability rate</span></summary>
+  <div class="qa-body"><p>W.p. $\ge 1-\delta$, the displayed square-root bound on $\sup|\widehat p_n-p|$.</p></div>
+</details>
+<details class="qa a" id="q7c-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">7.(c) · High-probability rate</span></summary>
+  <div class="qa-body"><ol class="steps"><li>Require $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$.  </li><li>Take logs: $(n+1)\log 2+\log(1/\delta)\le 4n^2\varepsilon^2/9$.  </li><li>Solve for $\varepsilon$. <a class="why" href="#topic-invert">why?</a> </li></ol></div>
+</details>
+
+
+<details class="qa q" id="q7d" open>
+  <summary><span class="kind">Question</span><span class="summary-title">7.(d) · a.s. along nested graphs</span></summary>
+  <div class="qa-body"><p>If $G_n$ are induced subgraphs of one infinite ER graph, prove $\sup|\widehat p_n-p|\xrightarrow{a.s.}0$.</p></div>
+</details>
+<details class="qa a" id="q7d-sol">
+  <summary><span class="kind">Solution</span><span class="summary-title">7.(d) · a.s. along nested graphs</span></summary>
+  <div class="qa-body"><ol class="steps"><li>From (b), failure probabilities are $\le 2^{n+1}\exp(-4n^2\varepsilon_n^2/9)$.  </li><li>Choose $\varepsilon_n\to 0$ slowly enough that the series of failure probabilities converges (e.g. $\varepsilon_n^2\asymp(\log n)/n$).  </li><li>BC I implies a.s. only finitely many violations. <a class="why" href="#topic-borel-cantelli">why?</a> <a class="why" href="#topic-pointwise-vs-uniform">why?</a> <span class="note">Nesting into one infinite graph gives a single probability space for all $n$.</span></li></ol></div>
+</details>
+
+</section>
+
+<footer>
+  MLT 40718 HW1 · Sources: <code>Content/part1-lesson.pdf</code> (Ch.&nbsp;2–6),
+  Mohri FML, Shalev-Shwartz &amp; Ben-David UML, Wainwright HDS ·
+  Template: <a href="mlt-hw-template.html">mlt-hw-template.html</a>
+</footer>
+</div>
+<script>
+(function(){
+  function setAll(sel, open){
+    document.querySelectorAll(sel).forEach(function(d){ d.open = open; });
+  }
+  document.getElementById('btn-open-q').onclick=function(){ setAll('details.qa.q', true); };
+  document.getElementById('btn-open-a').onclick=function(){ setAll('details.qa.a', true); };
+  document.getElementById('btn-close-all').onclick=function(){ setAll('details.qa', false); };
+  if(location.hash){
+    var el=document.getElementById(location.hash.slice(1));
+    if(el && el.tagName==='DETAILS'){ el.open=true; el.scrollIntoView({block:'start'}); }
+  }
+})();
+</script>
+</body>
+</html>

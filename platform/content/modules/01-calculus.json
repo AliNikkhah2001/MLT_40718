@@ -1,0 +1,56 @@
+{
+  "id": "01-calculus",
+  "title": "01 · Calculus prerequisites",
+  "order": 1,
+  "slides": [
+    {
+      "id": "limits-series",
+      "title": "Limits, sequences, and series tails",
+      "kicker": "You need tails of series for Borel–Cantelli, and limits for continuity of probability.",
+      "html": "\n<div class=\"box def\"><span class=\"label\">What to remember</span>\nA series $\\sum a_n$ of nonnegative terms converges iff the remainder\n$R_N=\\sum_{n\\ge N}a_n\\to 0$. Exponential tails always win against polynomials.\n</div>\n<div class=\"two-col\">\n<div>\n<h3>Examples that matter here</h3>\n<ul>\n<li>$\\sum 1/n^2&lt;\\infty$ ⇒ BC I applies</li>\n<li>$\\sum 1/n=\\infty$ ⇒ BC I silent</li>\n<li>$\\sum e^{-cn}&lt;\\infty$ for any $c&gt;0$</li>\n</ul>\n</div>\n<div>\n<h3>Check</h3>\n<p>Does $\\sum_n n\\,e^{-2n\\varepsilon^2}$ converge for fixed $\\varepsilon&gt;0$?\nYes — exponential decay dominates $n$.</p>\n</div>\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson: before you start"
+        }
+      ]
+    },
+    {
+      "id": "derivatives",
+      "title": "Derivatives & optimizing a Chernoff bound",
+      "html": "\n<p>In the Chernoff method you minimize $g(s)=-st+\\psi(s)$ over $s&gt;0$.\nThat is ordinary one-variable calculus: set $g'(s)=0$.</p>\n<div class=\"box thm\"><span class=\"label\">Pattern</span>\nFor Hoeffding, $\\psi(s)\\le s^2\\sigma^2/2$ style bounds produce the optimal\n$s\\propto t$, and substituting yields a quadratic exponent $-2t^2/\\sum(b_i-a_i)^2$.\n</div>\n<p>You do not need multivariable calculus for HW1 — single-variable minimization is enough.</p>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "Essence of calculus"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Chernoff proof walkthrough"
+        }
+      ]
+    },
+    {
+      "id": "exponentials",
+      "title": "Exponentials dominate polynomials",
+      "html": "\n<p>For any $k$ and $c&gt;0$: $n^k e^{-cn}\\to 0$ and $\\sum_n n^k e^{-cn}&lt;\\infty$.</p>\n<div class=\"box def\"><span class=\"label\">Why this matters</span>\nHoeffding + union over a growing grid of size $m=n$ still leaves a summable series\n$\\sum_n n\\,e^{-2n\\varepsilon^2}&lt;\\infty$, so Borel–Cantelli I applies in Glivenko–Cantelli.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "GC proof uses this"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "Calculus intuition"
+        }
+      ]
+    }
+  ]
+}

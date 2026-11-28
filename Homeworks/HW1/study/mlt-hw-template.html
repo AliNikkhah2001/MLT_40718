@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MLT HW Theory Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<link rel="stylesheet" href="assets/hw-guide.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}
+  ], throwOnError:false});"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>MLT Homework Theory Template</h1>
+  <div class="meta">Minimal academic shell · copy this file for HW N · keep <code>assets/hw-guide.css</code></div>
+</header>
+
+<div class="toolbar">
+  <button type="button" onclick="document.querySelectorAll('details.qa.q').forEach(d=>d.open=true)">Expand questions</button>
+  <button type="button" onclick="document.querySelectorAll('details.qa.a').forEach(d=>d.open=true)">Expand solutions</button>
+  <button type="button" onclick="document.querySelectorAll('details.qa').forEach(d=>d.open=false)">Collapse all</button>
+</div>
+
+<div class="legend">
+  <div><span class="swatch sw-q"></span>Question</div>
+  <div><span class="swatch sw-a"></span>Solution</div>
+  <div><span class="swatch sw-def"></span>Definition</div>
+  <div><span class="swatch sw-thm"></span>Theorem</div>
+  <div><span class="swatch sw-lem"></span>Lemma / fact</div>
+  <div><span class="swatch sw-ex"></span>Concept / technique</div>
+</div>
+
+<section>
+  <h2>Topic library</h2>
+
+  <article class="teach def anchor-target" id="topic-example">
+    <header><span class="kind">Definition</span><h3>Example topic</h3></header>
+    <div class="body">
+      <div class="prereq"><strong>Prerequisites</strong> What to know first (link related topic cards).</div>
+      <h4>Intuition</h4>
+      <p>Explain the idea in words before any formula.</p>
+      <figure class="viz">
+        <svg viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg"><text x="20" y="45" font-family="Georgia,serif" font-size="14">picture / diagram</text></svg>
+        <figcaption>One picture that makes the claim stick.</figcaption>
+      </figure>
+      <h4>Building blocks</h4>
+      <ol class="build-list"><li>Piece 1</li><li>Piece 2</li></ol>
+      <h4>Formal statement</h4>
+      <div class="formula">$$\mathbb{P}(|X-\mathbb{E}X|\ge t)\le \frac{\mathrm{Var}(X)}{t^2}.$$</div>
+      <h4>Worked example</h4>
+      <div class="example-block"><span class="ex-label">Example</span> Concrete calculation.</div>
+      <div class="checkpoint"><strong>Check yourself</strong> One question to verify understanding.</div>
+      <p class="sources">Lesson Ch.&nbsp;X · textbook pointer</p>
+    </div>
+  </article>
+
+  <article class="teach thm">
+    <header><span class="kind">Theorem</span><h3>…</h3></header>
+    <div class="body"><p>Use <code>thm</code> for named theorems, <code>lem</code> for lemmas/facts, <code>ex</code> for concepts.</p></div>
+  </article>
+</section>
+
+<section>
+  <h2>Problem N.k</h2>
+
+  <details class="qa q" open>
+    <summary><span class="kind">Question</span><span class="summary-title">N.k.(a) · short title</span></summary>
+    <div class="qa-body">
+      <p>Question statement with $LaTeX$.</p>
+    </div>
+  </details>
+  <details class="qa a">
+    <summary><span class="kind">Solution</span><span class="summary-title">N.k.(a) · short title</span></summary>
+    <div class="qa-body">
+      <ol class="steps">
+        <li>First step. <a class="why" href="#topic-example">why?</a></li>
+        <li>Conclude.</li>
+      </ol>
+      <div class="box result"><div class="label">Answer</div><div class="formula">$$\dots$$</div></div>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Patterns: <span class="kbd">details.qa.q</span> / <span class="kbd">details.qa.a</span> ·
+  teaching <span class="kbd">article.teach.def|thm|lem|ex</span> ·
+  link steps with <span class="kbd">a.why</span>.
+</footer>
+</div>
+</body>
+</html>

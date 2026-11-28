@@ -1,0 +1,66 @@
+{
+  "title": "MLT 40718 \u00b7 Theory deck (Part 1 \u2192 HW1)",
+  "version": 1,
+  "modules": [
+    {
+      "id": "00-welcome",
+      "file": "00-welcome.json",
+      "title": "00 \u00b7 How to use this deck"
+    },
+    {
+      "id": "01-calculus",
+      "file": "01-calculus.json",
+      "title": "01 \u00b7 Calculus prerequisites"
+    },
+    {
+      "id": "02-linalg",
+      "file": "02-linalg.json",
+      "title": "02 \u00b7 Linear algebra prerequisites"
+    },
+    {
+      "id": "03-convex",
+      "file": "03-convex.json",
+      "title": "03 \u00b7 Convex optimization (preview)"
+    },
+    {
+      "id": "04-probability",
+      "file": "04-probability.json",
+      "title": "04 \u00b7 Probability spaces & expectation"
+    },
+    {
+      "id": "05-convergence",
+      "file": "05-convergence.json",
+      "title": "05 \u00b7 Modes of convergence & Borel\u2013Cantelli"
+    },
+    {
+      "id": "06-concentration",
+      "file": "06-concentration.json",
+      "title": "06 \u00b7 Concentration inequalities"
+    },
+    {
+      "id": "07-learning",
+      "file": "07-learning.json",
+      "title": "07 \u00b7 Risk, ERM, pointwise vs uniform"
+    },
+    {
+      "id": "08-glivenko",
+      "file": "08-glivenko.json",
+      "title": "08 \u00b7 Empirical CDF & Glivenko\u2013Cantelli"
+    },
+    {
+      "id": "09-mom",
+      "file": "09-mom.json",
+      "title": "09 \u00b7 Median of means"
+    },
+    {
+      "id": "10-hw-apps",
+      "file": "10-hw-apps.json",
+      "title": "10 \u00b7 HW1 applications"
+    },
+    {
+      "id": "11-bridge",
+      "file": "11-bridge.json",
+      "title": "11 \u00b7 Bridge to Part 2"
+    }
+  ]
+}

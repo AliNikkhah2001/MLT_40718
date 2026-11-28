@@ -1,0 +1,64 @@
+{
+  "id": "07-learning",
+  "title": "07 · Risk, ERM, pointwise vs uniform",
+  "order": 7,
+  "slides": [
+    {
+      "id": "risk-erm",
+      "title": "Risk, empirical risk, ERM",
+      "html": "\n<p>True risk $R(h)=\\mathbb{E}_{Z\\sim P}[\\ell(Z,h)]$.\nEmpirical risk $\\widehat R_n(h)=\\frac1n\\sum_i\\ell(Z_i,h)$.\nERM: $\\hat h=\\arg\\min_{h\\in\\mathcal{H}}\\widehat R_n(h)$.</p>\n<div class=\"box thm\"><span class=\"label\">Catch</span>\n$\\hat h$ depends on the sample, so you cannot plug it into a pointwise Hoeffding bound blindly.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 1 & 5"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML Ch. 2–4"
+        }
+      ]
+    },
+    {
+      "id": "pointwise-uniform",
+      "title": "Pointwise, simultaneous, uniform",
+      "html": "\n<ol>\n<li>Pointwise: fix $h$, then $n\\to\\infty$.</li>\n<li>Simultaneous countable: still OK (countable union of null sets).</li>\n<li>Uniform: $\\sup_h|\\widehat R_n-R|\\to 0$ — needs union bounds / complexity.</li>\n</ol>\n<p class=\"kicker\">HW1 infinite coins: every coin converges, yet $\\sup_j$ stays large.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 5"
+        }
+      ]
+    },
+    {
+      "id": "union-finite",
+      "title": "Finite classes & the $\\log|\\mathcal{H}|$ price",
+      "html": "\n<p>Union bound over $|\\mathcal{H}|$ hypotheses replaces $\\delta$ by $\\delta/|\\mathcal{H}|$,\nadding $\\log|\\mathcal{H}|$ inside the sample-complexity square root.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 5"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML finite classes"
+        }
+      ]
+    },
+    {
+      "id": "infinite-coins",
+      "title": "Infinite fair coins: pointwise OK, uniform fails",
+      "kicker": "The canonical warning against confusing LLN with uniform convergence.",
+      "html": "\n<p>Coins $j=1,2,\\ldots$ each with mean $1/2$. After $n$ flips of coin $j$,\n$\\widehat p_{n,j}\\to 1/2$ a.s. for every fixed $j$.</p>\n<p>Yet $\\sup_j |\\widehat p_{n,j}-1/2|$ stays order-1: among infinitely many coins,\nsome look extremely biased by chance.</p>\n<div class=\"box thm\"><span class=\"label\">Moral</span>\n$$\\forall h:\\ \\widehat R_n(h)\\to R(h)\\quad\\not\\Rightarrow\\quad\n\\sup_h|\\widehat R_n(h)-R(h)|\\to 0.$$\nYou need a complexity control (finite class, GC monotone class, VC/Rademacher…).\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 5"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML uniform convergence"
+        }
+      ]
+    }
+  ]
+}

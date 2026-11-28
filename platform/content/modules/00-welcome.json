@@ -1,0 +1,50 @@
+{
+  "id": "00-welcome",
+  "title": "00 · How to use this deck",
+  "order": 0,
+  "slides": [
+    {
+      "id": "welcome",
+      "title": "Welcome — interactive MLT theory session",
+      "kicker": "Bottom-up path from calculus & probability to the HW1 theorems.",
+      "html": "\n<p>This deck teaches everything HW1 needs, starting from prerequisites.\nUse the sidebar TOC, or keyboard: <span class=\"kbd\">←</span> <span class=\"kbd\">→</span>\n<span class=\"kbd\">Space</span> · toggle TOC <span class=\"kbd\">T</span> · fullscreen <span class=\"kbd\">F</span>.</p>\n<div class=\"box def\"><span class=\"label\">Design</span>\nContent lives in <code>content/modules/*.json</code> listed by <code>content/manifest.json</code>.\nAdd a module with <code>python3 scripts/new_module.py --id my-topic --title \"My topic\"</code>,\nthen append it to the manifest.\n</div>\n<ul>\n<li>Local open PDFs sit in <code>sources/open/</code> (course notes, Shalev–Shwartz UML, arXiv notes).</li>\n<li>Commercial books (Mohri, Wainwright) are linked, not redistributed.</li>\n<li>Serve via <code>./scripts/serve.sh</code> and open <code>/platform/</code> (course-root HTTP so the HW1 guide chip works).</li>\n</ul>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML (PDF)"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap of modules",
+      "html": "\n<ol>\n<li><strong>Prerequisites:</strong> calculus → linear algebra → convex basics</li>\n<li><strong>Probability core:</strong> spaces, expectation, convergence, Borel–Cantelli</li>\n<li><strong>Concentration ladder:</strong> Markov → Chebyshev → Chernoff → Hoeffding → McDiarmid</li>\n<li><strong>Learning theory spine:</strong> risk, ERM, pointwise vs uniform, Glivenko–Cantelli</li>\n<li><strong>HW1 toolkits:</strong> median of means, amplification, random-graph cuts & coloring</li>\n</ol>\n<p class=\"kicker\">Each slide ends with “Further reading” chips pointing into local PDFs or videos.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson map Ch. 0–9"
+        }
+      ]
+    },
+    {
+      "id": "hw1-map",
+      "title": "HW1 question → theory map",
+      "kicker": "Use this as a jump table; then drill the modules named in the right column.",
+      "html": "\n<table style=\"width:100%;border-collapse:collapse;font-size:.92rem\">\n<thead><tr style=\"border-bottom:2px solid #222;text-align:left\">\n<th style=\"padding:.35rem\">Theme</th><th style=\"padding:.35rem\">Tools</th><th style=\"padding:.35rem\">Deck modules</th>\n</tr></thead>\n<tbody>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">BC I / limsup</td><td style=\"padding:.35rem\">continuity of $\\mathbb{P}$</td><td style=\"padding:.35rem\">05 · Convergence</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Hoeffding / invert $\\delta$</td><td style=\"padding:.35rem\">MGF, Chernoff</td><td style=\"padding:.35rem\">06 · Concentration</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Empirical CDF / GC</td><td style=\"padding:.35rem\">grid + monotone + BC</td><td style=\"padding:.35rem\">08 · Glivenko</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Median of means</td><td style=\"padding:.35rem\">Chebyshev + Hoeffding</td><td style=\"padding:.35rem\">09 · MoM</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Infinite coins</td><td style=\"padding:.35rem\">pointwise ≠ uniform</td><td style=\"padding:.35rem\">07 · Learning</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Amplification</td><td style=\"padding:.35rem\">majority + Hoeffding</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">$\\chi(G)$ / peaks</td><td style=\"padding:.35rem\">McDiarmid $c_i$</td><td style=\"padding:.35rem\">06 + 10</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">ER cuts</td><td style=\"padding:.35rem\">Hoeffding + union + BC</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n</tbody>\n</table>\n<p class=\"kicker\" style=\"margin-top:1rem\">For boxed Q&amp;A with full written solutions, open the HW1 theory guide chip below.</p>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Part 1 lesson PDF"
+        }
+      ]
+    }
+  ]
+}

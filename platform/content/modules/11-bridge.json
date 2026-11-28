@@ -1,0 +1,68 @@
+{
+  "id": "11-bridge",
+  "title": "11 · Bridge to Part 2",
+  "order": 11,
+  "slides": [
+    {
+      "id": "rademacher",
+      "title": "Why Rademacher complexity is next",
+      "html": "\n<p>Finite $|\\mathcal{H}|$ and monotone CDF classes are only the beginning.\nRademacher complexity measures the effective size of infinite classes and yields uniform deviation bounds.</p>\n<div class=\"box ok\"><span class=\"label\">You are ready when</span>\nYou can prove Hoeffding/McDiarmid, run a union bound, apply BC I, and explain pointwise vs uniform.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson Ch. 8"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri Ch. 3"
+        },
+        {
+          "id": "wainwright-hds",
+          "label": "Wainwright (library)"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Self-check before HW1",
+      "html": "\n<ul class=\"checklist\">\n<li>State probability axioms & continuity of $\\mathbb{P}$</li>\n<li>Prove Borel–Cantelli I</li>\n<li>Derive Chebyshev and state Hoeffding</li>\n<li>Explain McDiarmid constants for $\\widehat F_n$, $\\chi$, peaks</li>\n<li>Sketch Glivenko–Cantelli discretization</li>\n<li>Prove MoM $e^{-k/8}$ tail</li>\n<li>Explain infinite-coins non-uniformity</li>\n</ul>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Full Part 1 notes"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "UML PDF"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "further-books",
+      "title": "Library & open references",
+      "html": "\n<ul>\n<li><strong>Local PDFs:</strong> Najafi Part 1, Shalev–Shwartz UML, concentration notes, Lerasle MoM, MIT 18.657 PS1.</li>\n<li><strong>Library / purchase:</strong> Mohri FML, Wainwright HDS.</li>\n<li><strong>Open book site:</strong> Vershynin High-Dimensional Probability (concentration sharpenings).</li>\n<li><strong>HW practice:</strong> companion HTML theory guide with collapsible solutions.</li>\n</ul>\n",
+      "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri"
+        },
+        {
+          "id": "wainwright-hds",
+          "label": "Wainwright"
+        }
+      ]
+    }
+  ]
+}

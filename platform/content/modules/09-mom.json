@@ -1,0 +1,52 @@
+{
+  "id": "09-mom",
+  "title": "09 · Median of means",
+  "order": 9,
+  "slides": [
+    {
+      "id": "mom-idea",
+      "title": "Why median of means",
+      "html": "\n<p>Heavy tails break sub-Gaussian concentration for the plain mean.\nSplit into $k$ blocks, average inside, take median across blocks.</p>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"mom-blocks\" width=\"640\" height=\"220\"></canvas>\n<figcaption>Red blocks are outliers; the median still sits among the blue majority.</figcaption>\n</figure>\n",
+      "refs": [
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Ch. 3–4 toolkit"
+        }
+      ]
+    },
+    {
+      "id": "mom-proof",
+      "title": "Proof sketch used in HW1",
+      "html": "\n<ol>\n<li>Chebyshev on blocks ⇒ $\\mathbb{P}(\\mathrm{bad})\\le 1/4$</li>\n<li>Median bad ⇒ majority of blocks bad</li>\n<li>Hoeffding on Bernoulli bad-bits ⇒ $e^{-k/8}$</li>\n<li>Choose $k\\asymp\\log(1/\\delta)$, spend rest on block size $m$</li>\n</ol>\n<p>Rate: $O\\big(\\sigma\\sqrt{\\log(1/\\delta)/N}\\big)$ with only finite variance.</p>\n",
+      "refs": [
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Hoeffding"
+        }
+      ]
+    },
+    {
+      "id": "mom-parameters",
+      "title": "Choosing $k$ and $m$",
+      "html": "\n<p>Budget $N=km$ samples. Want median failure $\\le\\delta$.</p>\n<ol>\n<li>From Hoeffding on bad-bits: need $k\\gtrsim 8\\log(1/\\delta)$ (or $k\\ge 8\\log(1/\\delta)$ style).</li>\n<li>Spend remaining $m=N/k$ to drive Chebyshev width $\\sigma/\\sqrt{m}$ down.</li>\n<li>Final deviation: $O\\big(\\sigma\\sqrt{\\log(1/\\delta)/N}\\big)$ — same rate shape as sub-Gaussian means, with only variance.</li>\n</ol>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"mom-blocks\" width=\"640\" height=\"200\"></canvas>\n<figcaption>Keep $k$ just large enough for $\\delta$; give the rest to $m$.</figcaption>\n</figure>\n",
+      "refs": [
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 MoM solutions"
+        }
+      ]
+    }
+  ]
+}

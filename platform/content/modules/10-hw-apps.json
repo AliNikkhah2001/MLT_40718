@@ -1,0 +1,70 @@
+{
+  "id": "10-hw-apps",
+  "title": "10 · HW1 applications",
+  "order": 10,
+  "slides": [
+    {
+      "id": "hw1-checklist",
+      "title": "HW1 attack checklist",
+      "html": "\n<ol>\n<li><strong>Name the object</strong> — sum? function of independents? median of blocks?</li>\n<li><strong>Pick the inequality</strong> — Chebyshev / Hoeffding / McDiarmid.</li>\n<li><strong>Get constants</strong> — ranges $(b_i-a_i)$ or differences $c_i$.</li>\n<li><strong>Union bound?</strong> — finite grid / finite class / $2^n$ cuts.</li>\n<li><strong>Asymptotics?</strong> — invert for $n(\\varepsilon,\\delta)$ or feed BC I for a.s.</li>\n</ol>\n<div class=\"box thm\"><span class=\"label\">Common pitfall</span>\nApplying a pointwise bound to a data-dependent $\\hat h$ (or to $\\sup_h$) without a union / complexity step.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "Full Q&A guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Lesson PDF"
+        }
+      ]
+    },
+    {
+      "id": "amplification",
+      "title": "Amplifying a weak random algorithm",
+      "html": "\n<p>Success probability $\\ge 1/2+\\gamma$. Repeat $N$ odd times, take majority.\nHoeffding ⇒ error $\\le e^{-2N\\gamma^2}$; invert to pick $N$.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Lesson invert bound"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Hoeffding"
+        }
+      ]
+    },
+    {
+      "id": "coloring",
+      "title": "Chromatic number concentration",
+      "html": "\n<p>$\\chi(G-v)\\le\\chi(G)\\le\\chi(G-v)+1$ ⇒ vertex exposure has $c_i\\le 1$ ⇒\n$\\mathbb{P}(|\\chi-\\mathbb{E}\\chi|\\ge t)\\le 2e^{-2t^2/n}$.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "McDiarmid setup"
+        }
+      ]
+    },
+    {
+      "id": "cuts",
+      "title": "Balanced cut densities look alike",
+      "html": "\n<p>One cut: Hoeffding with $m=|S|(n-|S|)$ edges.\nAll balanced cuts: union bound $\\le 2^n$; need $m=\\Theta(n^2)$ so the exponent beats $n\\log 2$.\nThen BC along nested graphs ⇒ a.s. uniform convergence.</p>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Ch. 4–5 tools"
+        }
+      ]
+    },
+    {
+      "id": "peaks",
+      "title": "Peaks in a random sequence",
+      "html": "\n<p>$\\mathbb{P}(\\mathrm{peak})=1/3$ by symmetry of $3!$ orders.\nChanging one $X_i$ affects at most 3 peak bits ⇒ McDiarmid with $\\sum c_i^2=9n$.\nBC upgrades concentration to $P_n/n\\to 1/3$ a.s.</p>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "McDiarmid"
+        }
+      ]
+    }
+  ]
+}

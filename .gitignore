@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+*.pyc
+Homeworks/HW1/study/__pycache__/
