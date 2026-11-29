@@ -1,0 +1,14 @@
+{
+  "course": "MLT_40718",
+  "title": "Machine Learning Theory",
+  "events": [
+    {
+      "date": "2026-11-01",
+      "title": "Homework 1 in progress",
+      "type": "deadline",
+      "href": "../homeworks/",
+      "note": "See HW1 guide",
+      "course": "MLT_40718"
+    }
+  ]
+}

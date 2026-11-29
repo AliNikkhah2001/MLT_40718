@@ -28,3 +28,8 @@ Or clone only this course:
 ```bash
 git clone https://github.com/AliNikkhah2001/MLT_40718.git
 ```
+
+## Unified academic theme
+
+All AI MSc course pages share an elite academic classic theme (local OFL Google Fonts, calligraphy drop caps, calendar, work log, homework prep, and study map). See `assets/FONTS.md`.
+
