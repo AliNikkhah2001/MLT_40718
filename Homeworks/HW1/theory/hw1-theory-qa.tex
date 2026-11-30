@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../../../_shared/latex/hw-qa-template}
+\hwmeta{MLT 40718 · Machine Learning Theory}{Homework 1 · Theory Q/A}{Fall 1405 · Sharif CE}
+\begin{document}
+\maketitle
+\noindent\textit{Distilled from} \texttt{study/\_solutions\_full.py} / \texttt{hw1-theory-guide.html}. Answers reviewed in place; not rewritten from scratch.
+
+\section{Problem 1. A little probability (20)}
+
+\begin{partq}[a]
+What is a probability space $(\Omega,\mathcal{F},\Prb)$? Define components and axioms.
+\end{partq}
+\begin{solution}
+$\Omega$ nonempty sample space; $\mathcal{F}$ a $\sigma$-algebra (contains $\Omega$, closed under complements and countable unions); $\Prb:\mathcal{F}\to[0,1]$ with $\Prb(\Omega)=1$ and countable additivity on disjoint unions.
+\finalans{$(\Omega,\mathcal{F},\Prb)$ with $\sigma$-algebra and countable additivity.}
+\end{solution}
+
+\begin{partq}[b]
+If $B_1\supseteq B_2\supseteq\cdots$, prove $\Prb(\bigcap_k B_k)=\lim_k\Prb(B_k)$.
+\end{partq}
+\begin{solution}
+$B_\infty:=\bigcap_k B_k$, shells $D_k:=B_k\setminus B_{k+1}$. Then $B_1=B_\infty\,\dot\cup\,\bigsqcup_k D_k$, so $\Prb(B_n)=\Prb(B_\infty)+\sum_{k\ge n}\Prb(D_k)$. The series converges $\Rightarrow$ tails $\to 0$ $\Rightarrow$ continuity from above.
+\finalans{$\Prb(B_n)\to\Prb(B_\infty)$.}
+\end{solution}
+
+\begin{partq}[c]
+Prove $\sum_n\Prb(A_n)<\infty\Rightarrow\Prb(\limsup_n A_n)=0$ (Borel--Cantelli I).
+\end{partq}
+\begin{solution}
+$B_k:=\bigcup_{n\ge k}A_n\downarrow\limsup A_n$. Union bound: $\Prb(B_k)\le\sum_{n\ge k}\Prb(A_n)\to 0$. Continuity from above $\Rightarrow\Prb(\limsup A_n)=0$. No independence used.
+\finalans{$\Prb(\limsup A_n)=0$.}
+\end{solution}
+
+\begin{partq}[d]
+For fixed $t$, compute $\E\widehat F_n(t)$, $\mathrm{Var}(\widehat F_n(t))$, show $\widehat F_n(t)\xrightarrow{P}F(t)$.
+\end{partq}
+\begin{solution}
+$\widehat F_n(t)=\tfrac1n\sum_i 1_{\{X_i\le t\}}$ with i.i.d.\ Bern$(F(t))$. $\E=F(t)$, $\mathrm{Var}=F(1-F)/n\le 1/(4n)$. Chebyshev $\Rightarrow$ convergence in probability.
+\finalans{$\E=F$, $\mathrm{Var}=F(1-F)/n$, $\widehat F_n\xrightarrow{P}F$.}
+\end{solution}
+
+\begin{partq}[e]
+For $A_n^{(\eps)}=\{|\widehat F_n(t)-F(t)|\ge\eps\}$, prove $\Prb(\limsup_n A_n^{(\eps)})=0$.
+\end{partq}
+\begin{solution}
+$\widehat F_n$ changes by $\le 1/n$ in one coordinate ($c_i=1/n$). McDiarmid/Hoeffding: $\Prb(A_n^{(\eps)})\le 2e^{-2n\eps^2}$. Summable $\Rightarrow$ BC~I.
+\finalans{a.s.\ only finitely many $\eps$-deviations.}
+\end{solution}
+
+\begin{partq}[f]
+Show $B_t=\bigcup_m\limsup_n A_n^{(1/m)}$ and conclude a.s.\ pointwise convergence.
+\end{partq}
+\begin{solution}
+Non-convergence $\Leftrightarrow$ some $\eps>0$ fails i.o.\ Taking $\eps=1/m$ yields the union. Each limsup null by~(e); countable union null $\Rightarrow\widehat F_n(t)\xrightarrow{a.s.}F(t)$.
+\finalans{$\widehat F_n(t)\xrightarrow{a.s.}F(t)$.}
+\end{solution}
+
+\begin{partq}[g]
+Prove $\sup_t|\widehat F_n-F|\le\tfrac1m+\max_{1\le j<m}\{|\widehat F_n(t_j)-F(t_j)|,|\widehat F_n(t_j^-)-F(t_j^-)|\}$.
+\end{partq}
+\begin{solution}
+Quantiles $t_j=\inf\{t:F(t)\ge j/m\}$ give consecutive $F$-levels differing by $\le 1/m$. Monotonicity sandwiches any $t$ between grid endpoints (left limits for atoms).
+\finalans{Discretization gap $1/m$ plus max grid deviations.}
+\end{solution}
+
+\begin{partq}[h]
+Prove the $4(m-1)e^{-2n\eps^2}$ bound; with $m=n$ and BC~I conclude Glivenko--Cantelli.
+\end{partq}
+\begin{solution}
+Uniform deviation $>1/m+\eps$ forces some grid deviation $>\eps$ among $2(m-1)$ endpoints. Each has prob.\ $\le 2e^{-2n\eps^2}$; union $\le 4(m-1)e^{-2n\eps^2}$.
+Choose $m=n$ and $\eps_n\to 0$ with $\sum_n n e^{-2n\eps_n^2}<\infty$ (e.g.\ $\eps_n=n^{-1/4}$). BC~I $\Rightarrow\sup_t|\widehat F_n-F|\to 0$ a.s.
+\finalans{Glivenko--Cantelli a.s.\ uniform convergence.}
+\end{solution}
+
+\section{Problem 2. Median of means (15)}
+\begin{question}
+$X_1,\dots,X_N$ i.i.d., mean $\mu$, variance $\sigma^2\in(0,\infty)$. For (a)--(d): $N=km$, $k$ odd; $\hat\mu=\mathrm{median}(Y_1,\dots,Y_k)$.
+\end{question}
+
+\begin{partq}[a]
+Compute $\E Y_j$, $\mathrm{Var}(Y_j)$; show $\Prb(|Y_j-\mu|\ge 2\sigma/\sqrt{m})\le 1/4$.
+\end{partq}
+\begin{solution}
+$\E Y_j=\mu$, $\mathrm{Var}=\sigma^2/m$. Chebyshev at $t=2\sigma/\sqrt{m}$ gives $\le 1/4$.
+\finalans{$\E=\mu$, $\mathrm{Var}=\sigma^2/m$, bad-block prob.\ $\le 1/4$.}
+\end{solution}
+
+\begin{partq}[b]
+$Z_j=1_{\{|Y_j-\mu|\ge 2\sigma/\sqrt{m}\}}$ independent with $\E Z_j\le 1/4$.
+\end{partq}
+\begin{solution}
+Disjoint independent blocks $\Rightarrow$ independent $Y_j$ and $Z_j$; means $\le 1/4$ by~(a).
+\finalans{Independent Bernoullis, mean $\le 1/4$.}
+\end{solution}
+
+\begin{partq}[c]
+$|\hat\mu-\mu|\ge 2\sigma/\sqrt{m}\Rightarrow\sum Z_j\ge(k+1)/2$.
+\end{partq}
+\begin{solution}
+If fewer than $(k+1)/2$ blocks are bad, a majority of $Y_j$ lie in $(\mu-\eps,\mu+\eps)$; for odd $k$ the median stays inside. Contrapositive gives the claim.
+\finalans{Median outside $\Rightarrow$ majority of blocks bad.}
+\end{solution}
+
+\begin{partq}[d]
+$\Prb(|\hat\mu-\mu|\ge 2\sigma/\sqrt{m})\le e^{-k/8}$.
+\end{partq}
+\begin{solution}
+Event $\subseteq\{\sum Z_j\ge(k+1)/2\}$. Hoeffding on $[0,1]$ bits with mean $\le 1/4$ and deviation $\ge k/4$ yields $e^{-k/8}$.
+\finalans{$\le e^{-k/8}$.}
+\end{solution}
+
+\begin{partq}[e]
+Under $N\ge 16\log(2/\delta)+4$, prove $|\hat\mu-\mu|\le 10\sigma\sqrt{\log(2/\delta)/N}$ w.p.\ $\ge 1-\delta$.
+\end{partq}
+\begin{solution}
+Smallest odd $k\ge 8\log(2/\delta)$ satisfies $k\le N/2$. Then $m=\lfloor N/k\rfloor\ge N/(2k)$. Part~(d): failure $\le e^{-k/8}\le\delta/2$. On the good event $2/\sqrt{m}\le 10\sqrt{\log(2/\delta)/N}$.
+\finalans{Rate $O(\sigma\sqrt{\log(1/\delta)/N})$ w.p.\ $1-\delta$.}
+\end{solution}
+
+\section{Problem 3. Infinite coins (15)}
+
+\begin{partq}[a]
+Show a.s., for all $j\ge 1$, $\widehat p_n(j)\to 1/2$.
+\end{partq}
+\begin{solution}
+Fix $j$: Hoeffding + BC~I $\Rightarrow\widehat p_n(j)\to 1/2$ a.s. Countable union over $j$ of null sets is null (simultaneous pointwise, not uniform).
+\finalans{a.s.\ $\forall j:\widehat p_n(j)\to 1/2$.}
+\end{solution}
+
+\begin{partq}[b]
+For every $n\ge 1$, a.s.\ some coin is heads in all of the first $n$ rounds.
+\end{partq}
+\begin{solution}
+One coin has probability $2^{-n}$. Among first $m$ coins, $\Prb(\text{none})=(1-2^{-n})^m\to 0$ as $m\to\infty$.
+\finalans{a.s.\ an all-heads coin exists for each $n$.}
+\end{solution}
+
+\begin{partq}[c]
+Conclude a.s.\ $\sup_j|\widehat p_n(j)-1/2|=1/2$ for every $n$; why no contradiction with~(a).
+\end{partq}
+\begin{solution}
+On~(b), some coin has $\widehat p_n=1$, so $\sup=1/2$. Intersect over countable $n$. No contradiction:~(a) fixes $j$ then $n\to\infty$; the supremum lets the worst coin depend on $n$.
+\finalans{Pointwise $\neq$ uniform convergence.}
+\end{solution}
+
+\section{Problem 4. Coloring a random graph (15)}
+
+\begin{partq}[a]
+Prove $\chi(G-v)\le\chi(G)\le\chi(G-v)+1$; edge edits at one vertex change $\chi$ by at most $1$.
+\end{partq}
+\begin{solution}
+Restriction gives the left inequality; add a fresh color for $v$ for the right. Edge edits at $v$ leave $G-v$ fixed, so $\chi$ moves by $\le 1$.
+\finalans{$\chi$ is $1$-Lipschitz in a vertex's incident edges.}
+\end{solution}
+
+\begin{partq}[b]
+$Z_i$ encodes edges from $i$ to $\{1,\dots,i-1\}$. Show independence and $\chi(G)=g(Z)$ with $c_i\le 1$.
+\end{partq}
+\begin{solution}
+Disjoint edge bundles are independent. Edge set (hence $\chi$) is a function of $(Z_i)$. Changing $Z_i$ edits edges only at $i$, so $c_i\le 1$ by~(a).
+\finalans{Independent exposure; McDiarmid constants $c_i\le 1$.}
+\end{solution}
+
+\begin{partq}[c]
+$\Prb(|\chi(G)-\E\chi(G)|\ge t)\le 2e^{-2t^2/n}$.
+\end{partq}
+\begin{solution}
+McDiarmid with $\sum c_i^2=n$ yields exactly this tail (width independent of $p$).
+\finalans{$2e^{-2t^2/n}$.}
+\end{solution}
+
+\section{Problem 5. Peaks (bonus, 20)}
+\begin{question}
+$X_i$ i.i.d.\ Unif$[0,1]$; peak if $X_{i-1}<X_i>X_{i+1}$; $P_n=$ number of peaks.
+\end{question}
+
+\begin{partq}[a]
+Show $\Prb(i\text{ is a peak})=1/3$ and $\E P_n=(n-2)/3$.
+\end{partq}
+\begin{solution}
+Continuous i.i.d.\ $\Rightarrow$ $3!=6$ orderings equally likely; $2$ have middle largest. Linearity: $\E P_n=(n-2)/3$.
+\finalans{$\E P_n=(n-2)/3$.}
+\end{solution}
+
+\begin{partq}[b]
+Changing one $X_i$ alters peak status of at most three indices.
+\end{partq}
+\begin{solution}
+Site $j$ depends on $(X_{j-1},X_j,X_{j+1})$; $X_i$ appears only for $j\in\{i-1,i,i+1\}$. Thus $|\Delta P_n|\le 3$.
+\finalans{$c_i=3$.}
+\end{solution}
+
+\begin{partq}[c]
+$\Prb(|P_n-(n-2)/3|\ge t)\le 2\exp(-2t^2/(9n))$.
+\end{partq}
+\begin{solution}
+McDiarmid with $\sum c_i^2=9n$ gives the stated tail.
+\finalans{$2\exp(-2t^2/(9n))$.}
+\end{solution}
+
+\begin{partq}[d]
+Prove $P_n/n\xrightarrow{a.s.}1/3$.
+\end{partq}
+\begin{solution}
+$\E P_n/n\to 1/3$. With $t_n=n^{2/3}$, McDiarmid tails are summable; BC~I $\Rightarrow(P_n-\E P_n)/n\to 0$ a.s.
+\finalans{$P_n/n\xrightarrow{a.s.}1/3$.}
+\end{solution}
+
+\section{Problem 6. Amplifying randomized algorithms (15)}
+\begin{question}
+Correct w.p.\ $\ge 1/2+\gamma$; $N$ independent odd runs; majority vote.
+\end{question}
+
+\begin{partq}[a]
+$\E S_N\ge N(1/2+\gamma)$; majority errs iff $S_N<N/2$.
+\end{partq}
+\begin{solution}
+Linearity for the lower bound on $\E S_N$. Odd $N$ $\Rightarrow$ no ties, so majority fails iff $S_N<N/2$.
+\finalans{As stated.}
+\end{solution}
+
+\begin{partq}[b]
+$\Prb(\text{majority error})\le e^{-2N\gamma^2}$.
+\end{partq}
+\begin{solution}
+Error $\subseteq\{S_N-\E S_N\le -N\gamma\}$. One-sided Hoeffding for $[0,1]$ summands yields $e^{-2N\gamma^2}$.
+\finalans{$\le e^{-2N\gamma^2}$.}
+\end{solution}
+
+\begin{partq}[c]
+Odd $N\ge\tfrac1{2\gamma^2}\log\tfrac1\eps$ implies success probability $\ge 1-\eps$.
+\end{partq}
+\begin{solution}
+Need $e^{-2N\gamma^2}\le\eps$, i.e.\ the displayed sample complexity; take the smallest odd integer at least that large.
+\finalans{$N=\Omega(\gamma^{-2}\log(1/\eps))$.}
+\end{solution}
+
+\begin{partq}[d]
+Why is independence of runs necessary?
+\end{partq}
+\begin{solution}
+Hoeffding multiplies MGFs only under independence. Without it, $N$ correlated copies of a weak run need not amplify.
+\finalans{Independence required for Hoeffding/McDiarmid.}
+\end{solution}
+
+\section{Problem 7. All balanced cuts look alike (20)}
+\begin{question}
+$G_n\sim G(n,p)$; balanced cuts $\mathcal{S}_n$; empirical cut density $\widehat p_n(S)$.
+\end{question}
+
+\begin{partq}[a]
+For fixed $S$, find $\E\widehat p_n(S)$ and prove the Hoeffding tail $2e^{-2|S|(n-|S|)\eps^2}$.
+\end{partq}
+\begin{solution}
+$m=|S|(n-|S|)$ cross-edges, each Bern$(p)$, so $\E\widehat p_n(S)=p$. Hoeffding for the average of $m$ $[0,1]$ variables.
+\finalans{$\E=p$; tail $2e^{-2m\eps^2}$.}
+\end{solution}
+
+\begin{partq}[b]
+$|\mathcal{S}_n|\le 2^n$ and $\Prb(\sup|\widehat p_n-p|\ge\eps)\le 2^{n+1}e^{-4n^2\eps^2/9}$.
+\end{partq}
+\begin{solution}
+At most $2^n$ subsets. Balanced cuts: $m\ge 2n^2/9$. Union bound: $\le 2^n\cdot 2e^{-2m\eps^2}\le 2^{n+1}e^{-4n^2\eps^2/9}$.
+\finalans{Union bound with $m\ge 2n^2/9$.}
+\end{solution}
+
+\begin{partq}[c]
+W.p.\ $\ge 1-\delta$, the displayed square-root bound on $\sup|\widehat p_n-p|$.
+\end{partq}
+\begin{solution}
+Require $2^{n+1}e^{-4n^2\eps^2/9}\le\delta$; solve for $\eps$ to obtain
+$\eps\le\sqrt{9((n+1)\log 2+\log(1/\delta))/(4n^2)}$.
+\finalans{High-probability rate as in the handout.}
+\end{solution}
+
+\begin{partq}[d]
+If $G_n$ are induced subgraphs of one infinite ER graph, prove $\sup|\widehat p_n-p|\xrightarrow{a.s.}0$.
+\end{partq}
+\begin{solution}
+Choose $\eps_n\to 0$ slowly enough that failure probabilities from~(b) are summable (e.g.\ $\eps_n^2\asymp(\log n)/n$). BC~I + nesting into one probability space.
+\finalans{a.s.\ uniform cut-density convergence.}
+\end{solution}
+
+\end{document}

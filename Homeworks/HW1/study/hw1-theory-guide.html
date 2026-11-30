@@ -851,7 +851,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 </details>
 <details class="qa a" id="q1e-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">1.(e) · McDiarmid + BC</span></summary>
-  <div class="qa-body"><ol class="steps"><li>As a function of the sample, $\widehat F_n(t)$ changes by at most $1/n$ when one coordinate changes, so $c_i=1/n$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>McDiarmid/Hoeffding: $\mathbb{P}(A_n^{(arepsilon)})\le 2e^{-2n\varepsilon^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li><li>$\sum_n 2e^{-2n\varepsilon^2}<\infty$.  </li><li>BC I: a.s. only finitely many $\varepsilon$-deviations occur. <a class="why" href="#topic-borel-cantelli">why?</a> </li></ol></div>
+  <div class="qa-body"><ol class="steps"><li>As a function of the sample, $\widehat F_n(t)$ changes by at most $1/n$ when one coordinate changes, so $c_i=1/n$. <a class="why" href="#topic-mcdiarmid">why?</a> </li><li>McDiarmid/Hoeffding: $\mathbb{P}(A_n^{(\varepsilon)})\le 2e^{-2n\varepsilon^2}$. <a class="why" href="#topic-hoeffding">why?</a> </li><li>$\sum_n 2e^{-2n\varepsilon^2}<\infty$.  </li><li>BC I: a.s. only finitely many $\varepsilon$-deviations occur. <a class="why" href="#topic-borel-cantelli">why?</a> </li></ol></div>
 </details>
 
 
@@ -920,7 +920,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 
 <details class="qa q" id="q2d" open>
   <summary><span class="kind">Question</span><span class="summary-title">2.(d) · Exponential MoM tail</span></summary>
-  <div class="qa-body"><p>$\mathbb{P}(|\hat\mu-\mu|\ge 2\sigma/\sqrt{m})\le e^{-k/8}$.</div>
+  <div class="qa-body"><p>$\mathbb{P}(|\hat\mu-\mu|\ge 2\sigma/\sqrt{m})\le e^{-k/8}$.</p></div>
 </details>
 <details class="qa a" id="q2d-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">2.(d) · Exponential MoM tail</span></summary>
@@ -994,7 +994,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 
 <details class="qa q" id="q4c" open>
   <summary><span class="kind">Question</span><span class="summary-title">4.(c) · Concentration</span></summary>
-  <div class="qa-body"><p>$\mathbb{P}(|\chi(G)-\mathbb{E}\chi(G)|\ge t)\le 2e^{-2t^2/n}$.</div>
+  <div class="qa-body"><p>$\mathbb{P}(|\chi(G)-\mathbb{E}\chi(G)|\ge t)\le 2e^{-2t^2/n}$.</p></div>
 </details>
 <details class="qa a" id="q4c-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">4.(c) · Concentration</span></summary>
@@ -1060,7 +1060,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 
 <details class="qa q" id="q6b" open>
   <summary><span class="kind">Question</span><span class="summary-title">6.(b) · Hoeffding tail</span></summary>
-  <div class="qa-body"><p>$\mathbb{P}(\text{majority error})\le e^{-2N\gamma^2}$.</div>
+  <div class="qa-body"><p>$\mathbb{P}(\text{majority error})\le e^{-2N\gamma^2}$.</p></div>
 </details>
 <details class="qa a" id="q6b-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">6.(b) · Hoeffding tail</span></summary>
@@ -1093,7 +1093,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 
 <details class="qa q" id="q7a" open>
   <summary><span class="kind">Question</span><span class="summary-title">7.(a) · One-cut concentration</span></summary>
-  <div class="qa-body"><p>For fixed $S$, find $\mathbb{E}\widehat p_n(S)$ and prove the Hoeffding tail $2e^{-2|S|(n-|S|)\varepsilon^2}$.</div>
+  <div class="qa-body"><p>For fixed $S$, find $\mathbb{E}\widehat p_n(S)$ and prove the Hoeffding tail $2e^{-2|S|(n-|S|)\varepsilon^2}$.</p></div>
 </details>
 <details class="qa a" id="q7a-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">7.(a) · One-cut concentration</span></summary>
@@ -1103,7 +1103,7 @@ From $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$, recover the Q7(c) formula.
 
 <details class="qa q" id="q7b" open>
   <summary><span class="kind">Question</span><span class="summary-title">7.(b) · Uniform over cuts</span></summary>
-  <div class="qa-body"><p>$|\mathcal{S}_n|\le 2^n$ and $\mathbb{P}(\sup|\widehat p_n-p|\ge\varepsilon)\le 2^{n+1}e^{-4n^2\varepsilon^2/9}$.</div>
+  <div class="qa-body"><p>$|\mathcal{S}_n|\le 2^n$ and $\mathbb{P}(\sup|\widehat p_n-p|\ge\varepsilon)\le 2^{n+1}e^{-4n^2\varepsilon^2/9}$.</p></div>
 </details>
 <details class="qa a" id="q7b-sol">
   <summary><span class="kind">Solution</span><span class="summary-title">7.(b) · Uniform over cuts</span></summary>
