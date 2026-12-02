@@ -70,6 +70,21 @@
     `;
   }
 
+  function attachSlideQuiz(art, slide) {
+    if (!slide.quiz || !slide.quiz.length) return;
+    const body = art.querySelector(".body");
+    if (!body || body.querySelector("[data-quiz]")) return;
+    const host = document.createElement("div");
+    host.setAttribute("data-quiz", JSON.stringify(slide.quiz));
+    body.appendChild(host);
+  }
+
+  function enhancePlayground(root) {
+    if (!window.CoursePlayground) return;
+    window.CoursePlayground.enhance(root);
+    window.CoursePlayground.enhanceQuizzes(root);
+  }
+
   function mountSlides() {
     const stage = $(".stage");
     stage.innerHTML = "";
@@ -79,9 +94,11 @@
       art.id = `slide-${i}`;
       art.dataset.module = item.moduleId;
       art.innerHTML = buildSlideHTML(item.slide, item.moduleTitle);
+      attachSlideQuiz(art, item.slide);
       stage.appendChild(art);
     });
     renderMath(stage);
+    enhancePlayground(stage);
     drawPlots();
   }
 
@@ -139,6 +156,9 @@
     updateUI();
     $(".stage").scrollTop = 0;
     // Redraw plots on the newly visible slide (hidden canvases have width 0).
+    // Re-enhance playgrounds/quizzes that may appear only on the active slide.
+    const active = $(`#slide-${i}`);
+    if (active) enhancePlayground(active);
     requestAnimationFrame(drawPlots);
   }
 

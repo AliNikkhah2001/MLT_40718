@@ -4,13 +4,129 @@
   "order": 4,
   "slides": [
     {
-      "id": "prob-space",
-      "title": "Probability space $(\\Omega,\\mathcal{F},\\mathbb{P})$",
-      "html": "\n<p>$\\Omega$ = outcomes · $\\mathcal{F}$ = allowed events · $\\mathbb{P}$ = scores in $[0,1]$.</p>\n<div class=\"box thm\"><span class=\"label\">Axioms</span>\n$\\mathbb{P}(\\Omega)=1$, and for pairwise disjoint $A_n$,\n$$\\mathbb{P}\\Big(\\bigcup_n A_n\\Big)=\\sum_n\\mathbb{P}(A_n).$$\nCountable additivity is essential for continuity of $\\mathbb{P}$ and Borel–Cantelli.\n</div>\n",
+      "id": "ask-prob",
+      "title": "What do we need from probability?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nEvery concentration and learning claim is a statement about random variables on a probability space.\nWe need a working dictionary: events, indicators, expectation, variance, independence/i.i.d., and the moment-generating function that unlocks Chernoff.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> $(\\Omega,\\mathcal{F},\\mathbb{P})$, $\\mathbb{E}$, $\\mathrm{Var}$, indicators, MGF, i.i.d.<br/>\n<strong>Hop 1:</strong> the triple $(\\Omega,\\mathcal{F},\\mathbb{P})$; $\\mathbb{E}[X]$, $\\mathrm{Var}(X)$, indicators; MGF.<br/>\n<strong>Hop 2:</strong> linearity of expectation; independence ⇒ variance of sums; why MGF unlocks Chernoff.\nYou need hop 2 because Hoeffding’s product step is literally independence of MGFs, and Chebyshev needs $\\mathrm{Var}(\\bar X)=\\sigma^2/n$.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>random variable</dfn> is a measurable function $X:\\Omega\\to\\mathbb{R}$. We define each object carefully below.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Dictionary before tails</span>\nEvery later “with high probability” claim is an event on some $(\\Omega,\\mathcal{F},\\mathbb{P})$.\nI refuse to write Hoeffding until I can name the random variables, their ranges, and whether independence is used for variance or for MGFs.\nThis module is that refusal turned into slides.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 2"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "type": "video",
+          "id": "mit-ocw-prob",
+          "label": "MIT 6.041 intro"
+        },
+        {
+          "id": "statproof-toc",
+          "label": "StatProofBook ToC",
+          "url": "https://statproofbook.github.io/I/ToC.html"
+        }
+      ]
+    },
+    {
+      "id": "history-prob",
+      "title": "History & course applications",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Arc</span>\nExpectation and variance are 18th–19th century probability. MGFs / Laplace transforms became the Chernoff method’s engine in the mid-20th century.\nStatProofBook collects short proofs of linearity, variance additivity, and Markov — the same lemmas HW1 quietly uses.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nCourse HW1 Problem 1(a)–(b) style warm-ups; all of modules 05–09. Outside: any statistical learning text’s probability appendix.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Measure-theory rabbit hole?</span>\nPart 1 only needs discrete/continuous intuition plus indicator algebra. We will not build outer measures here.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this module is the spine</span>\nSkip it and “apply Hoeffding” becomes cargo cult.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Why StatProofBook chips exist</span>\nLinearity, variance additivity, and Markov are short proofs — easy to “know” and still mis-apply.\nOpening the StatProofBook page once while doing the warm-up prevents cargo-cult citations later.\nMeasure-theory rabbit holes are optional; indicator algebra is not.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-toc",
+          "label": "StatProofBook ToC",
+          "url": "https://statproofbook.github.io/I/ToC.html"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hop2-linearity",
+      "title": "Hop 2: linearity of expectation",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: linearity</span>\nFor integrable $X,Y$ and scalars $a,b$: $\\mathbb{E}[aX+bY]=a\\mathbb{E}X+b\\mathbb{E}Y$. No independence required.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nTwo indicators $\\mathbf{1}_A,\\mathbf{1}_B$: $\\mathbb{E}(\\mathbf{1}_A+\\mathbf{1}_B)=\\mathbb{P}(A)+\\mathbb{P}(B)$ even if $A,B$ overlap heavily.\n</div>\n<div class=\"box step\"><span class=\"label\">Local justification (discrete)</span>\n$\\mathbb{E}X=\\sum_\\omega X(\\omega)\\mathbb{P}(\\omega)$. Summing $aX+bY$ termwise pulls out $a,b$ — StatProofBook mean-lin.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Confusing with variance?</span>\nVariance needs independence (or zero covariance) to add. Linearity never does. This is the most common Part-1 mix-up.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nUnion bound proofs, empirical means, and risk $R(h)=\\mathbb{E}\\ell$ all use linearity constantly.\n</div>\n<div class=\"box think\"><span class=\"label\">Orient before I use it on HW</span>\nThis hop is not a “trick” — it is the definition of expectation extended to finite combinations.\nI am checking whether I may pull constants through $\\mathbb{E}$ and add contributions without assuming $X$ and $Y$ ignore each other.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up with numbers</span>\nRoll one fair die: $X$ is the face, $\\mathbb{E}X=3.5$. Let $Y=X$ (perfectly dependent).\nStill $\\mathbb{E}(2X+Y)=2\\mathbb{E}X+\\mathbb{E}Y=3\\times 3.5=10.5$, matching the brute-force average of $2x+x=3x$ over six outcomes.\n</div>\n<div class=\"box step\"><span class=\"label\">Continuous sketch</span>\nFor a density $f_X$, $\\mathbb{E}[aX+bY]=\\int (ax+by)f_{X,Y}(x,y)\\,dx\\,dy$.\nFactor $a$ and $b$ outside the integral and split the integral — the same algebra as discrete summation, only with integrals instead of sums.\n<em>Why:</em> expectation is a weighted average; linear weights commute with averaging.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Expectation undefined?</span>\nLinearity is stated for integrable random variables. Cauchy draws have no finite mean; I cannot invoke this identity to “cancel” diverging terms.\nThat limitation is why MoM (module 09) exists when the first moment itself is unstable.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Linearity never asked for independence</span>\nThe discrete proof is termwise summing $X(\\omega)\\mathbb{P}(\\omega)$ — independence never enters.\nI annotate every HW draft: “lin ✓ (no indep)” vs “var add (needs indep)” vs “MGF product (needs indep).”\nThat annotation catches the most common Part-1 mix-up.\n\nLet $A=B$ with $\\mathbb{P}(A)=0.3$. Then $\\mathbb{E}(\\mathbf{1}_A+\\mathbf{1}_B)=0.6$ while $\\mathbb{P}(A\\cup B)=0.3$.\nLinearity counts with multiplicity; probabilities of unions need inclusion-exclusion.\nIndependence was never consulted.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-mean-lin",
+          "label": "StatProofBook linearity",
+          "url": "https://statproofbook.github.io/P/mean-lin.html"
+        },
+        {
+          "id": "statproof-toc",
+          "label": "StatProofBook ToC",
+          "url": "https://statproofbook.github.io/I/ToC.html"
+        }
+      ]
+    },
+    {
+      "id": "hop2-var-indep",
+      "title": "Hop 2: independence ⇒ Var of sums",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: independence (r.v.s)</span>\n$X,Y$ independent if $\\mathbb{P}(X\\in A,Y\\in B)=\\mathbb{P}(X\\in A)\\mathbb{P}(Y\\in B)$ for measurable $A,B$ (equivalently, joint cdf factors).\n</div>\n<div class=\"box step\"><span class=\"label\">Variance additivity</span>\nIf $X_1,\\dots,X_n$ independent with finite variances,\n$\\mathrm{Var}(\\sum X_i)=\\sum\\mathrm{Var}(X_i)$ (StatProofBook var-add).\n<em>Why:</em> cross terms $\\mathbb{E}[(X_i-\\mu_i)(X_j-\\mu_j)]=0$ for $i\\neq j$.\n</div>\n<div class=\"box example\"><span class=\"label\">i.i.d. mean</span>\n$\\mathrm{Var}(\\bar X)=\\sigma^2/n$. That single identity powers Chebyshev and MoM block variances.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dependent summands?</span>\nCross terms may not vanish; $\\mathrm{Var}(\\sum X_i)$ can be much larger (or smaller). Do not write $\\sigma^2/n$ blindly.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Cross terms die under independence</span>\nExpanding $\\mathrm{Var}(\\sum X_i)$ produces diagonal variances plus cross covariances.\nIndependence (or zero correlation) kills the cross terms — that is the entire lemma.\nWriting $\\sigma^2/n$ for dependent data is the silent bug in many wrong solutions.\n\nIndependent fair bits: $\\mathrm{Var}(X_1+X_2)=1/4+1/4=1/2$.\nIf $X_2=X_1$ always, variance is $\\mathrm{Var}(2X_1)=1$, twice as large — cross term refuses to die.\nWriting $\\sigma^2/n$ after dependent sampling silently uses the independent case.\n\nI treat variance additivity as a privilege earned by independence rather than a birthright of sums.\nWhenever a solution writes sigma squared over n, I look backward for the sentence that justified independent identical coordinates.\nDependent data can keep the same marginal variance yet produce a totally different variance for the average.\nThat single observation explains why homework prompts ask whether repeats are independent in amplification problems.\nCross terms are not a technical nuisance; they are the whole difference between the two cases.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-var-add",
+          "label": "StatProofBook var additivity",
+          "url": "https://statproofbook.github.io/P/var-add.html"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-mgf-chernoff",
+      "title": "Hop 2: why MGF unlocks Chernoff",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: MGF</span>\n$M_Z(s)=\\mathbb{E}[e^{sZ}]$ when finite. Log-MGF $\\psi(s)=\\log M_Z(s)$.\n</div>\n<div class=\"box step\"><span class=\"label\">Chernoff seed</span>\nFor $s&gt;0$: $\\mathbb{P}(Z\\ge t)=\\mathbb{P}(e^{sZ}\\ge e^{st})\\le e^{-st}M_Z(s)$ by Markov on the nonnegative $e^{sZ}$.\nIndependence ⇒ $M_{S}(s)=\\prod M_{X_i}(s)$ for $S=\\sum X_i$.\n</div>\n<div class=\"box example\"><span class=\"label\">Coin sketch</span>\nBernoulli($p$) has $M(s)=(1-p)+p e^{s}$. Products of these appear in coin-flip Chernoff bounds.\n</div>\n<div class=\"box whatif\"><span class=\"label\">MGF infinite?</span>\nHeavy tails (e.g. some Pareto) have no MGF in a neighborhood of 0. Fall back to Chebyshev/MoM if variance exists.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Forward pointer</span>\nModule 06 optimizes $s$ and proves Hoeffding’s lemma. Here we only need the dictionary.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Markov on the exponential</span>\nFor $s>0$, $\\{Z\\ge t\\}=\\{e^{sZ}\\ge e^{st}\\}$. Markov on the nonnegative $e^{sZ}$ inserts the MGF.\nIndependence turns the MGF of a sum into a product — Hoeffding’s engine room.\nNo MGF near 0 ⇒ fall back to Chebyshev/MoM if variance exists.\n\n$M(0)=1$ always when the MGF exists. At $s=1$, fair bit has $M=(1+e)/2\\approx1.859$.\nChernoff seed for a sum uses $M^n e^{-st}$. Optimizing $s$ is module 01/06; existence of $M$ is this hop’s contribution.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-space",
+      "title": "Hop 1: probability space $(\\Omega,\\mathcal{{F}},\\mathbb{{P}})$",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: probability space</span>\n$\\Omega$ sample space; $\\mathcal{F}$ a $\\sigma$-algebra of events; $\\mathbb{P}:\\mathcal{F}\\to[0,1]$ a probability measure with $\\mathbb{P}(\\Omega)=1$ and countable additivity.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up: coin</span>\n$\\Omega=\\{H,T\\}$, $\\mathbb{P}(H)=\\mathbb{P}(T)=1/2$. Event “heads” is $\\{H\\}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up: two coins</span>\n$\\Omega=\\{HH,HT,TH,TT\\}$ with equal mass $1/4$ if fair independent coins.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Hand-waving $\\Omega$?</span>\nFor HW1 it is fine to think “random samples” without naming $\\Omega$, but indicators and almost-sure statements secretly live on one.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Keep it light</span>\nWe need the triple as vocabulary for “a.s.” and events $A_n$ in module 05.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: σ-algebra</span>\nA <dfn>$\\sigma$-algebra</dfn> $\\mathcal{F}$ on $\\Omega$ is a family of subsets containing $\\Omega$, closed under complements and under countable unions (hence countable intersections).\nThose sets are the <em>events</em> we are allowed to assign probabilities to.\nFor HW1 it is enough to think “the collection of events”; the closure axioms stop paradoxes with infinite unions in BC proofs.\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "mit-ocw-prob",
+          "label": "MIT 6.041 intro"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-expect-var",
+      "title": "Hop 1: expectation, variance, indicators",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: expectation / variance / indicator</span>\n$\\mathbb{E}X$ is the mean (integral/sum of $X$ d$\\mathbb{P}$).\n$\\mathrm{Var}(X)=\\mathbb{E}(X-\\mathbb{E}X)^2$.\n$\\mathbf{1}_A(\\omega)=1$ if $\\omega\\in A$, else $0$, and $\\mathbb{E}\\mathbf{1}_A=\\mathbb{P}(A)$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up coin</span>\nFair bit $X\\in\\{0,1\\}$: $\\mathbb{E}X=1/2$, $\\mathrm{Var}(X)=1/4$.\n</div>\n<div class=\"box step\"><span class=\"label\">Markov hook</span>\nFor $X\\ge 0$, $\\mathbb{P}(X\\ge a)\\le\\mathbb{E}X/a$ (StatProofBook) — first concentration rung.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Infinite expectation?</span>\nCauchy has no mean; statements about $\\mathbb{E}X$ are meaningless. MoM hypotheses fail.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nWrite $\\mathbb{P}(X\\ge 3)$ as $\\mathbb{E}\\mathbf{1}_{\\{X\\ge 3\\}$ for a score in $\\{0,1,2,3,4\\}$.\n</div>\n<!--unique-density-->\n<div class=\"box step\"><span class=\"label\">Markov and Chebyshev — local statements</span>\n<strong>Markov</strong> (StatProofBook): if $X\\ge0$ and $a>0$, then $\\mathbb{P}(X\\ge a)\\le\\mathbb{E}X/a$.\n<em>Why:</em> $X\\ge a\\mathbf{1}_{\\{X\\ge a\\}$, take expectations.\n<strong>Chebyshev:</strong> apply Markov to $(X-\\mu)^2$ to get $\\mathbb{P}(|X-\\mu|\\ge t)\\le\\mathrm{Var}(X)/t^2$.\n<em>Why the square:</em> it manufactures a nonnegative r.v. whose mean is the variance.\n\nLet $X$ be uniform on $\\{0,1,2,3,4\\}$, mean $2$. Markov at $a=4$ gives $\\mathbb{P}(X\\ge4)\\le2/4=0.5$ while truth is $1/5=0.2$.\nChebyshev using variance $2$ gives a different (still loose) bound on two-sided deviations.\nThe transforms matter more than the constants on homework.\n\nMarkov and Chebyshev are no longer black boxes once I write the local proofs on this slide.\nNonnegativity is the gate for Markov; squaring is the gate that feeds Chebyshev; exponentials will be the gate that feeds Chernoff later.\nI like the uniform-on-five-points numeric because Markov is visibly loose yet still legal — honesty about looseness matters on exams.\nIndicators turn probabilities into expectations so the same inequalities speak about events.\nModule six climbs this ladder; this module installs the first two rungs with statements I can cite without hand-waving.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "statproof-mean-lin",
+          "label": "StatProofBook linearity",
+          "url": "https://statproofbook.github.io/P/mean-lin.html"
         },
         {
           "type": "video",
@@ -20,44 +136,167 @@
       ]
     },
     {
-      "id": "expectation-variance",
-      "title": "Expectation, variance, indicators",
-      "html": "\n<ul>\n<li>Linearity always: $\\mathbb{E}[aX+bY]=a\\mathbb{E}X+b\\mathbb{E}Y$ (no independence needed).</li>\n<li>$\\mathrm{Var}(X)=\\mathbb{E}(X-\\mathbb{E}X)^2$.</li>\n<li>Indicators: $\\mathbb{E}1_A=\\mathbb{P}(A)$; empirical averages are indicator averages.</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">HW1 use</span>\nEmpirical CDF at fixed $t$ is the mean of Bern$(F(t))$ bits.\n</div>\n",
+      "id": "hop1-iid",
+      "title": "Hop 1: i.i.d. samples",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: i.i.d.</span>\nRandom variables are <strong>i.i.d.</strong> if they are independent and identically distributed (same law).\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$n$ fair coin flips: i.i.d. Bernoulli($1/2$). Empirical mean $\\bar X$ has mean $1/2$ and variance $1/(4n)$.\n</div>\n<div class=\"box step\"><span class=\"label\">Why learning assumes i.i.d.</span>\nRisk $\\mathbb{E}\\ell(h(X),Y)$ is defined under a data-generating distribution; the sample is modeled as i.i.d. draws from it. Dependence needs other tools.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Identical but dependent?</span>\nMeans can still behave, but variance formulas and Hoeffding’s product step fail. Time series / Markov data need mixing assumptions.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Why learning assumes i.i.d.</span>\nRisk is an expectation under a data-generating law; the sample is modeled as i.i.d. draws from that law.\nIdentical distribution gives each term the same mean $R(h)$; independence powers Hoeffding’s product and $\\mathrm{Var}(\\bar X)=\\sigma^2/n$.\nDependent streams need mixing assumptions — outside Part 1’s clean theorems.\n\nIdentical margins with strong dependence can keep $\\mathbb{E}\\bar X=\\mu$ while destroying $\\mathrm{Var}(\\bar X)=\\sigma^2/n$ and Hoeffding’s product.\nIndependent but non-identical still allow Hoeffding with heterogeneous ranges.\nLearning’s i.i.d. assumption buys both pieces at once.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 2–3"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "statproof-var-add",
+          "label": "StatProofBook var additivity",
+          "url": "https://statproofbook.github.io/P/var-add.html"
         }
       ]
     },
     {
-      "id": "mgf-intuition",
-      "title": "Moment generating functions (why Chernoff works)",
-      "kicker": "The MGF turns a hard tail into a calculus problem.",
-      "html": "\n<div class=\"box def\"><span class=\"label\">Definition</span>\n$M_X(s)=\\mathbb{E}[e^{sX}]$ for $s$ in a neighborhood of $0$.\n</div>\n<ol>\n<li>Markov on $e^{sX}$: $\\mathbb{P}(X\\ge t)=\\mathbb{P}(e^{sX}\\ge e^{st})\\le e^{-st}M_X(s)$.</li>\n<li>Optimize over $s&gt;0$ (Chernoff method).</li>\n<li>Independence: $M_{X+Y}(s)=M_X(s)M_Y(s)$ — products become sums in the exponent.</li>\n</ol>\n<p class=\"kicker\">Hoeffding’s lemma bounds $M_X(s)$ for bounded centered $X$ by a Gaussian-like $e^{s^2\\sigma^2/2}$.</p>\n",
+      "id": "diagram-indicator",
+      "title": "Diagram: indicator ↔ probability",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Picture the dictionary</span>\nEvents ↔ 0/1 random variables ↔ expectations as probabilities.\n</div>\n<svg viewBox=\"0 0 440 130\" width=\"100%\" height=\"130\" role=\"img\" aria-label=\"Indicator diagram\">\n  <ellipse cx=\"90\" cy=\"65\" rx=\"60\" ry=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"70\" y=\"70\" font-size=\"12\">event A</text>\n  <text x=\"170\" y=\"70\" font-size=\"14\">→</text>\n  <rect x=\"200\" y=\"40\" width=\"90\" height=\"50\" fill=\"#f5e8e8\" stroke=\"#6b1d1d\"/>\n  <text x=\"210\" y=\"70\" font-size=\"12\">1_A ∈ {0,1}</text>\n  <text x=\"300\" y=\"70\" font-size=\"14\">→</text>\n  <text x=\"330\" y=\"70\" font-size=\"12\">E[1_A]=P(A)</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Numeric</span>\nIf $\\mathbb{P}(A)=0.2$, then $\\mathbb{E}\\mathbf{1}_A=0.2$ and $\\mathrm{Var}(\\mathbf{1}_A)=0.2\\cdot 0.8=0.16$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Non-indicator nonnegative X?</span>\nMarkov still applies, but $\\mathbb{E}X$ is no longer a probability.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: events as 0/1 r.v.s</span>\nEvery event $A$ has an indicator $\\mathbf{1}_A$ with $\\mathbb{E}\\mathbf{1}_A=\\mathbb{P}(A)$ and variance $\\mathbb{P}(A)(1-\\mathbb{P}(A))$.\n<em>Why draw this:</em> concentration proofs constantly switch between “probability of a bad event” and “expectation of a nonnegative r.v.”\nMarkov on non-indicators still works; the mean is then not itself a probability.\n</div>\n",
       "refs": [
         {
-          "id": "concentration-intro",
-          "label": "Chernoff / MGF"
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
         },
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 4"
+          "type": "video",
+          "id": "mit-ocw-prob",
+          "label": "MIT 6.041 intro"
         }
       ]
     },
     {
-      "id": "independence-iid",
-      "title": "Independence and i.i.d. samples",
-      "html": "\n<p>Independence lets MGFs multiply — the algebraic heart of Hoeffding.\ni.i.d. = independent and identically distributed; write $S\\sim P^n$ for a sample.</p>\n<p class=\"kicker\">Majority amplification and McDiarmid both fail without an independence structure.</p>\n",
+      "id": "numeric-coin-mgf",
+      "title": "Worked numeric: coin MGF",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nFair coin $X\\in\\{0,1\\}$, $p=1/2$. Compute $M(s)$ and a Chernoff-style upper bound seed for $S_n=\\sum_{i=1}^n X_i$.\n</div>\n<div class=\"box step\"><span class=\"label\">Steps</span>\n<ol>\n<li>$M_X(s)=\\frac{1}{2}+\\frac{1}{2}e^{s}=\\frac{1+e^{s}{2}$.</li>\n<li>At $s=0$, $M=1$. At $s=\\log 2$, $M=(1+2)/2=1.5$.</li>\n<li>For i.i.d. sum, $M_{S_n}(s)=[M_X(s)]^n$.</li>\n<li>Chernoff: $\\mathbb{P}(S_n\\ge t)\\le e^{-st}[M_X(s)]^n$; optimize $s$ later in module 06.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">n=10, t=8, s=1</span>\nBound $e^{-8}[(1+e)/2]^{10}$. $(1+e)/2\\approx 1.859$, $1.859^{10}\\approx 474$, $e^{-8}\\approx 0.000335$, product $\\approx 0.16$ (loose but legal).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Centered variables?</span>\nHoeffding often centers first; the MGF idea is identical.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Reading the coin MGF numeric</span>\n$M(s)=(1+e^s)/2$ for a fair bit. Raising to the $n$th power is independence of flips.\nThe crude bound at a fixed $s$ is legal but not optimized — module 01’s dial / module 06’s Hoeffding lemma finish the job.\nTry $s$ near the optimizing value and watch the bound drop.\n\nAt $s=0.5,1,1.5,2$ compute $e^{-st}M(s)^{10}$ for fair coins and pick the winner on the grid.\nThat is Chernoff dial practice before Hoeffding’s lemma supplies a closed-form proxy.\nIf all bounds exceed 1, clamp to 1 — still a valid if useless inequality.\n\nThe coin moment-generating example is deliberately crude so I remember that any positive parameter is legal before optimization.\nProducts of identical factors appear only after independence of flips is on the table.\nI compare a few parameter values by hand once per study session so Chernoff does not feel like software output.\nHeavy-tailed distributions without a moment-generating function near zero force a retreat to variance methods or median of means.\nThat retreat is a feature of the theory, not a failure of the student.\n</div>\n",
       "refs": [
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 2"
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         },
         {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-mgf",
+      "title": "Playground: coin MGF numeric",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Edit p and s</span>\nPrint Bernoulli MGF and a crude Chernoff bound for the sum exceeding $t$.\n</div>\n<pre class=\"playground\">\nimport math\n\np = 0.5\ns = 1.0\nn = 10\nt = 8.0\nM = (1 - p) + p * math.exp(s)\nbound = math.exp(-s * t) * (M ** n)\nprint(f\"M(s)={M:.6f}\")\nprint(f\"Chernoff seed bound P(S>=t) <= {bound:.6f}\")\nprint(\"try other s; smaller bound is better in this family\")\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nSweep $s\\in\\{0.5,1,1.5,2\\}$ and see which gives the smallest bound for $(n,t)=(10,8)$.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: coin MGF playground</span>\nEdit $p$ and $s$ to see how the Bernoulli MGF and a crude Chernoff seed bound move.\n<em>Why sweep $s$:</em> each $s>0$ is a legal bound; the smallest seed bound on the grid previews Chernoff optimization without finishing Hoeffding’s lemma.\nIndependence is already baked into $M^n$ for the sum.\n</div>\n",
+      "refs": [
+        {
           "id": "concentration-intro",
-          "label": "Hoeffding proof"
+          "label": "Concentration notes"
+        },
+        {
+          "type": "video",
+          "id": "mit-ocw-prob",
+          "label": "MIT 6.041 intro"
+        }
+      ]
+    },
+    {
+      "id": "hw-sample-prob",
+      "title": "HW sample & practice",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Sample from HW1 Problem 1(a)–(b) spirit</span>\nIdentify means/variances of empirical averages and rewrite events with indicators before applying Markov/Chebyshev.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\n$X_i$ i.i.d. with mean $\\mu$ variance $\\sigma^2$. What is $\\mathbb{E}\\bar X$ and $\\mathrm{Var}(\\bar X)$? Answers: $\\mu$ and $\\sigma^2/n$.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Pointer</span>\nFull tail arguments: module 06. Modes of convergence: 05. Risk as expectation of loss: 07.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Using independence for linearity?</span>\nUnnecessary — linearity never needed it. Save independence for variance and MGFs.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Indicators before inequalities</span>\nRewrite the event as an indicator, compute its expectation (a probability), then decide Markov vs Chebyshev vs Chernoff.\nIndependence is not required for linearity of the risk or of empirical means’ expectations.\nSave independence for variance formulas and MGF products.\n\n$R(h)=\\mathbb{E}\\ell(h(X),Y)$ is linearity + definition — no independence needed for the definition itself.\nIndependence enters when proving $R_n(h)$ concentrates about $R(h)$.\nThat split is the bridge into module 07.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "statproof-mean-lin",
+          "label": "StatProofBook linearity",
+          "url": "https://statproofbook.github.io/P/mean-lin.html"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-prob",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nSpaces → indicators ↔ probabilities → linearity always / variance under independence → MGF product unlocks Chernoff.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nStatProofBook ToC (mean-lin, var-add, Markov) · MIT 6.041-style intros · course Part 1 · module 05 next.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After quiz: annotate independence</span>\nIf I said linearity needs independence, re-read hop2-linearity cold.\nIf I missed $e^{sZ}$ as Markov’s input, re-read the Chernoff seed step.\nModule 05 will use events $A_n$ heavily — keep the indicator dictionary warm.\n\nFor each of linearity / variance of sums / Chernoff, write “needs indep? yes/no” from memory.\nAnswers: no / yes / yes (for the product step).\nMissing that drill is how people misuse tools on HW1 Problem 1.\n\nIf I mark that linearity needs independence, I restart the module from the linearity hop and stay there until the annotation stick.\nThe Chernoff question about the exponential transform is the seed of the entire concentration ladder.\nSigma-algebra language only needs the plain sentence about closedness under complements and countable unions; I will not pretend to build measures here.\nIdentical distribution and independence buy different pieces of learning theorems; the quiz should make that split unforgettable.\nNext module turns events into almost-sure stories with Borel–Cantelli.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-toc",
+          "label": "StatProofBook ToC",
+          "url": "https://statproofbook.github.io/I/ToC.html"
+        },
+        {
+          "id": "statproof-mean-lin",
+          "label": "StatProofBook linearity",
+          "url": "https://statproofbook.github.io/P/mean-lin.html"
+        },
+        {
+          "id": "statproof-var-add",
+          "label": "StatProofBook var additivity",
+          "url": "https://statproofbook.github.io/P/var-add.html"
+        },
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Linearity of expectation requires independence?",
+          "choices": [
+            "Yes always",
+            "No",
+            "Only for indicators",
+            "Only for Gaussians"
+          ],
+          "answer": "No",
+          "why": "E[aX+bY]=aEX+bEY with no independence hypothesis."
+        },
+        {
+          "q": "For i.i.d. variance σ², Var(X̄) equals?",
+          "choices": [
+            "σ²",
+            "σ²/n",
+            "nσ²",
+            "σ/n"
+          ],
+          "answer": "σ²/n",
+          "why": "Independence ⇒ variances add; scale by 1/n²."
+        },
+        {
+          "q": "E[1_A] equals?",
+          "choices": [
+            "0",
+            "1",
+            "P(A)",
+            "Var(A)"
+          ],
+          "answer": "P(A)",
+          "why": "Indicator expectation is probability."
+        },
+        {
+          "q": "Chernoff applies Markov to which nonnegative r.v. (s>0)?",
+          "choices": [
+            "X−μ",
+            "e^{sZ}",
+            "(X−μ)²",
+            "1/X"
+          ],
+          "answer": "e^{sZ}",
+          "why": "Exponential transform unlocks the MGF bound."
         }
       ]
     }

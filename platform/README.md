@@ -4,6 +4,25 @@ Full-viewport HTML slides teaching Part 1 prerequisites bottom-up through HW1
 (calculus → linear algebra → convex preview → probability → concentration →
 risk/ERM → Glivenko–Cantelli → median of means → HW applications).
 
+## Student walkthrough standard
+
+All modules follow the shared **Student Walkthrough** format:
+
+- Spec: [`courses/_shared/student-walkthrough/README.md`](../../_shared/student-walkthrough/README.md)
+- Course rule: [`AGENTS.md`](../../AGENTS.md) at the university repo root
+- Voice: patient Master’s notes — Ask → warm-up → steps+*why* → origin → what-if → practice → HW1 sample → further
+- CSS roles in `assets/css/deck.css`: `.box.think|example|practice|intuition|result|whatif|watch|corner|hwq|hwsol` (plus legacy `def|thm|ok`)
+
+Regenerate expanded module JSON from the walkthrough writers (optional):
+
+```bash
+cd platform/scripts
+python3 _expand_00_05.py && python3 _expand_06_11.py
+```
+
+Companion HW1 write-ups: `../Homeworks/HW1/theory-solutions.html` and
+`../Homeworks/HW1/study/hw1-theory-guide.html`.
+
 ## Run locally
 
 ```bash

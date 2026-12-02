@@ -1,0 +1,674 @@
+[
+  {
+    "mid": "00-welcome",
+    "sid": "numeric-welcome",
+    "kind": "think",
+    "title": "Study note: inversion habit",
+    "body": "When I invert Hoeffding I force three lines: $2e^{-2n\\varepsilon^2}\\le\\delta$, then $\\ln(2/\\delta)\\le 2n\\varepsilon^2$, then $n\\ge\\ln(2/\\delta)/(2\\varepsilon^2)$.\nSkipping the middle line is how I used to drop a factor of $2$ or mix $\\log_2$ with $e$.\nCompare the Chebyshev sample size on the same $(\\varepsilon,\\delta)$ once — that gap is why boundedness matters on HW1.\nMoM (module 09) is the escape hatch when only variance exists."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "practice-start",
+    "kind": "think",
+    "title": "Study note: naming the rung",
+    "body": "Before opening module 06 I rehearse: Markov needs a nonnegative random variable and a mean; Chebyshev needs a variance (Markov on the square); Hoeffding needs independent bounded summands.\nIf I cannot point to which hypothesis I am using, I am not ready for Problem 1’s high-probability asks.\nThe welcome checklist is that naming drill, not a slogan."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "quiz-further-welcome",
+    "kind": "think",
+    "title": "Study note: map before theorems",
+    "body": "The micro-quiz checks whether the five-layer map stuck.\nMissing the BC module means trying to prove almost-sure claims with a single Chebyshev bound.\nMissing uniform-vs-pointwise makes ERM in module 07 look like “just minimize training loss.”\nRe-take the quiz after finishing 05–07 and watch which answers flip.\n\nIf the ask is “almost surely only finitely many bad events,” open 05 (BC I) not 06 alone.\nIf the ask is “$n$ large enough that the mean is $\\varepsilon$-close with probability $1-\\delta$,” open 06 and invert.\nIf the ask is “ERM’s excess risk,” open 07’s uniform deviation story.\nThat three-way split is the whole welcome module compressed into one habit."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "nav-howto",
+    "kind": "think",
+    "title": "Study note: platform loop",
+    "body": "My study loop: open the module named in the HW1 jump table, read the ask slide, run the code cell with the homework’s $(\\varepsilon,\\delta)$, then open one StatProofBook or OCW chip from the refs row.\nKeyboard shortcuts only help if I am already on the right slide — the TOC hops between hops, not labels.\nServe via <code>./scripts/serve.sh</code> so relative guide chips resolve; opening raw JSON loses KaTeX and quizzes."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "playground-welcome",
+    "kind": "intuition",
+    "title": "Orient: what this code cell checks",
+    "body": "This cell reprints the numeric slide’s Hoeffding inversion with editable $\\varepsilon$ and $\\delta$.\n<em>Why edit both:</em> shrinking $\\varepsilon$ hits $1/\\varepsilon^2$ while shrinking $\\delta$ only costs a log — the asymmetry you need before finite-class union bounds insert another $\\log M$.\nIf the printed check is not $\\le\\delta$, you used the wrong log base or forgot the leading $2$."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "hop1-roadmap",
+    "kind": "intuition",
+    "title": "Why the five layers order",
+    "body": "I used to jump to Hoeffding and freeze on “why is $\\sum e^{-cn}$ summable?” — that is layer 01 leaking into 06.\nMcDiarmid $c_i$ (02) and BC (05) are why modules 08 and 10 can upgrade tails to a.s. or combinatorial statements.\nIf your probability is already strong, skim 04 — but still do the indicator $\\leftrightarrow$ probability drill once."
+  },
+  {
+    "mid": "00-welcome",
+    "sid": "history-deck",
+    "kind": "def",
+    "title": "Glossary: Glivenko–Cantelli and PAC",
+    "body": "<dfn>Glivenko–Cantelli</dfn> (module 08): the empirical CDF converges uniformly to the true CDF almost surely — infinite thresholds, still uniform control.\n<dfn>PAC</dfn> (“probably approximately correct,” module 07): with probability $\\ge 1-\\delta$ over the sample, the returned predictor’s true risk is within $\\varepsilon$ of the best in class.\nBoth names are forward pointers here; the welcome only needs the slogans."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "ask-calc",
+    "kind": "def",
+    "title": "Glossary: MGF (moment-generating function)",
+    "body": "The <dfn>moment-generating function</dfn> (MGF) of a random variable $Z$ is $M_Z(s)=\\mathbb{E}[e^{sZ}]$ for $s$ where the expectation is finite.\nChernoff applies Markov to the nonnegative $e^{sZ}$ and then optimizes over the free parameter $s>0$ — that is the “dial” this module drills with ordinary one-variable calculus."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "history-calc",
+    "kind": "think",
+    "title": "Legendre name vs calculus dial",
+    "body": "Optional vocabulary: optimizing $-st+\\psi(s)$ is sometimes called a Legendre / convex-conjugate step on the log-MGF.\nI keep the scrap-paper picture — set $g'(s)=0$ — because that is what I can reproduce without naming conjugates.\nHoeffding’s lemma later supplies a quadratic upper bound on $\\psi$; the dial still looks the same."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hop2-log-exp",
+    "kind": "think",
+    "title": "Why exp/log derivatives show up",
+    "body": "Pathwise $\\frac{d}{ds}e^{sZ}=Z e^{sZ}$. Taking expectations (when justified) gives $M'(s)=\\mathbb{E}[Z e^{sZ}]$, so $(\\log M)'$ is the tilted mean.\nThat is why “set the derivative of the Chernoff exponent to zero” recovers a mean constraint.\nIf your calculator’s $\\log$ is base 2, convert with $\\ln x=\\log_2 x\\cdot\\ln 2$ or the critical point will be off."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hop2-geometric",
+    "kind": "think",
+    "title": "Geometric series as BC fuel",
+    "body": "Whenever a proof writes $\\sum_n 2e^{-2n\\varepsilon^2}<\\infty$, I substitute $r=e^{-2\\varepsilon^2}$ and check $|r|<1$ before citing BC I.\nFor $\\varepsilon=0.1$, $r=e^{-0.02}\\approx0.980$ — summable but with a large sum; summability is qualitative.\nHarmonic $1/n$ stays on the same page so I never claim BC I from Chebyshev alone.\n\nTake $c=0.02$ as in Hoeffding with $\\varepsilon=0.1$. Ratio $r=e^{-0.02}\\approx0.9802$, sum from $n=1$ is $r/(1-r)\\approx49.5$ for one-sided geometric — times 2 from two-sided tails still finite.\nCompare to harmonic partial sum to $N=1000$ already $\\approx7.5$ and still climbing.\nI keep both numbers on the same scrap page whenever BC I is tempting after Chebyshev.\n\nWhen I study Borel–Cantelli later, this geometric picture is the only analysis fact I truly need from calculus class.\nI literally write “ratio less than one, therefore the infinite sum converges” in the margin before I mention almost-sure conclusions.\nIf the ratio equals one, the test is silent and I must not pretend summability holds.\nKeeping a harmonic counterexample next to the geometric success case stops me from over-claiming after weak polynomial tails.\nThis is the same habit the walkthrough standard asks for: warm up with numbers, then say why the general case follows."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hop1-series",
+    "kind": "think",
+    "title": "Remainders are the BC I engine",
+    "body": "For nonnegative series, convergence $\\Leftrightarrow$ remainder $R_N\\to0$.\nIn BC I, $\\mathbb{P}(\\cup_{n\\ge N}A_n)\\le R_N=\\sum_{n\\ge N}\\mathbb{P}(A_n)$, so remainder language appears in analysis and in probability.\nRemembering only “convergent series are nice” makes the limsup argument feel like magic."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hop1-exp-poly",
+    "kind": "intuition",
+    "title": "Why poly×exp still works for GC grids",
+    "body": "A grid of size $n$ costs a factor $n$ in a union bound. Paired with $e^{-cn}$ tails, $\\sum n e^{-cn}$ still converges.\n<em>Why this matters:</em> Glivenko–Cantelli discretizations can let the grid grow and still apply BC I at fixed $\\varepsilon>0$.\nIf $\\varepsilon_n\\sim n^{-1/2}$, the exponent freezes and the poly factor wins — the series diverges."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hop1-chernoff-opt",
+    "kind": "intuition",
+    "title": "Critical point vs any legal s",
+    "body": "Every $s>0$ gives a valid Markov-on-exp bound; optimizing only tightens the constant inside that family.\n<em>Why write “for all $s>0$” first:</em> so the logic stays Markov, not “by the Chernoff theorem.”\nIf the MGF exists only on a bounded interval, the best $s$ may sit on the boundary."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "numeric-chernoff-dial",
+    "kind": "think",
+    "title": "Recompute the dial by hand",
+    "body": "With $\\psi(s)=s^2/2$ and $t=2$, $g(s)=-2s+s^2/2$, $g'(s)=-2+s$, so $s^*=2$ and $g^*=-2$.\nComparing $s=1$ and $s=3$ both giving $g=-1.5$ is the parabola: the critical point is a minimum.\nChebyshev’s $1/t^2=1/4$ sitting above $e^{-2}$ is why MGFs matter when they exist.\n\nCover the slide and recompute $s^*$ for $t=3$, $\\sigma^2=1$. You should get $s^*=3$ and $g^*=-4.5$, bound $e^{-4.5}\\approx0.011$.\nThen evaluate $g$ at $s=2$ and $s=4$ to see both are worse.\nIf that takes more than a minute, the exp/log hop is not fluent yet."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "hw-sample-calc",
+    "kind": "think",
+    "title": "Name the ratio on scrap paper",
+    "body": "Before citing BC I on a Hoeffding series, write $r=e^{-2\\varepsilon^2}$ and $|r|<1$ explicitly.\nFor poly×exp, treat “exp dominates $n^k$” as a lemma from this module — not a vibe.\nIf $\\varepsilon$ depends on $n$, refuse the fixed-$\\varepsilon$ geometric argument without rechecking the exponent.\n\nIf $\\varepsilon_n=1/\\sqrt{n}$, then $2n\\varepsilon_n^2=2$, so $e^{-2n\\varepsilon_n^2}=e^{-2}$ constant — $\\sum_n n e^{-2}$ diverges violently.\nFixed $\\varepsilon=0.1$ keeps the exponent linear in $n$ and the series geometric.\nGC proofs carefully choose grids so the effective $\\varepsilon$ and grid size still leave a summable series.\n\nHomework writeups that say “the series converges by standard arguments” lose points when the grader wants the ratio named.\nI practice saying the ratio out loud before I cite the lemma so the citation is earned.\nThe dangerous case is when accuracy shrinks with sample size; then the exponent may stop growing and the series test flips from converge to diverge.\nThat trap shows up in uniform laws where you refine a grid while also demanding smaller error.\nModule eight will need exactly this sensitivity, so I treat the practice prompt as rehearsal rather than trivia."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "quiz-further-calc",
+    "kind": "think",
+    "title": "After the quiz, re-derive s*",
+    "body": "If I miss $s^*=t/\\sigma^2$, I redo the numeric dial slide cold.\nThe series questions are BC readiness checks — module 05 assumes this fluency.\nNext (02) swaps calculus for coordinate Lipschitz constants; keep the “why optimize” voice.\n\nMarkov on $e^{sZ}$ gives a family of bounds; calculus picks the best $s$ in that family; series tails turn exponential probabilities into BC I fuel.\nIf any of those three clauses is foggy, jump to the matching hop slide before module 05.\nModule 02 will not use Chernoff dials — it uses $c_i$ — so finish the dial now.\n\nAfter missing a quiz item I refuse to move on until I can re-derive the critical point for a quadratic log-moment bound without notes.\nSeries questions are really asking whether I am ready for almost-sure upgrades in the convergence module.\nThe Chernoff dial is ordinary one-variable calculus wearing probability clothing; if that sentence feels false, I revisit the exp and log derivative hop.\nNext module switches topics entirely toward coordinate Lipschitz constants, so leftover confusion here will not be repaired later.\nI also reread the history aside about optional Legendre language so I am not intimidated by a name I can safely unpack as “optimize the exponent.”"
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "diagram-series",
+    "kind": "intuition",
+    "title": "Reading the series diagram",
+    "body": "The red $1/n$ curve is the trap: partial sums grow like $\\log N$.\nBlue $e^{-cn}$ settles; gray $1/n^2$ settles slower but converges.\nBefore any a.s. upgrade on HW1, point to which curve your $\\mathbb{P}(A_n)$ matches."
+  },
+  {
+    "mid": "01-calculus",
+    "sid": "playground-chernoff",
+    "kind": "intuition",
+    "title": "What the Chernoff playground tests",
+    "body": "Compare a grid of legal $s$ values against closed-form $s^*=t/\\sigma^2$ for quadratic $\\psi$.\n<em>Why:</em> homework often picks a convenient $s$ rather than the optimum — seeing the gap trains the dial.\nChange $t$ and watch both $s^*$ and the best grid bound move together."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "ask-linalg",
+    "kind": "def",
+    "title": "Glossary: Lipschitz (coordinate sense)",
+    "body": "A map is <dfn>Lipschitz</dfn> with constant $L$ if $|f(x)-f(y)|\\le L\\|x-y\\|$ in some norm.\nMcDiarmid uses a coordinatewise version: changing only coordinate $i$ moves $f$ by at most $c_i$ — Lipschitz-in-each-coordinate with constants $(c_i)$.\nGlobal Lipschitz implies some $c_i$, but combinatorial $f$ often have obvious $c_i$ without a clean global $L$."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "history-linalg",
+    "kind": "def",
+    "title": "Glossary: sub-Gaussian tails",
+    "body": "A centered random variable is <dfn>sub-Gaussian</dfn> with proxy $\\sigma^2$ if its tails decay at least as fast as a Gaussian’s — roughly $\\mathbb{P}(|X|\\ge t)\\le 2e^{-t^2/(2\\sigma^2)}$ (or an equivalent MGF bound).\nMcDiarmid’s conclusion is a sub-Gaussian-style tail for $f(X)-\\mathbb{E}f$ with proxy related to $\\sum c_i^2$.\n“Sub-Gaussian” names a tail shape; it does not mean $f$ is linear."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hop2-coordinates",
+    "kind": "think",
+    "title": "Coordinate thinking drill",
+    "body": "Before writing $c_i$, freeze all coordinates except $i$ and ask for the worst-case swing of $f$.\nThat bound must hold for every ambient configuration — not only “typical graphs.”\nDependence among coordinates breaks classical McDiarmid even if the swing bound still makes sense."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hop2-adjacency-cut",
+    "kind": "think",
+    "title": "Edges as coordinates",
+    "body": "Viewing edge indicators as coordinates makes a fixed cut a sum — Hoeffding applies.\nChromatic number is not a sum of those indicators; vertex exposure is the sensitivity story.\nModule 10 reuses this vocabulary without redefining “coordinate.”"
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hop1-inner-norm",
+    "kind": "think",
+    "title": "Norms as background",
+    "body": "$\\ell_2$ norms and Cauchy–Schwarz matter for linear predictors and later Rademacher bounds.\nFor HW1 coloring/peaks, spend time on one-coordinate differences instead of singular values.\nKeeping both pictures avoids “I studied LA but cannot find $c_i$.”\n\n$u=(3,4)$ has $\\|u\\|_2=5$. Linear functional $x\\mapsto\\langle u,x\\rangle$ changes by at most $5\\|\\Delta x\\|_2$ — global Lipschitz in $\\ell_2$.\nCoordinatewise, changing one coordinate of $x$ by at most $1$ swings the functional by at most $|u_i|$.\nMcDiarmid prefers that coordinate story even when a global Lipschitz constant exists."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hop1-one-coord",
+    "kind": "think",
+    "title": "Mean vs max swings",
+    "body": "Mean: dilution by $1/n$. Max: swing up to the full range of that coordinate.\nCompute both on $[0,1]^n$ whenever you relearn McDiarmid so the $\\sum c_i^2$ contrast sticks.\nWorst-case $c_i$ for the max is $1$ even if changing a non-max coordinate “usually” does nothing."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hop1-ci-mcdiarmid",
+    "kind": "intuition",
+    "title": "Why sum of squares enters the exponent",
+    "body": "Martingale increments bounded by $c_i$ produce a Hoeffding-style product whose log sums terms like $c_i^2$.\n<em>Why not $\\sum c_i$:</em> the exponent comes from optimizing an MGF/Hoeffding-lemma bound, quadratic in increment sizes.\nOne huge $c_j$ dominates $\\sum c_i^2$ and ruins rates — hunt tighter constants.\n\n$\\widehat{F}_n(t)$ changes by at most $1/n$ when one sample is replaced, for every $t$.\nThen $\\sum c_i^2=1/n$, matching Hoeffding’s $e^{-2nt^2}$ scale for a single $t$.\nIf someone quotes $c_i=1$, they forgot the $1/n$ normalization — a common slip on empirical-process HW."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "numeric-ci",
+    "kind": "think",
+    "title": "Reading mean-vs-max numbers",
+    "body": "At $n=100$, $t=0.1$, the mean’s McDiarmid bound is order $e^{-2}$ while the max’s is nearly useless.\nThat is the functional, not a bug: max needs deviations of order $\\sqrt{n}$ for nontrivial tails under $c_i=1$.\nKeep this numeric pair next to the $c_i$ definition.\n\nFor the max with $n=100$, $c_i=1$, want $2e^{-2t^2/100}\\le0.05$.\nThen $e^{-2t^2/100}\\le0.025$, $2t^2/100\\ge\\ln(40)\\approx3.69$, $t^2\\ge184.5$, $t\\gtrsim13.6$ — huge compared to the mean’s $t=0.1$ world.\nThat calculation is the point of the numeric slide.\n\nThe mean-versus-max comparison is my favorite McDiarmid teaching example because the inequality is identical while usefulness flips.\nStudents who only memorize the exponential form never notice that constants decide whether a deviation of one tenth is easy or impossible.\nI recompute the max threshold needed for a five percent bound whenever I feel fuzzy, because the algebra is short and the moral is huge.\nChanging the functional changes the constants; changing the constants changes the sample size story.\nThat moral transfers straight into coloring and peaks on the homework applications module."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "hw-sample-linalg",
+    "kind": "think",
+    "title": "Coloring and peaks as c_i stories",
+    "body": "Coloring: argue $\\chi$ changes by at most $1$ under vertex exposure.\nPeaks: count how many peak indicators mention index $i$ (at most three) — that counting <em>is</em> the Lipschitz proof.\nNeither argument is “by Hoeffding on edges.”"
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "quiz-further-linalg",
+    "kind": "think",
+    "title": "After quiz: recompute one c_i",
+    "body": "If you miss $\\sum c_i^2$, re-derive McDiarmid’s form from the slide and plug the mean example.\nModule 06 proves the inequality; this module only trains finding $c_i$.\nModule 10 stress-tests the same skill on HW objects.\n\nOn scrap paper: define $f$, argue $|f(x)-f(x^{(i)})|\\le c_i$, write $\\sum c_i^2$, then (and only then) invoke McDiarmid’s exponential.\nIf the writeup starts with “by McDiarmid” and no $c_i$, it fails the walkthrough standard.\nModule 10 will grade that habit on coloring and peaks.\n\nMy pre-exam ritual is to pick a random functional and argue one-coordinate sensitivity on blank paper in under three minutes.\nIf I cannot, I do not yet know this module, regardless of quiz score.\nSub-Gaussian language on the history slide is only a tail-shape nickname for the McDiarmid conclusion; I will not hide behind the nickname without constants.\nInner products stay in the toolkit for later linear classes, but they are not the star of homework one.\nModules six and ten assume this sensitivity habit is automatic."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "diagram-ci",
+    "kind": "intuition",
+    "title": "Exposure picture",
+    "body": "The highlighted slot is the only one that changed; $|\\Delta f|\\le c_i$ must hold no matter what the other slots contain.\nPeaks with $c_i=3$ means three indicators can flip when that slot moves.\nOverlaps among indicators are allowed — McDiarmid never required $f$ to be a sum."
+  },
+  {
+    "mid": "02-linalg",
+    "sid": "playground-ci",
+    "kind": "intuition",
+    "title": "Orient: what c_i does to the exponent",
+    "body": "Switching from mean to max multiplies each $c_i$ by $n$, hence multiplies $\\sum c_i^2$ by $n^2$, which wrecks the exponent at fixed $t$.\n<em>Why this cell exists:</em> sensitivity constants are the entire rate, not cosmetics.\nRaise $t$ for the max until the bound becomes useful — that $t$ scale is the lesson."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "history-convex",
+    "kind": "def",
+    "title": "Glossary: hinge and logistic losses",
+    "body": "The <dfn>hinge loss</dfn> for a labeled example with margin score $z=y\\langle w,x\\rangle$ is $\\max(0,1-z)$ — the SVM surrogate of 0–1 loss.\nThe <dfn>logistic loss</dfn> is $\\log(1+e^{-z})$, a smooth convex surrogate used in logistic regression.\nBoth are convex in the linear predictor; 0–1 loss is not. Convexity here is about optimization landscapes, not generalization by itself."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop2-first-order",
+    "kind": "think",
+    "title": "Step-size intuition",
+    "body": "Gradient descent on a convex smooth function is “walk opposite the slope.”\nToo large a step can increase the value even when the function is convex — smoothness constants bound safe $\\eta$.\nSubgradients replace gradients for $|w|_1$-type penalties where the kink lives."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop2-meets-conc",
+    "kind": "think",
+    "title": "Two jobs, two modules",
+    "body": "Concentration answers “is $R_n$ close to $R$?” Convexity answers “can I minimize $R_n$ reliably?”\nMIT L3’s finite dictionary theorem needs only concentration; continuous convex parameterizations need both.\nI write that sentence on exams when tempted to say “convex ERM therefore learns.”"
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop2-why-convex-losses",
+    "kind": "think",
+    "title": "Why surrogates exist",
+    "body": "0–1 loss makes ERM combinatorial. Hinge and logistic restore convexity in $w$ for linear scores so first-order methods apply.\nJensen still needs convexity of $f$, not of the loss in $y$.\nSurrogate regret bounds (Part 2 territory) relate surrogate risk to 0–1 risk — not claimed here.\n\nIf $z=y\\langle w,x\\rangle=2$, hinge is $0$ and 0–1 is $0$. If $z=0.5$, hinge is $0.5$ while 0–1 is still $0$.\nIf $z=-1$, hinge is $2$ and 0–1 is $1$. The hinge upper-bounds 0–1 and stays convex in $w$ for linear scores.\nLogistic at the same $z$ values is smooth and strictly positive even for large positive margins."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop1-sets-fns",
+    "kind": "intuition",
+    "title": "Why epigraph convexity ⇔ function convex",
+    "body": "If $\\mathrm{epi} f$ is convex, take $(x,f(x))$ and $(y,f(y))$ in the epigraph; their segment’s second coordinate upper-bounds $f$ at the convex combination — that is the chord inequality.\n<em>Why the converse:</em> chord inequality keeps any points above the graph inside a convex set when you take segments.\nI redraw the chord once whenever epigraph language feels abstract."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop1-subgrad",
+    "kind": "think",
+    "title": "Subgradient certificates",
+    "body": "The inequality $f(y)\\ge f(x)+\\langle g,y-x\\rangle$ is a supporting hyperplane under the graph.\nIf $0$ is a subgradient at $x^*$, then $x^*$ minimizes $f$ — no second-derivative test needed.\nFor $|x|$ at $0$, the whole interval $[-1,1]$ works; uniqueness fails exactly at kinks.\n\nAt $x=2$, the supporting line must have slope $1$. At $x=-3$, slope $-1$. At $0$, any slope in $[-1,1]$ works.\nChecking $f(y)\\ge f(0)+g y$ for all $y$ forces $|g|\\le1$ — a good exam exercise.\nNonsmooth regularizers inherit this picture coordinatewise."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "hop1-reg-erm",
+    "kind": "think",
+    "title": "What λ is buying",
+    "body": "Regularization shrinks effective complexity and often improves conditioning.\nIf $R_n$ and $\\Omega$ are convex, so is $R_n+\\lambda\\Omega$ — optimization stays “nice.”\n$\\lambda=0$ can still be convex (least squares) yet overfit; statistics must carry more burden.\n\nSquared loss plus $\\lambda\\|w\\|_2^2$ is strongly convex in $w$ for linear models — unique minimizer, nicer conditioning.\nWith $\\lambda=0$ and wide features, many $w$ fit training data equally well; concentration must control a larger class.\nConvexity of the objective never by itself yields a PAC bound."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "numeric-jensen",
+    "kind": "think",
+    "title": "Finite-support Jensen is chord iteration",
+    "body": "For two-point mixtures, Jensen is exactly the chord definition.\nIterating gives finite-support distributions; general r.v.s need a measure-theoretic limit — StatProofBook’s page.\nVariance $\\mathbb{E}X^2-(\\mathbb{E}X)^2\\ge0$ is Jensen for $x^2$ — a useful sanity check.\n\nTake $X\\in\\{0,4\\}$ with probabilities $1/4,3/4$. Mean $=3$. For $f(x)=x^2$: $f(\\mathbb{E}X)=9$, $\\mathbb{E}f(X)=(0+3\\cdot16)/4=12$, and $9\\le12$.\nIf you flip to concave $-x^2$, the inequality flips.\nVariance identity is the $x^2$ case rearranged.\n\nJensen stopped feeling mystical once I saw it as repeating the chord inequality for finite mixtures.\nI always do a two-point numeric check before writing the expectation symbols, because the arithmetic catches orientation errors with concave functions.\nVariance being nonnegative is the same fact for the square function, which makes a nice sanity link to the probability module.\nStatProofBook’s short writeup is enough; I do not need a measure-theory course to use Jensen on homework.\nIf the function is not convex, I simply do not invoke the inequality — no clever exceptions."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "quiz-further-convex",
+    "kind": "think",
+    "title": "After quiz: separate the jobs",
+    "body": "If I mark “convexity replaces concentration,” I failed the module’s main point.\nRe-read hop2-meets-conc and module 07’s excess-risk decomposition.\nBoyd Ch. 2–3 for geometry; UML for learning with convex losses.\n\nQuiz item on “convexity helps optimization / landscape” is the takeaway.\nIf you answered that convexity replaces concentration, reread hop2-meets-conc and then module 07’s excess-risk split.\nBoyd for geometry; UML for convex learning problems; StatProofBook for Jensen.\n\nThe quiz is really testing whether I confuse optimization geometry with statistical generalization.\nConvex landscapes help algorithms; concentration inequalities help certificates about unseen data; both can be true at once without replacing each other.\nHinge and logistic are concrete convex surrogates I can write in one line each; if I only remember their names, I restudy the glossary aside.\nEpigraph language is optional if I can reliably draw the chord picture and explain why it matches convexity.\nModule seven will not reteach convexity; it will assume I know what problem we are optimizing."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "diagram-epigraph",
+    "kind": "intuition",
+    "title": "Chord above the graph",
+    "body": "For convex $f$ the dashed chord sits above the solid graph between the two endpoints.\nNumeric check: $x^2$ at $0$ and $2$ has midpoint value $1$ under the chord average $2$.\nFlip the picture for concave $-x^2$ — chords go below."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "playground-convex",
+    "kind": "intuition",
+    "title": "Orient: what the chord check is testing",
+    "body": "The loop samples random segments and checks $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$ for $f(x)=x^2$.\n<em>Why:</em> that inequality is the definition of convexity you will use in Jensen’s finite-support proof.\nReplace $f$ by $-x^2$ and count failures — a concave counterexample should violate often."
+  },
+  {
+    "mid": "03-convex",
+    "sid": "ask-convex",
+    "kind": "think",
+    "title": "Preview mindset",
+    "body": "This module is intentionally shallow: enough geometry to talk about regularized ERM without a full Boyd course.\nWhen a later slide names hinge/logistic, recall they are convex surrogates — definitions live on the history slide.\nGeneralization still waits for modules 06–07."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "ask-prob",
+    "kind": "think",
+    "title": "Dictionary before tails",
+    "body": "Every later “with high probability” claim is an event on some $(\\Omega,\\mathcal{F},\\mathbb{P})$.\nI refuse to write Hoeffding until I can name the random variables, their ranges, and whether independence is used for variance or for MGFs.\nThis module is that refusal turned into slides."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "history-prob",
+    "kind": "think",
+    "title": "Why StatProofBook chips exist",
+    "body": "Linearity, variance additivity, and Markov are short proofs — easy to “know” and still mis-apply.\nOpening the StatProofBook page once while doing the warm-up prevents cargo-cult citations later.\nMeasure-theory rabbit holes are optional; indicator algebra is not."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop2-linearity",
+    "kind": "think",
+    "title": "Linearity never asked for independence",
+    "body": "The discrete proof is termwise summing $X(\\omega)\\mathbb{P}(\\omega)$ — independence never enters.\nI annotate every HW draft: “lin ✓ (no indep)” vs “var add (needs indep)” vs “MGF product (needs indep).”\nThat annotation catches the most common Part-1 mix-up.\n\nLet $A=B$ with $\\mathbb{P}(A)=0.3$. Then $\\mathbb{E}(\\mathbf{1}_A+\\mathbf{1}_B)=0.6$ while $\\mathbb{P}(A\\cup B)=0.3$.\nLinearity counts with multiplicity; probabilities of unions need inclusion-exclusion.\nIndependence was never consulted."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop2-var-indep",
+    "kind": "think",
+    "title": "Cross terms die under independence",
+    "body": "Expanding $\\mathrm{Var}(\\sum X_i)$ produces diagonal variances plus cross covariances.\nIndependence (or zero correlation) kills the cross terms — that is the entire lemma.\nWriting $\\sigma^2/n$ for dependent data is the silent bug in many wrong solutions.\n\nIndependent fair bits: $\\mathrm{Var}(X_1+X_2)=1/4+1/4=1/2$.\nIf $X_2=X_1$ always, variance is $\\mathrm{Var}(2X_1)=1$, twice as large — cross term refuses to die.\nWriting $\\sigma^2/n$ after dependent sampling silently uses the independent case.\n\nI treat variance additivity as a privilege earned by independence rather than a birthright of sums.\nWhenever a solution writes sigma squared over n, I look backward for the sentence that justified independent identical coordinates.\nDependent data can keep the same marginal variance yet produce a totally different variance for the average.\nThat single observation explains why homework prompts ask whether repeats are independent in amplification problems.\nCross terms are not a technical nuisance; they are the whole difference between the two cases."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop2-mgf-chernoff",
+    "kind": "think",
+    "title": "Markov on the exponential",
+    "body": "For $s>0$, $\\{Z\\ge t\\}=\\{e^{sZ}\\ge e^{st}\\}$. Markov on the nonnegative $e^{sZ}$ inserts the MGF.\nIndependence turns the MGF of a sum into a product — Hoeffding’s engine room.\nNo MGF near 0 ⇒ fall back to Chebyshev/MoM if variance exists.\n\n$M(0)=1$ always when the MGF exists. At $s=1$, fair bit has $M=(1+e)/2\\approx1.859$.\nChernoff seed for a sum uses $M^n e^{-st}$. Optimizing $s$ is module 01/06; existence of $M$ is this hop’s contribution."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop1-space",
+    "kind": "def",
+    "title": "Glossary: σ-algebra",
+    "body": "A <dfn>$\\sigma$-algebra</dfn> $\\mathcal{F}$ on $\\Omega$ is a family of subsets containing $\\Omega$, closed under complements and under countable unions (hence countable intersections).\nThose sets are the <em>events</em> we are allowed to assign probabilities to.\nFor HW1 it is enough to think “the collection of events”; the closure axioms stop paradoxes with infinite unions in BC proofs."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop1-expect-var",
+    "kind": "step",
+    "title": "Markov and Chebyshev — local statements",
+    "body": "<strong>Markov</strong> (StatProofBook): if $X\\ge0$ and $a>0$, then $\\mathbb{P}(X\\ge a)\\le\\mathbb{E}X/a$.\n<em>Why:</em> $X\\ge a\\mathbf{1}_{\\{X\\ge a\\}}$, take expectations.\n<strong>Chebyshev:</strong> apply Markov to $(X-\\mu)^2$ to get $\\mathbb{P}(|X-\\mu|\\ge t)\\le\\mathrm{Var}(X)/t^2$.\n<em>Why the square:</em> it manufactures a nonnegative r.v. whose mean is the variance.\n\nLet $X$ be uniform on $\\{0,1,2,3,4\\}$, mean $2$. Markov at $a=4$ gives $\\mathbb{P}(X\\ge4)\\le2/4=0.5$ while truth is $1/5=0.2$.\nChebyshev using variance $2$ gives a different (still loose) bound on two-sided deviations.\nThe transforms matter more than the constants on homework.\n\nMarkov and Chebyshev are no longer black boxes once I write the local proofs on this slide.\nNonnegativity is the gate for Markov; squaring is the gate that feeds Chebyshev; exponentials will be the gate that feeds Chernoff later.\nI like the uniform-on-five-points numeric because Markov is visibly loose yet still legal — honesty about looseness matters on exams.\nIndicators turn probabilities into expectations so the same inequalities speak about events.\nModule six climbs this ladder; this module installs the first two rungs with statements I can cite without hand-waving."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hop1-iid",
+    "kind": "think",
+    "title": "Why learning assumes i.i.d.",
+    "body": "Risk is an expectation under a data-generating law; the sample is modeled as i.i.d. draws from that law.\nIdentical distribution gives each term the same mean $R(h)$; independence powers Hoeffding’s product and $\\mathrm{Var}(\\bar X)=\\sigma^2/n$.\nDependent streams need mixing assumptions — outside Part 1’s clean theorems.\n\nIdentical margins with strong dependence can keep $\\mathbb{E}\\bar X=\\mu$ while destroying $\\mathrm{Var}(\\bar X)=\\sigma^2/n$ and Hoeffding’s product.\nIndependent but non-identical still allow Hoeffding with heterogeneous ranges.\nLearning’s i.i.d. assumption buys both pieces at once."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "numeric-coin-mgf",
+    "kind": "think",
+    "title": "Reading the coin MGF numeric",
+    "body": "$M(s)=(1+e^s)/2$ for a fair bit. Raising to the $n$th power is independence of flips.\nThe crude bound at a fixed $s$ is legal but not optimized — module 01’s dial / module 06’s Hoeffding lemma finish the job.\nTry $s$ near the optimizing value and watch the bound drop.\n\nAt $s=0.5,1,1.5,2$ compute $e^{-st}M(s)^{10}$ for fair coins and pick the winner on the grid.\nThat is Chernoff dial practice before Hoeffding’s lemma supplies a closed-form proxy.\nIf all bounds exceed 1, clamp to 1 — still a valid if useless inequality.\n\nThe coin moment-generating example is deliberately crude so I remember that any positive parameter is legal before optimization.\nProducts of identical factors appear only after independence of flips is on the table.\nI compare a few parameter values by hand once per study session so Chernoff does not feel like software output.\nHeavy-tailed distributions without a moment-generating function near zero force a retreat to variance methods or median of means.\nThat retreat is a feature of the theory, not a failure of the student."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "hw-sample-prob",
+    "kind": "think",
+    "title": "Indicators before inequalities",
+    "body": "Rewrite the event as an indicator, compute its expectation (a probability), then decide Markov vs Chebyshev vs Chernoff.\nIndependence is not required for linearity of the risk or of empirical means’ expectations.\nSave independence for variance formulas and MGF products.\n\n$R(h)=\\mathbb{E}\\ell(h(X),Y)$ is linearity + definition — no independence needed for the definition itself.\nIndependence enters when proving $R_n(h)$ concentrates about $R(h)$.\nThat split is the bridge into module 07."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "quiz-further-prob",
+    "kind": "think",
+    "title": "After quiz: annotate independence",
+    "body": "If I said linearity needs independence, re-read hop2-linearity cold.\nIf I missed $e^{sZ}$ as Markov’s input, re-read the Chernoff seed step.\nModule 05 will use events $A_n$ heavily — keep the indicator dictionary warm.\n\nFor each of linearity / variance of sums / Chernoff, write “needs indep? yes/no” from memory.\nAnswers: no / yes / yes (for the product step).\nMissing that drill is how people misuse tools on HW1 Problem 1.\n\nIf I mark that linearity needs independence, I restart the module from the linearity hop and stay there until the annotation stick.\nThe Chernoff question about the exponential transform is the seed of the entire concentration ladder.\nSigma-algebra language only needs the plain sentence about closedness under complements and countable unions; I will not pretend to build measures here.\nIdentical distribution and independence buy different pieces of learning theorems; the quiz should make that split unforgettable.\nNext module turns events into almost-sure stories with Borel–Cantelli."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "diagram-indicator",
+    "kind": "intuition",
+    "title": "Orient: events as 0/1 r.v.s",
+    "body": "Every event $A$ has an indicator $\\mathbf{1}_A$ with $\\mathbb{E}\\mathbf{1}_A=\\mathbb{P}(A)$ and variance $\\mathbb{P}(A)(1-\\mathbb{P}(A))$.\n<em>Why draw this:</em> concentration proofs constantly switch between “probability of a bad event” and “expectation of a nonnegative r.v.”\nMarkov on non-indicators still works; the mean is then not itself a probability."
+  },
+  {
+    "mid": "04-probability",
+    "sid": "playground-mgf",
+    "kind": "intuition",
+    "title": "Orient: coin MGF playground",
+    "body": "Edit $p$ and $s$ to see how the Bernoulli MGF and a crude Chernoff seed bound move.\n<em>Why sweep $s$:</em> each $s>0$ is a legal bound; the smallest seed bound on the grid previews Chernoff optimization without finishing Hoeffding’s lemma.\nIndependence is already baked into $M^n$ for the sum."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "ask-conv",
+    "kind": "def",
+    "title": "Glossary: WLLN and SLLN",
+    "body": "The <dfn>weak law of large numbers</dfn> (WLLN) says $\\bar X_n\\to\\mu$ <em>in probability</em>.\nThe <dfn>strong law</dfn> (SLLN) says $\\bar X_n\\to\\mu$ <em>almost surely</em>.\nPart 1 often proves WLLN-style statements with Chebyshev and upgrades selected events to a.s. via Borel–Cantelli I when tails are summable."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "history-conv",
+    "kind": "def",
+    "title": "Glossary: Glivenko–Cantelli (forward)",
+    "body": "<dfn>Glivenko–Cantelli</dfn> (module 08): $\\sup_t|\\widehat{F}_n(t)-F(t)|\\to0$ almost surely — uniform CDF convergence.\nThe proof uses pointwise convergence plus a grid/monotonicity argument and BC-style bookkeeping — that is why this module’s modes matter before GC.\n\nWLLN: $\\mathbb{P}(|\\bar X_n-\\mu|\\ge\\varepsilon)\\to0$. SLLN: $\\mathbb{P}(\\bar X_n\\to\\mu)=1$.\nGC is an SLLN-style statement for the whole CDF process, not a single mean.\nShaikh/Bartlett notes show how BC turns countable pointwise a.s. facts into uniform ones."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop2-events-ind",
+    "kind": "think",
+    "title": "i.o. is a path property",
+    "body": "$\\omega$ sees $A_n$ infinitely often iff $\\sum_n\\mathbf{1}_{A_n}(\\omega)=\\infty$.\nBC I says that set of $\\omega$ has probability 0 when $\\sum\\mathbb{P}(A_n)<\\infty$.\nI stop saying “$A_n$ becomes rare” and start saying “only finitely many hits a.s.”\n\n$A_n=\\{|\\bar X_n-\\mu|\\ge\\varepsilon\\}$ are the events whose probabilities Hoeffding bounds by $2e^{-2n\\varepsilon^2}$.\nSumming those probabilities is a numeric series — module 01’s job.\nBC I then upgrades the series into “only finitely many $A_n$ a.s.”\n\nThinking of infinitely often as a property of a single outcome path changed how I read almost-sure statements.\nIndicators along the path sum to infinity exactly on the bad limsup set.\nProbabilities of the individual events are only inputs to a numeric series; the conclusion is about paths.\nI stopped saying “the event becomes unlikely” and started saying “only finitely many hits happen almost surely.”\nThat vocabulary shift is the real prerequisite for Glivenko–Cantelli bookkeeping."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop2-summable",
+    "kind": "think",
+    "title": "Union-bound remainders",
+    "body": "$\\mathbb{P}(B_N)\\le\\sum_{n\\ge N}\\mathbb{P}(A_n)\\to0$ is the entire quantitative engine of BC I.\nGeometric tails make the remainder tiny fast; harmonic tails refuse to die.\nDivergence of $\\sum\\mathbb{P}(A_n)$ alone does not force infinitely many hits without independence (BC II).\n\nFor $p_n=2e^{-0.02n}$, remainder after $N=100$ is already tiny ($\\approx2e^{-2}/(1-e^{-0.02})$ scale from the tail formula).\nFor $p_n=1/n$, remainder after $N=100$ is still infinite as a series — harmonic.\nThat table is what I glance at before claiming BC I.\n\nRemainders are the unsung heroes of Borel–Cantelli one: the union bound turns a future catastrophe into a tail sum.\nIf the tail sum goes to zero, the chance of any future hit goes to zero, and continuity finishes the argument.\nExponential tails make remainders collapse quickly; harmonic tails refuse to collapse at all.\nDivergence alone never lets me claim infinitely many hits without an independence hypothesis from the second lemma.\nI keep a tiny remainder table in my notes with one exponential row and one harmonic row."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop2-bc1-vs-bc2",
+    "kind": "think",
+    "title": "Exam foot-gun",
+    "body": "BC I: summable ⇒ not i.o., no independence needed.\nBC II: divergent + independent ⇒ i.o. a.s.\nHW1 almost always wants BC I after exponential tails; quoting BC II without independence is a classic zero.\n\nImagine $A_n=A_1$ for all $n$ with $\\mathbb{P}(A_1)=1/2$. Then $\\sum\\mathbb{P}(A_n)=\\infty$ but the events do not occur i.o. in a new way — they are the same event.\nIndependence hypotheses block this degeneracy for BC II.\nBC I still correctly refuses to claim anything from divergence alone."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop1-in-prob",
+    "kind": "think",
+    "title": "WLLN as Chebyshev shadow",
+    "body": "Chebyshev gives $\\mathbb{P}(|\\bar X-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(n\\varepsilon^2)\\to0$ — that is WLLN under finite variance.\nHigh-probability bounds fix $n$ and control the same probability by $\\delta$; WLLN is the $n\\to\\infty$ shadow.\nIn-probability does not automatically upgrade to a.s.\n\n$\\sigma^2=1$, $\\varepsilon=0.1$: bound $1/(n\\cdot0.01)=100/n$. At $n=10000$ the probability bound is $0.01$.\nThat is WLLN-rate thinking; Hoeffding would be far smaller at the same $n$ for bounded variables.\nConvergence in probability does not name an almost-sure null set.\n\nWeak-law thinking is high-probability thinking with sample size sent to infinity.\nChebyshev gives an explicit polynomial rate under finite variance; stronger tails give stronger rates but the mode is still “in probability” until upgraded.\nI refuse to write almost-sure conclusions from a single Chebyshev inequality without a Borel–Cantelli or strong-law argument.\nThe video intuition helps, yet the definition with epsilon and vanishing probability is what exams test.\nModule six will fix n and delta; this slide fixes the asymptotic shadow of that idea."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop1-as",
+    "kind": "think",
+    "title": "One null set for all ε",
+    "body": "A.s. convergence needs a single null set outside which the whole sequence converges.\nUsing countable $\\varepsilon=1/k$ and countable unions of null sets is the usual bookkeeping — also used in GC.\nStronger than “for each fixed $\\varepsilon$, eventually the chance of error is small.”\n\nDraw one long sequence $\\omega$. A.s. convergence says except for a null set of weird sequences, the numbers settle.\nIn-probability allows a moving set of bad $\\omega$ at each $n$ as long as that set’s mass → 0.\nGC wants the pathwise uniform statement — hence BC bookkeeping."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hop1-bci",
+    "kind": "intuition",
+    "title": "Why union bound + continuity",
+    "body": "$B_N=\\cup_{n\\ge N}A_n$ nests downward to the limsup.\n<em>Why union bound:</em> turns a set event into a numeric remainder series.\n<em>Why continuity of $\\mathbb{P}$:</em> probabilities of nested intersections go to the limit probability — finishing $\\mathbb{P}(\\limsup)=0$.\n\n(1) $B_N=\\cup_{n\\ge N}A_n$. (2) $\\mathbb{P}(B_N)\\le R_N\\to0$. (3) $\\mathbb{P}(\\cap B_N)=\\lim\\mathbb{P}(B_N)=0$.\nIf I cannot reproduce those lines without notes, I do not know BC I yet.\nIndependence never appeared — that is the point of the contrast slide.\n\nI can now write the three-line Borel–Cantelli one proof in under a minute, and that is the fluency bar.\nUnion bound, remainder to zero, continuity of probability — no independence, no fancy martingales.\nIf any line feels borrowed from a black box, I rewrite it with a concrete Hoeffding event sequence until it feels local.\nThe what-if about harmonic tails is not optional decoration; it is the boundary of the theorem.\nHomework one expects this proof more than it expects the name of the lemma."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "numeric-bci",
+    "kind": "think",
+    "title": "Reading the Hoeffding+BC numeric",
+    "body": "With $\\varepsilon=0.1$, tails $2e^{-0.02n}$ sum like a geometric series ≈ 99 — finite, so BC I applies.\nThe finite sum being “large” does not block the qualitative a.s. conclusion.\nReplace by $1/n$ and BC I goes silent — same $\\varepsilon$, weaker tool.\n\nTry $\\varepsilon=0.05$ so the exponent is $-2n(0.0025)=-0.005n$. The geometric ratio is closer to 1 and the sum larger, but still finite.\nBC I still applies; finite-sample Hoeffding bounds get worse — different questions.\nHarmonic replacement still fails.\n\nDoing the geometric sum with a concrete epsilon makes the qualitative lemma feel quantitative for a moment.\nA large but finite sum still unlocks almost-sure eventual good behavior; finiteness is the gate, not the magnitude.\nSwitching to harmonic tails with the same epsilon shows the method dying while the probabilistic story looks similar at first glance.\nThat contrast is worth more than memorizing the constant in the geometric closed form.\nI repeat the arithmetic whenever I am about to claim almost-sure convergence from concentration."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "hw-sample-bc",
+    "kind": "think",
+    "title": "Pointwise vs uniform on HW1",
+    "body": "Pointwise CDF convergence at each $t$ is an LLN/BC story per $t$.\nUniform/GC needs a grid (or monotonicity argument) so one null set covers all $t$.\nChebyshev alone gives in-probability rates, not a.s., without extra structure.\n\nPointwise a.s. at each rational $t$ gives a null set $N_t$. Countable union $N=\\cup_{t\\in\\mathbb{Q}}N_t$ is still null.\nMonotonicity extends from rationals to all $t$ outside $N$ — half of many GC writeups.\nThat is why modes of convergence are prerequisites for module 08."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "quiz-further-conv",
+    "kind": "think",
+    "title": "After quiz: redraw limsup",
+    "body": "If I claimed BC I needs independence, redraw the $B_N$ remainder argument.\nIf I flipped a.s. vs in-probability implications, rewrite both definitions with the coin-average example.\nModules 06 and 08 will assume this fluency.\n\nA.s. ⇒ in probability: true. In probability ⇒ a.s.: false in general.\nBC I ⇒ not i.o.: true without independence. Divergent + independent ⇒ i.o.: BC II.\nGetting any arrow backward is an automatic exam miss.\n\nImplication directions on modes of convergence are easy to flip under time pressure, so I drill them cold.\nAlmost sure is stronger than in probability; the converse needs extra structure.\nBorel–Cantelli one never asks for independence; Borel–Cantelli two does.\nGlivenko–Cantelli is waiting in module eight as the flagship application of these modes to an infinite class with order structure.\nIf I cannot explain that sentence, I am not done with this module."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "diagram-io",
+    "kind": "intuition",
+    "title": "Filled circles = hits",
+    "body": "Infinitely many filled marks means the limsup event.\nBC I says that pattern has probability 0 when probabilities sum.\n“Eventually forever good” means from some random $N(\\omega)$ onward, no more fills."
+  },
+  {
+    "mid": "05-convergence",
+    "sid": "playground-bci",
+    "kind": "intuition",
+    "title": "Orient: residual growth vs BC I",
+    "body": "Compare cumulative sums of exponential tails to the harmonic series up to $N$.\n<em>Why:</em> BC I needs the residual $\\sum_{n\\ge N}p_n\\to0$; exponential residuals die, harmonic residuals grow like $\\log$ forever.\nRaise $N$ to 2000 and watch harmonic keep climbing while the exp sum stabilizes — that contrast is the lemma."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "ask-apps",
+    "kind": "think",
+    "title": "Checklist before algebra",
+    "body": "Naming the object first prevents applying Hoeffding to chi(G).\nAmplification is a sum of independent success bits after you define the bits — then Hoeffding is legal.\nPeaks and coloring are nonlinear functionals — McDiarmid with explicit c_i."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "history-apps",
+    "kind": "def",
+    "title": "Glossary: Erdős–Rényi graphs",
+    "body": "An <dfn>Erdős–Rényi</dfn> (ER) graph $G(n,p)$ has $\\binom{n}{2}$ possible edges included independently with probability $p$.\n“ER edge bits” on HW1 means those independent Bernoulli edge indicators.\nCuts become sums of a subset of those bits; chromatic number is not such a sum."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "hop2-ci-again",
+    "kind": "think",
+    "title": "Recompute c_i on each functional",
+    "body": "ECDF: $1/n$. Chromatic: at most 1 under vertex exposure. Peaks: 3 from three windows. Bin packing: 1.\nMemorizing the dictionary without the one-coordinate argument fails when the homework tweaks the functional.\nEdge exposure for chromatic number is a different story — HW1 wants vertices.\n\nPeaks with mistaken $c_i=1$ give $\\sum c_i^2=n$ instead of $9n$, overstating concentration by a factor 9 in the denominator.\nChromatic with $c_i=1$ is tight enough for HW; claiming $c_i=1/n$ would be fantasy.\nAlways re-argue the swing from definitions."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "hop2-chernoff-amp",
+    "kind": "think",
+    "title": "Majority as a concentration event",
+    "body": "Each independent run is a bit with mean at least $1/2+\\gamma$. Majority fails when the empirical mean drops by about $\\gamma$.\nThat is why Hoeffding/Chernoff appears after you define the success indicators — not before.\nDependent repeats break the product step; HW1 asks that explicitly.\n\n$\\gamma=0.01$ needs about $100\\times$ more repeats than $\\gamma=0.1$ for the same $\\varepsilon$ because of $1/\\gamma^2$.\nTiny advantages amplify slowly — that is why weak learners need many rounds or boosting structure.\nIndependence of repeats is the hidden hypothesis in the MGF product."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "hop2-dependence",
+    "kind": "think",
+    "title": "Dependent peak bits",
+    "body": "Neighboring peak indicators share $X_i$ values, so they are dependent Bernoulli-like bits.\nSumming them and citing Hoeffding is unjustified; McDiarmid on the whole peak count is safe.\nFixed cuts: edge bits are independent — Hoeffding OK; many cuts: union bound across cut events."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "checklist",
+    "kind": "think",
+    "title": "Five lines as a habit",
+    "body": "I literally write the five lines in the margin of each HW1 combinatorial problem before any $\\varepsilon$ algebra.\nLine 1 catches chromatic-as-sum mistakes. Line 4 catches missing $2^n$ union factors on cuts.\nLine 5 decides invert-for-$n$ vs feed-BC-for-a.s.\n\nProblem 4 (coloring): object=$\\chi$, tool=McDiarmid, $c_i\\le1$, maybe BC later.\nProblem 7 (cuts): object=cut density, tool=Hoeffding per cut + union over cuts + BC.\nIf those two maps are automatic, the checklist works."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "amplification",
+    "kind": "think",
+    "title": "Invert N(γ,ε) carefully",
+    "body": "From $2e^{-2N\\gamma^2}\\le\\varepsilon$, take logs: $N\\ge\\ln(2/\\varepsilon)/(2\\gamma^2)$.\nDoubling $\\gamma$ quarters $N$ — same $1/\\gamma^2$ lesson as sample complexity in $\\varepsilon$.\nKeep $N$ odd to avoid majority ties on the homework’s preferred writeup.\n\nWith even $N$, majority can tie; the homework’s clean reduction wants a strict majority threshold at $N/2$.\nOdd $N$ avoids the tie event entirely.\nThe concentration statement is about the sum of success bits crossing that threshold."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "coloring-peaks",
+    "kind": "step",
+    "title": "Peaks P=1/3 by 3-permutation symmetry",
+    "body": "For a triple of i.i.d. continuous values, all $3!=6$ orderings are equally likely.\nThe middle index is a strict peak iff it holds the unique maximum of the three — and by symmetry the max is equally likely to sit in any of the three positions, hence probability $1/3$.\n<em>Why not 1/2:</em> beating only the left neighbor is not enough; both neighbors matter.\nChanging one $X_i$ touches at most three peak windows ⇒ $c_i=3$."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "cuts",
+    "kind": "think",
+    "title": "Quadratic edges beat 2^n",
+    "body": "A balanced cut has $m=\\Theta(n^2)$ edges. Hoeffding’s exponent scales with $m\\varepsilon^2$.\nUnion over at most $2^n$ cuts inserts $n\\log 2$ into the log-failure budget — still beaten by $\\Theta(n^2)$ for fixed $\\varepsilon>0$.\nWithout the quadratic edge count, the union bound would be hopeless.\n\nNeed roughly $2m\\varepsilon^2 \\gtrsim n\\log 2 + \\log(1/\\delta)$ for a uniform cut statement after union bound.\nWith $m\\sim n^2/4$, even moderate $\\varepsilon$ works for large $n$.\nPolynomial tails cannot absorb $2^n$; exponential in $m$ can."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "numeric-amp",
+    "kind": "think",
+    "title": "Reading N=1520",
+    "body": "$\\gamma=0.05$, $\\varepsilon=10^{-3}$: $\\ln(2000)\\approx7.6$, $2\\gamma^2=0.005$, $N\\ge1520$.\nAt $\\gamma=0.1$, $N\\ge380$ — feel the $1/\\gamma^2$.\nDropping the leading $2$ only shifts by $\\ln 2$; still write two-sided forms on exams.\n\n$\\gamma=0.2$, $\\varepsilon=10^{-6}$: $\\ln(2/\\varepsilon)=\\ln(2\\cdot10^6)\\approx14.5$, $2\\gamma^2=0.08$, $N\\ge14.5/0.08\\approx181$.\nLarge gaps amplify cheaply even to tiny error.\nThat is the opposite of tiny-$\\gamma$ pain.\n\nAmplification arithmetic is sample-complexity arithmetic with a new story attached: repeats of a weak random algorithm instead of fresh data points.\nI keep the two-sided constant visible even when it only shifts the logarithm by a small amount, because exams reward careful inversion.\nComparing two gaps side by side shows the reciprocal-square dependence better than any slogan.\nWhen the gap is tiny, no reasonable number of repeats saves you; that is useful design intuition, not only homework algebra.\nThe playground exists so I can feel that dependence rather than trust a memorized formula."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "mit-hard-binpack",
+    "kind": "think",
+    "title": "Bin packing as the same c_i move",
+    "body": "MIT PS1 4.1’s $B_n$ changes by at most 1 when one item’s size is resampled — same bounded-differences pattern as chromatic number.\nI use it as a transfer test: if I can find $c_i$ for packing, coloring/peaks feel less special.\nFull OCW writeups stay the authority; this slide only sketches."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "quiz-further-apps",
+    "kind": "think",
+    "title": "After quiz: rerun the checklist",
+    "body": "Pick Problem 5 (peaks) and write the five checklist lines without notes.\nIf $c_i$ is wrong, re-count peak windows. If the tool is Hoeffding, re-read dependence hop.\nModule 11 is optional Part-2 teaser — finish HW1 fluency first.\n\nMax of three i.i.d. continuous coordinates is equally likely in each position ⇒ peak probability $1/3$.\nIf I wrote $1/2$, I only compared to one neighbor.\n$c_i=3$ follows from three overlapping windows, not from the $1/3$ probability.\n\nThe peaks symmetry argument is the glossary item this module cannot hand-wave: three positions for the maximum, hence one third.\nErdős–Rényi edge bits are independent Bernoullis; chromatic number is not a sum of those bits.\nIf either sentence is shaky, I reread the coloring-peaks and history slides before pretending the checklist is done.\nBin packing on the MIT set is the transfer test for the same bounded-differences move.\nPart two can wait until these homework muscles fire without notes."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "diagram-checklist",
+    "kind": "intuition",
+    "title": "Orient: object → tool map",
+    "body": "Majority success bits → Hoeffding. Chromatic/peaks → McDiarmid. One fixed cut → Hoeffding on ER edges. Many cuts → union (+ BC for a.s.).\n<em>Why the diagram:</em> the algebra is easy once the tool is right; the hard step is the match.\nNumeric cut scale: $m\\approx n^2/4$ edges make $-2m\\varepsilon^2$ dominate $n\\log 2$."
+  },
+  {
+    "mid": "10-hw-apps",
+    "sid": "playground-amp",
+    "kind": "intuition",
+    "title": "Orient: amplification sample size",
+    "body": "The cell inverts a Hoeffding/Chernoff-style majority bound for editable gap $\\gamma$ and error $\\varepsilon$.\n<em>Why:</em> $N\\propto\\log(1/\\varepsilon)/\\gamma^2$ is the same inversion habit as module 00’s Hoeffding sample size, now for algorithm repeats.\nChange $\\gamma$ by $2\\times$ and confirm $N$ drops about $4\\times$."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "ask-bridge",
+    "kind": "think",
+    "title": "Part 1 is not disposable",
+    "body": "Finite-class and GC arguments still sit under Part 2 proofs.\nRademacher replaces $\\log M$ by a complexity term; concentration and symmetrization remain.\nThis module is a map, not a full VC course."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "history-bridge",
+    "kind": "think",
+    "title": "Two routes to capacity",
+    "body": "VC: combinatorial dimension, shattering.\nRademacher/Gaussian: data-dependent analytic averages.\nCovering numbers sit between them as metric entropy — defined on the log-M barrier slide.\nKeep the concentration ladder; upgrade only the capacity step."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop2-uniform-recall",
+    "kind": "think",
+    "title": "What Part 1 already closed",
+    "body": "Finite $M$: union+Hoeffding. Monotone CDFs: grid+BC.\nInfinite unstructured hypothesis classes: both can fail — need capacity.\nRademacher keeps the same “control the sup deviation” architecture.\n\n$M=10^6$, $\\delta=0.01$: $\\log(2M/\\delta)$ is about $\\log(2\\cdot10^8)\\approx19$ (natural log ~19).\nCompared to $M=2$, the log only grew modestly — union bound is mild in $\\log M$ but undefined for infinite $M$.\nRademacher aims at quantities that stay finite when $M$ does not.\n\nFinite-class and Glivenko–Cantelli successes are the launchpad, not museum pieces.\nI recompute a log-cardinality sample-size term once so I remember what breaks when cardinality becomes infinite.\nRademacher complexity is advertised as a replacement for that log term while leaving the rest of the concentration architecture intact.\nInfinite coins remain the cautionary tale that pointwise convergence is not enough for empirical risk minimization.\nHolding those four sentences together is the entire point of this hop."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop2-symmetrization",
+    "kind": "step",
+    "title": "Finite-class ghost-sample sketch (preview)",
+    "body": "Preview only (non-examinable depth in Part 1): let $R_n'(h)$ be empirical risk on an independent ghost sample.\nThen $\\mathbb{E}\\sup_h(R(h)-R_n(h))$ is controlled by comparing to the ghost sample (tower property / conditioning).\nIntroducing Rademacher signs $\\varepsilon_i$ that randomly swap roles turns the difference into an average of $\\sup_h\\frac1n\\sum\\varepsilon_i \\ell_i(h)$ — the empirical Rademacher complexity.\n<em>Why signs help:</em> they create a symmetric process that concentration tools can handle. Full inequalities live in Part 2 / Bartlett notes; here we only need the picture."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop2-vc-path",
+    "kind": "think",
+    "title": "Shattering as capacity",
+    "body": "If a class shatters $d$ points, it realizes every labeling on those points — maximal local complexity.\nVC dimension $d$ lets growth-function bounds replace $\\log M$ by roughly $d\\log n$ terms.\nThresholds (VC=1) learn; all functions (VC infinite) do not.\n\nThresholds on $\\mathbb{R}$ shatter 1 point but not 2 (order matters). Half-planes in $\\mathbb{R}^2$ shatter 3 but not 4.\nThose numbers are the VC dimensions — combinatorial capacity replacing cardinality.\nMIT PS1 Problem 2 asks you to play the same game with other geometric classes."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop1-logM-barrier",
+    "kind": "def",
+    "title": "Glossary: covering numbers and fat-shattering",
+    "body": "A <dfn>covering number</dfn> $N(\\varepsilon,\\mathcal{F},\\|\\cdot\\|)$ is the size of the smallest $\\varepsilon$-net for a function class — how many balls of radius $\\varepsilon$ are needed to cover $\\mathcal{F}$.\nThe <dfn>fat-shattering dimension</dfn> is a real-valued analogue of VC dimension: it measures how large a set can be shattered with margin by a real-valued class.\nEither can be finite for infinite classes, so they can replace a meaningless $\\log|\\mathcal{H}|$. Part 2 develops the inequalities; here we only need the one-line jobs."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop1-need-complexity",
+    "kind": "intuition",
+    "title": "Why log M fails for infinite H",
+    "body": "Cardinality is the wrong size when the hypothesis class is infinite — union bound over “all” hyperplanes does not make sense.\n<em>Why complexity helps:</em> two infinite classes can look very different on $n$ samples (thresholds vs all functions).\nUniform deviation tracks that empirical size, not the set-theoretic one.\n\nAll $\\{0,1\\}$-functions on an infinite $\\mathcal{X}$: shatter arbitrarily large sets — no uniform law of large numbers for ERM.\nThresholds: infinite set, VC dimension 1 — learnable.\nCardinality cannot see the difference; complexity measures can."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "hop1-rademacher",
+    "kind": "think",
+    "title": "Reading the definition slowly",
+    "body": "Fix the sample; average over random signs the best correlation any $f$ in the class can achieve.\nRich classes that fit noise have large Rademacher averages; small classes cannot.\nThe high-probability generalization bound keeps a concentration term from Part 1 underneath.\n\nIf for every sign pattern there is an $f$ with $f(z_i)=\\varepsilon_i$, the inner supremum is $1$ and complexity stays large.\nFinite classes cannot fit arbitrary signs once $n>\\log_2 M$ in a strong sense — complexity shrinks like $\\sqrt{\\log M/n}$.\nThat picture is the bridge statement."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "numeric-rad-toy",
+    "kind": "think",
+    "title": "Size-2 class recovers 1/sqrt(n)",
+    "body": "Constants $\\{0,1\\}$ yield a Rademacher average on the order of $\\mathbb{E}|\\bar\\varepsilon|\\sim 1/\\sqrt{n}$.\nThat matches finite-class union-bound rates up to constants — sanity check that Rademacher is not a totally different religion.\nIf the class fits every sign pattern, the average stays order 1.\n\nFor $n=100$, $1/\\sqrt{n}=0.1$. The playground’s average of $\\max(0,\\bar\\varepsilon)$ should land near that scale (up to constants).\nIf you see values near $0.5$, your sign generator or sample size is wrong.\nRich classes would not show the $1/\\sqrt{n}$ decay."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "mit-vc-hard",
+    "kind": "think",
+    "title": "How to use MIT PS1 Problem 2 now",
+    "body": "Try small point sets and see what labelings polygons/convex sets realize — compare to thresholds (VC 1) and half-planes (VC 3).\nFull solutions are Part 2; the teaser is to feel why a combinatorial dimension is the next object.\nDo not invent harder contest problems beyond this OCW pointer."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "checklist-hw1",
+    "kind": "think",
+    "title": "Fluency before Part 2",
+    "body": "If the Part 1 checklist items fail, Rademacher proofs will feel like symbol soup.\nHW1 Problems 1–2 are the theorem engine; 3 the uniform warning; 4–7 the McDiarmid/union apps.\nReturn to this bridge after HW1, not instead of it.\n\nI will not start Part 2 until I can: prove BC I from remainders; invert Hoeffding; find $c_i$ for $\\chi$ and peaks; sketch GC discretization; explain MoM’s $1/4$ block failure probability.\nThat list is the checklist slide without the formatting.\nModule 10’s apps are the dress rehearsal."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "diagram-bridge",
+    "kind": "intuition",
+    "title": "Stack picture",
+    "body": "Bottom: Markov through McDiarmid. Middle: uniform deviation architecture. Top: complexity measures.\nRemove the bottom layer and you only get expectations of suprema, not high-probability HW statements.\nFinite-class Rademacher recovers $\\sqrt{\\log M/n}$ as a special case."
+  },
+  {
+    "mid": "11-bridge",
+    "sid": "playground-rad",
+    "kind": "intuition",
+    "title": "Orient: Rademacher Monte Carlo",
+    "body": "The cell estimates $\\mathbb{E}\\max(0,\\bar\\varepsilon)$ for $n$ random signs — a toy size-2 Rademacher sketch.\n<em>Why:</em> you should see values near $1/\\sqrt{n}$, matching the numeric slide and the finite-class rate scale.\nIncrease $n$ and watch the estimate drop; a class that fits all signs would not drop."
+  }
+]

@@ -4,10 +4,10 @@
   "order": 0,
   "slides": [
     {
-      "id": "welcome",
-      "title": "Welcome — interactive MLT theory session",
+      "id": "ask-welcome",
+      "title": "What is this deck asking you to do?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nNot to memorize theorem names. To rebuild each argument the way you would on scrap paper\nthe night before HW1: orient → toy numbers → steps with italic <em>why</em> → corner cases → a tiny practice check.\nThis module is the map of that habit and of the Part-1 → HW1 path.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map (why these first)</span>\n<strong>Hop 0:</strong> how to use the interactive deck; map HW1 themes to modules.<br/>\n<strong>Hop 1:</strong> the walkthrough habit; the module roadmap calculus→…→MoM; the HW1 question→theory table.<br/>\n<strong>Hop 2:</strong> what concentration inequalities buy you (finite-$n$ high-probability $\\varepsilon$); why ERM needs uniform convergence (pointwise control is not enough).\nYou need hop 2 because otherwise the later modules look like disconnected tricks.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>walkthrough</dfn> is a slow derivation with warm-ups and what-ifs, not a cheat sheet.\nA <dfn>module</dfn> here is one JSON deck under <code>content/modules/</code>.\nWe redefine each term on first use below.\n</div>\n",
       "kicker": "Bottom-up path from calculus & probability to the HW1 theorems.",
-      "html": "\n<p>This deck teaches everything HW1 needs, starting from prerequisites.\nUse the sidebar TOC, or keyboard: <span class=\"kbd\">←</span> <span class=\"kbd\">→</span>\n<span class=\"kbd\">Space</span> · toggle TOC <span class=\"kbd\">T</span> · fullscreen <span class=\"kbd\">F</span>.</p>\n<div class=\"box def\"><span class=\"label\">Design</span>\nContent lives in <code>content/modules/*.json</code> listed by <code>content/manifest.json</code>.\nAdd a module with <code>python3 scripts/new_module.py --id my-topic --title \"My topic\"</code>,\nthen append it to the manifest.\n</div>\n<ul>\n<li>Local open PDFs sit in <code>sources/open/</code> (course notes, Shalev–Shwartz UML, arXiv notes).</li>\n<li>Commercial books (Mohri, Wainwright) are linked, not redistributed.</li>\n<li>Serve via <code>./scripts/serve.sh</code> and open <code>/platform/</code> (course-root HTTP so the HW1 guide chip works).</li>\n</ul>\n",
       "refs": [
         {
           "id": "najafi-part1",
@@ -15,26 +15,75 @@
         },
         {
           "id": "shalev-uml",
-          "label": "Shalev–Shwartz UML (PDF)"
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
         }
       ]
     },
     {
-      "id": "roadmap",
-      "title": "Roadmap of modules",
-      "html": "\n<ol>\n<li><strong>Prerequisites:</strong> calculus → linear algebra → convex basics</li>\n<li><strong>Probability core:</strong> spaces, expectation, convergence, Borel–Cantelli</li>\n<li><strong>Concentration ladder:</strong> Markov → Chebyshev → Chernoff → Hoeffding → McDiarmid</li>\n<li><strong>Learning theory spine:</strong> risk, ERM, pointwise vs uniform, Glivenko–Cantelli</li>\n<li><strong>HW1 toolkits:</strong> median of means, amplification, random-graph cuts & coloring</li>\n</ol>\n<p class=\"kicker\">Each slide ends with “Further reading” chips pointing into local PDFs or videos.</p>\n",
+      "id": "history-deck",
+      "title": "Where this course arc comes from",
+      "html": "\n<div class=\"box think\"><span class=\"label\">History / course arc</span>\nMLT Part 1 (Najafi notes / local lesson PDF) is the classical “nonasymptotic learning” opening:\nprobability refreshers → concentration ladder → risk/ERM → empirical processes lite (Glivenko–Cantelli) → robust mean estimation (MoM) → combinatorial HW applications.\nThe interactive deck is a Student Walkthrough packaging of that arc so you can drill before writing HW1.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications of the deck itself</span>\nCourse: every theory line on HW1 should trace to a module. Outside: the same ladder appears in bandits, randomized algorithms, and robust statistics textbooks (UML, Boucheron–Lugosi–Massart, Vershynin).\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if you only watch lecture once?</span>\nLecture pace skips the toy cases. The deck exists so you can pause on $\\varepsilon=0.1$, $n=100$, and rebuild the exponent before the exam.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why a “welcome” module at all</span>\nWithout a map, people jump to Hoeffding, skip indicators/MGFs, then freeze on McDiarmid constants.\nThis module forces the hop-2 motivations into the open before calculus.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: Glivenko–Cantelli and PAC</span>\n<dfn>Glivenko–Cantelli</dfn> (module 08): the empirical CDF converges uniformly to the true CDF almost surely — infinite thresholds, still uniform control.\n<dfn>PAC</dfn> (“probably approximately correct,” module 07): with probability $\\ge 1-\\delta$ over the sample, the returned predictor’s true risk is within $\\varepsilon$ of the best in class.\nBoth names are forward pointers here; the welcome only needs the slogans.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson map Ch. 0–9"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         }
       ]
     },
     {
-      "id": "hw1-map",
-      "title": "HW1 question → theory map",
-      "kicker": "Use this as a jump table; then drill the modules named in the right column.",
-      "html": "\n<table style=\"width:100%;border-collapse:collapse;font-size:.92rem\">\n<thead><tr style=\"border-bottom:2px solid #222;text-align:left\">\n<th style=\"padding:.35rem\">Theme</th><th style=\"padding:.35rem\">Tools</th><th style=\"padding:.35rem\">Deck modules</th>\n</tr></thead>\n<tbody>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">BC I / limsup</td><td style=\"padding:.35rem\">continuity of $\\mathbb{P}$</td><td style=\"padding:.35rem\">05 · Convergence</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Hoeffding / invert $\\delta$</td><td style=\"padding:.35rem\">MGF, Chernoff</td><td style=\"padding:.35rem\">06 · Concentration</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Empirical CDF / GC</td><td style=\"padding:.35rem\">grid + monotone + BC</td><td style=\"padding:.35rem\">08 · Glivenko</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Median of means</td><td style=\"padding:.35rem\">Chebyshev + Hoeffding</td><td style=\"padding:.35rem\">09 · MoM</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Infinite coins</td><td style=\"padding:.35rem\">pointwise ≠ uniform</td><td style=\"padding:.35rem\">07 · Learning</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Amplification</td><td style=\"padding:.35rem\">majority + Hoeffding</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">$\\chi(G)$ / peaks</td><td style=\"padding:.35rem\">McDiarmid $c_i$</td><td style=\"padding:.35rem\">06 + 10</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">ER cuts</td><td style=\"padding:.35rem\">Hoeffding + union + BC</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n</tbody>\n</table>\n<p class=\"kicker\" style=\"margin-top:1rem\">For boxed Q&amp;A with full written solutions, open the HW1 theory guide chip below.</p>\n",
+      "id": "hop2-concentration-buys",
+      "title": "Hop 2: what concentration buys you",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: high-probability bound</span>\nA statement “with probability at least $1-\\delta$, $|\\widehat{\\theta}-\\theta|\\le\\varepsilon$” is a <strong>high-probability</strong> (finite-sample) guarantee.\nIt is stronger than “in expectation” and more homework-usable than a bare CLT approximation.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up numbers</span>\nSuppose i.i.d. bits and Hoeffding gives $\\mathbb{P}(|\\bar X-\\mathbb{E}\\bar X|\\ge 0.1)\\le 2e^{-2n(0.1)^2}$.\nFor $n=185$, the right-hand side is about $0.05$. So concentration converted a range assumption into a concrete $(n,\\varepsilon,\\delta)$ triple.\n</div>\n<div class=\"box step\"><span class=\"label\">Why you need this hop before module 06</span>\nEvery HW1 “show that with high probability…” is asking for a tail tool + often an inversion $n(\\varepsilon,\\delta)$.\nWithout knowing that goal, the Markov→Hoeffding ladder looks like pure probability trivia.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if you only know a CLT?</span>\n“$\\approx$ Gaussian for large $n$” does not by itself give a legal finite-$n$ $\\varepsilon$ with explicit $\\delta$ on a problem set. Concentration inequalities are the homework-safe substitute.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Link forward</span>\nModule 06 teaches the ladder in full. Here we only need the <em>purpose</em>: buy $\\varepsilon$ that shrinks with $n$ at a rate you can invert.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hop2-uniform-need",
+      "title": "Hop 2: why ERM needs uniform convergence",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: pointwise vs uniform</span>\n<strong>Pointwise</strong> control: for each fixed predictor $h$, $|R_n(h)-R(h)|$ is small w.h.p.\n<strong>Uniform</strong> control: $\\sup_{h\\in\\mathcal{H}|R_n(h)-R(h)|$ is small w.h.p. — simultaneously for the whole class.\n</div>\n<div class=\"box example\"><span class=\"label\">Toy failure mode (preview of 07)</span>\nInfinite fair-coin thresholds: for each fixed $t$, the empirical frequency converges, but you can always pick a threshold that overfits the sample.\nPointwise OK, uniform fails — ERM can chase noise.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this hop exists in the welcome</span>\nModules 07–08 exist because minimizing empirical risk only transfers to true risk when the deviation is controlled uniformly (or via a surrogate like a finite $\\varepsilon$-net / Glivenko grid).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Finite class?</span>\nIf $|\\mathcal{H}|&lt;\\infty$, union bound + Hoeffding gives uniform control with a $\\log|\\mathcal{H}|$ price. Infinite classes need more structure (GC, VC, Rademacher — Part 2 bridge).\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nOtherwise “just ERM” sounds complete after module 04. It is not — the learning spine is the uniform step.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hop1-walkthrough-habit",
+      "title": "Hop 1: the walkthrough habit",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nEvery topic in this deck (and every HW theory subpart) is supposed to follow six roles. Skipping warm-ups is how you “recognize the theorem” and still freeze on constants.\n</div>\n<div class=\"box step\"><span class=\"label\">The six roles</span>\n<ol>\n<li><strong>Ask / orient</strong> — restate the goal in your own words.</li>\n<li><strong>Warm-up</strong> — plug in $n=2$, a fair coin, or $\\varepsilon=0.1$.</li>\n<li><strong>Steps + why</strong> — each non-obvious line gets an italic <em>why</em>.</li>\n<li><strong>Corner / what-if</strong> — break an assumption on purpose.</li>\n<li><strong>Practice</strong> — one short check without looking.</li>\n<li><strong>HW1 sample</strong> — when the topic feeds the homework, quote a tiny piece and open the guide chip.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up of the habit itself</span>\nClaim: “$\\sum e^{-cn}&lt;\\infty$ for $c&gt;0$.” Orient: geometric series. Warm-up: $c=1$, ratio $e^{-1}\\approx 0.37$. Why: $|r|&lt;1$. What-if: $c=0$ then every term is 1 and the sum diverges.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if you write “by Hoeffding” with no setup?</span>\nThe walkthrough standard fails. Rebuild ranges, independence, and the exponent — or cite McDiarmid constants explicitly.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Voice</span>\nWrite like a Master’s student a bit behind the course thinking out loud — not like a textbook abstract.\n</div>\n",
       "refs": [
         {
           "id": "hw1-theory-guide",
@@ -42,7 +91,175 @@
         },
         {
           "id": "najafi-part1",
-          "label": "Part 1 lesson PDF"
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-roadmap",
+      "title": "Hop 1: roadmap of modules",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where are we going?</span>\nFive layers. Each later layer assumes you can rebuild the earlier one with a toy example.\n</div>\n<div class=\"box step\"><span class=\"label\">The five layers</span>\n<ol>\n<li><strong>Prerequisites:</strong> 01 calculus (series + Chernoff dial) → 02 linear algebra (norms / $c_i$) → 03 convex preview (ERM losses).</li>\n<li><strong>Probability core:</strong> 04 spaces/expectation/MGF → 05 modes of convergence &amp; Borel–Cantelli.</li>\n<li><strong>Concentration ladder:</strong> 06 Markov → Chebyshev → Chernoff/Hoeffding → McDiarmid → invert $n(\\varepsilon,\\delta)$.</li>\n<li><strong>Learning spine:</strong> 07 risk/ERM/uniform → 08 Glivenko–Cantelli → 09 median of means.</li>\n<li><strong>HW1 toolkits + bridge:</strong> 10 amplification/cuts/coloring/peaks → 11 Part-2 teaser (Rademacher/VC).</li>\n</ol>\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this order</span>\nYou cannot honestly say “by BC I” without series tails (01+05), or “McDiarmid $c_i=1$” without thinking about changing one coordinate (02).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Jumping to 06 first?</span>\nPossible if your probability is strong — but HW1 combinatorial $c_i$ problems still need 02 and 10.\n</div>\n<svg viewBox=\"0 0 520 120\" width=\"100%\" height=\"120\" role=\"img\" aria-label=\"Module roadmap schematic\">\n  <rect x=\"8\" y=\"40\" width=\"70\" height=\"36\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"18\" y=\"62\" font-size=\"11\">01–03</text>\n  <rect x=\"110\" y=\"40\" width=\"70\" height=\"36\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"120\" y=\"62\" font-size=\"11\">04–05</text>\n  <rect x=\"212\" y=\"40\" width=\"70\" height=\"36\" fill=\"#d6e4f5\" stroke=\"#1a3a5c\"/>\n  <text x=\"228\" y=\"62\" font-size=\"11\">06</text>\n  <rect x=\"314\" y=\"40\" width=\"70\" height=\"36\" fill=\"#d6e4f5\" stroke=\"#1a3a5c\"/>\n  <text x=\"322\" y=\"62\" font-size=\"11\">07–09</text>\n  <rect x=\"416\" y=\"40\" width=\"90\" height=\"36\" fill=\"#f5e8e8\" stroke=\"#6b1d1d\"/>\n  <text x=\"428\" y=\"62\" font-size=\"11\">10–11 HW</text>\n  <path d=\"M78,58 L110,58 M180,58 L212,58 M282,58 L314,58 M384,58 L416,58\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n</svg>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why the five layers order</span>\nI used to jump to Hoeffding and freeze on “why is $\\sum e^{-cn}$ summable?” — that is layer 01 leaking into 06.\nMcDiarmid $c_i$ (02) and BC (05) are why modules 08 and 10 can upgrade tails to a.s. or combinatorial statements.\nIf your probability is already strong, skim 04 — but still do the indicator $\\leftrightarrow$ probability drill once.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hw1-map-deep",
+      "title": "Hop 1: HW1 question → theory map",
+      "html": "\n<div class=\"box example\"><span class=\"label\">Warm-up jump table</span>\nPick one HW1 theme. Jump to the module in the right column, work the practice slides, then open the HW1 guide chip for the full write-up.\n</div>\n<table style=\"width:100%;border-collapse:collapse;font-size:.92rem\">\n<thead><tr style=\"border-bottom:2px solid #222;text-align:left\">\n<th style=\"padding:.35rem\">Theme</th><th style=\"padding:.35rem\">Tools</th><th style=\"padding:.35rem\">Deck modules</th>\n</tr></thead>\n<tbody>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">BC I / limsup</td><td style=\"padding:.35rem\">continuity of $\\mathbb{P}$</td><td style=\"padding:.35rem\">05 · Convergence</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Hoeffding / invert $\\delta$</td><td style=\"padding:.35rem\">MGF, Chernoff</td><td style=\"padding:.35rem\">06 · Concentration</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Empirical CDF / GC</td><td style=\"padding:.35rem\">grid + monotone + BC</td><td style=\"padding:.35rem\">08 · Glivenko</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Median of means</td><td style=\"padding:.35rem\">Chebyshev + Hoeffding</td><td style=\"padding:.35rem\">09 · MoM</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Infinite coins</td><td style=\"padding:.35rem\">pointwise ≠ uniform</td><td style=\"padding:.35rem\">07 · Learning</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">Amplification</td><td style=\"padding:.35rem\">majority + Hoeffding</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">$\\chi(G)$ / peaks</td><td style=\"padding:.35rem\">McDiarmid $c_i$</td><td style=\"padding:.35rem\">06 + 10</td></tr>\n<tr style=\"border-bottom:1px solid #ccc\"><td style=\"padding:.35rem\">ER cuts</td><td style=\"padding:.35rem\">Hoeffding + union + BC</td><td style=\"padding:.35rem\">10 · HW apps</td></tr>\n</tbody>\n</table>\n<div class=\"box intuition\"><span class=\"label\">How to use the table</span>\nDo not read every module linearly before starting HW1. Start from the row that matches the problem, drill that module’s quiz, then branch to prerequisites named in its two-hop map.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Theme not listed?</span>\nCheck the HW1 theory guide index; Part-2 ideas (VC) live in module 11 as a teaser only.\n</div>\n",
+      "kicker": "Jump table → drill modules → open HW1 guide.",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-welcome",
+      "title": "Worked numeric: pick $(\\varepsilon,\\delta)$ → which tool?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nA concrete planning exercise: you want $|\\bar X-\\mu|\\le 0.05$ with probability $\\ge 0.99$ for bounded $[0,1]$ averages. Which module’s formula do you open?\n</div>\n<div class=\"box step\"><span class=\"label\">Steps + why</span>\n<ol>\n<li>Structure: i.i.d. bounded → Hoeffding (module 06), not raw Markov.</li>\n<li>Bound: $2e^{-2n\\varepsilon^2}\\le\\delta$ with $\\varepsilon=0.05$, $\\delta=0.01$.</li>\n<li>Invert: $n\\ge \\log(2/0.01)/(2\\cdot 0.0025)=\\log(200)/0.005$. Since $\\log 200\\approx 5.3$, $n\\ge 1060$ roughly (natural log).</li>\n<li><em>Why natural log:</em> the exponent is written with $e^{\\cdot}$, so take $\\ln$.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">If you only had variance</span>\nChebyshev needs $\\mathrm{Var}(\\bar X)/\\varepsilon^2\\le\\delta$. With variance proxy $1/(4n)$: $1/(4n\\varepsilon^2)\\le 0.01$ ⇒ $n\\ge 1/(4\\cdot 0.0025\\cdot 0.01)=10000$. Same $\\varepsilon,\\delta$, much larger $n$ — why boundedness buys exponential tails.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Unbounded with only finite variance?</span>\nHoeffding illegal. MoM (module 09) restores high-probability rates with $k\\sim\\log(1/\\delta)$ blocks.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\nBounded i.i.d. → 06 + invert. Variance-only → 09 or Chebyshev. Combinatorial $f$ → McDiarmid $c_i$ in 06/10.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Study note: inversion habit</span>\nWhen I invert Hoeffding I force three lines: $2e^{-2n\\varepsilon^2}\\le\\delta$, then $\\ln(2/\\delta)\\le 2n\\varepsilon^2$, then $n\\ge\\ln(2/\\delta)/(2\\varepsilon^2)$.\nSkipping the middle line is how I used to drop a factor of $2$ or mix $\\log_2$ with $e$.\nCompare the Chebyshev sample size on the same $(\\varepsilon,\\delta)$ once — that gap is why boundedness matters on HW1.\nMoM (module 09) is the escape hatch when only variance exists.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-welcome",
+      "title": "Playground: invert Hoeffding for sample size",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Verify the arithmetic yourself</span>\nEdit $\\varepsilon$ and $\\delta$. The playground prints the Hoeffding sample-size lower bound for $[0,1]$ averages. This is the same algebra as the previous slide.\n</div>\n<pre class=\"playground\">\nimport math\n\neps = 0.05\ndelta = 0.01\n# Hoeffding: 2 exp(-2 n eps^2) <= delta  =>  n >= log(2/delta) / (2 eps^2)\nn = math.ceil(math.log(2 / delta) / (2 * eps ** 2))\nprint(f\"eps={eps}, delta={delta}\")\nprint(f\"n >= {n}\")\nprint(\"check bound:\", 2 * math.exp(-2 * n * eps ** 2))\n</pre>\n<div class=\"box intuition\"><span class=\"label\">What you should see</span>\nSmaller $\\varepsilon$ explodes $n$ like $1/\\varepsilon^2$. Smaller $\\delta$ only costs a log. That asymmetry is why learning theory cares so much about the rate in $\\varepsilon$.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nSet $\\varepsilon=0.1$, $\\delta=0.05$. Confirm $n$ near 185. Then change $\\delta$ to $10^{-6}$ and watch $n$ grow only modestly.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: what this code cell checks</span>\nThis cell reprints the numeric slide’s Hoeffding inversion with editable $\\varepsilon$ and $\\delta$.\n<em>Why edit both:</em> shrinking $\\varepsilon$ hits $1/\\varepsilon^2$ while shrinking $\\delta$ only costs a log — the asymmetry you need before finite-class union bounds insert another $\\log M$.\nIf the printed check is not $\\le\\delta$, you used the wrong log base or forgot the leading $2$.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "nav-howto",
+      "title": "How to navigate the platform",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: manifest / catalog</span>\n<dfn>manifest.json</dfn> lists module files the deck loads.\n<dfn>catalog.json</dfn> holds source chips (PDFs, videos) referenced by <code>refs</code> ids on each slide.\n</div>\n<div class=\"box step\"><span class=\"label\">Controls</span>\nSidebar TOC · keyboard <span class=\"kbd\">←</span> <span class=\"kbd\">→</span> <span class=\"kbd\">Space</span> · toggle TOC <span class=\"kbd\">T</span> · fullscreen <span class=\"kbd\">F</span>.\nServe via <code>./scripts/serve.sh</code> from the course root so HW1 guide chips resolve.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nOpen module 06, jump to the playground slide, change $n$, then open a StatProofBook chip from refs — that is the intended loop.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Opening JSON files alone?</span>\nYou lose KaTeX, quizzes, and Pyodide. Always use the platform shell.\n</div>\n<div class=\"box result\"><span class=\"label\">Design reminder</span>\nContent lives in <code>content/modules/*.json</code>. Deep-teaching density rules live in <code>DEEP_TEACHING.md</code>; this welcome module is your on-ramp.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Study note: platform loop</span>\nMy study loop: open the module named in the HW1 jump table, read the ask slide, run the code cell with the homework’s $(\\varepsilon,\\delta)$, then open one StatProofBook or OCW chip from the refs row.\nKeyboard shortcuts only help if I am already on the right slide — the TOC hops between hops, not labels.\nServe via <code>./scripts/serve.sh</code> so relative guide chips resolve; opening raw JSON loses KaTeX and quizzes.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "practice-start",
+      "title": "Practice — pick your first drill",
+      "html": "\n<div class=\"box practice\"><span class=\"label\">Practice check</span>\nWithout looking ahead: name one inequality that needs only a mean, one that needs a variance, and one that needs bounded independent summands. (Answers live in module 06: Markov / Chebyshev / Hoeffding.)\n</div>\n<div class=\"box hwq\"><span class=\"label\">Sample from HW1 mindset</span>\nBefore writing Problem 1, ask: am I proving a mode of convergence (05), a finite-$n$ tail (06), or a uniform statement (07–08)? The welcome map should pick the lane in under a minute.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if you skip warm-ups?</span>\nYou will recognize the theorem statement and still freeze on HW1 when the constants or the union bound show up. The warm-up is the rehearsal.\n</div>\n<div class=\"box result\"><span class=\"label\">Further</span>\nNext: module 01 refreshes series tails and the one-variable calculus behind Chernoff optimization. Full boxed solutions: HW1 theory guide / walkthrough HTML.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Study note: naming the rung</span>\nBefore opening module 06 I rehearse: Markov needs a nonnegative random variable and a mean; Chebyshev needs a variance (Markov on the square); Hoeffding needs independent bounded summands.\nIf I cannot point to which hypothesis I am using, I am not ready for Problem 1’s high-probability asks.\nThe welcome checklist is that naming drill, not a slogan.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-welcome",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nUse the walkthrough habit; follow the five-layer roadmap; jump from the HW1 table; remember concentration buys $(n,\\varepsilon,\\delta)$ and ERM needs uniform control.\n</div>\n<div class=\"box further\"><span class=\"label\">Further study</span>\nCourse Part 1 notes · HW1 PDF + theory guide · DEEP_TEACHING.md bar · next module 01 calculus.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Study note: map before theorems</span>\nThe micro-quiz checks whether the five-layer map stuck.\nMissing the BC module means trying to prove almost-sure claims with a single Chebyshev bound.\nMissing uniform-vs-pointwise makes ERM in module 07 look like “just minimize training loss.”\nRe-take the quiz after finishing 05–07 and watch which answers flip.\n\nIf the ask is “almost surely only finitely many bad events,” open 05 (BC I) not 06 alone.\nIf the ask is “$n$ large enough that the mean is $\\varepsilon$-close with probability $1-\\delta$,” open 06 and invert.\nIf the ask is “ERM’s excess risk,” open 07’s uniform deviation story.\nThat three-way split is the whole welcome module compressed into one habit.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which module is the first place to drill Borel–Cantelli I / limsup?",
+          "choices": [
+            "01 · Calculus",
+            "05 · Convergence",
+            "09 · MoM",
+            "11 · Bridge"
+          ],
+          "answer": "05 · Convergence",
+          "why": "Modes of convergence and BC live in module 05; 01 only supplies series tails."
+        },
+        {
+          "q": "Why is a CLT alone not enough for typical HW1 high-probability ε?",
+          "choices": [
+            "CLT needs infinite variance",
+            "CLT is asymptotic and does not by itself give a finite-n (ε,δ) guarantee",
+            "CLT forbids independence",
+            "CLT only applies to Bernoulli"
+          ],
+          "answer": "CLT is asymptotic and does not by itself give a finite-n (ε,δ) guarantee",
+          "why": "Concentration inequalities are the homework-safe finite-sample tool."
+        },
+        {
+          "q": "ERM needs which kind of deviation control to transfer empirical to true risk?",
+          "choices": [
+            "Pointwise only",
+            "Uniform (or structured surrogate)",
+            "Only Markov on the loss",
+            "Only almost-sure pathwise equality"
+          ],
+          "answer": "Uniform (or structured surrogate)",
+          "why": "Pointwise convergence can hold while sup deviations stay large; see module 07."
+        },
+        {
+          "q": "Inverting 2e^{−2nε²}≤δ, how does n scale in ε (leading order)?",
+          "choices": [
+            "1/ε",
+            "1/ε²",
+            "ε",
+            "log ε"
+          ],
+          "answer": "1/ε²",
+          "why": "n ≥ log(2/δ)/(2ε²) — quadratic in 1/ε."
         }
       ]
     }

@@ -4,65 +4,286 @@
   "order": 3,
   "slides": [
     {
-      "id": "convex-sets-fns",
-      "title": "Convex sets and convex functions",
-      "kicker": "Not required to finish HW1 proofs, but central to the course’s algorithmic side and UML Ch. 12–14.",
-      "html": "\n<div class=\"box def\"><span class=\"label\">Definitions</span>\nA set $C$ is convex if $x,y\\in C\\Rightarrow tx+(1-t)y\\in C$ for $t\\in[0,1]$.\nA function $f$ is convex if its epigraph is convex, equivalently\n$f(tx+(1-t)y)\\le t f(x)+(1-t)f(y)$.\n</div>\n<ul>\n<li>Local minima of convex $f$ are global.</li>\n<li>ERM with convex losses over convex hypothesis sets is a convex program.</li>\n<li>Gradient / projected gradient methods apply under mild smoothness.</li>\n</ul>\n",
+      "id": "ask-convex",
+      "title": "What is the convex preview asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nPart 1 is mostly concentration + generalization. Convexity shows up as the reason many ERM problems are “nice”: local minima are global, first-order conditions mean something, and regularized losses stay tractable.\nThis module is a preview — not a full convex-optimization course.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> convex sets/functions; subgradients; regularized ERM hook.<br/>\n<strong>Hop 1:</strong> convex combination / epigraph; subgradient inequality; regularized ERM.<br/>\n<strong>Hop 2:</strong> first-order methods intuition; where convexity meets concentration; why convex losses simplify analysis.\nYou need hop 2 because “ERM works” in module 07 is about generalization; convexity is about computational / structural niceness.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA set is <dfn>convex</dfn> if segment endpoints stay inside when the segment does. A function is convex if its epigraph is a convex set (equivalently, Jensen’s inequality holds).\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Preview mindset</span>\nThis module is intentionally shallow: enough geometry to talk about regularized ERM without a full Boyd course.\nWhen a later slide names hinge/logistic, recall they are convex surrogates — definitions live on the history slide.\nGeneralization still waits for modules 06–07.\n</div>\n",
       "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "history-convex",
+      "title": "History & applications",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Arc</span>\nConvex analysis (Rockafellar) and Boyd–Vandenberghe’s course/book made convex optimization the default language for many ML losses.\nUML discusses convex learning problems; MIT 18.657 L3 already mixes finite-dictionary ERM with concentration — convexity is optional there, but when present it guides algorithms.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nCourse: regularized ERM preview; hinge/logistic intuition. Outside: SVMs, logistic regression, lasso, projected gradient methods.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Deep nets?</span>\nTraining is nonconvex. Part 1 still uses convex examples because guarantees are cleaner; nonconvex analysis is a different story.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Keep concentration separate</span>\nConvexity does not replace Hoeffding. It tells you the optimization landscape; concentration tells you the sample landscape.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: hinge and logistic losses</span>\nThe <dfn>hinge loss</dfn> for a labeled example with margin score $z=y\\langle w,x\\rangle$ is $\\max(0,1-z)$ — the SVM surrogate of 0–1 loss.\nThe <dfn>logistic loss</dfn> is $\\log(1+e^{-z})$, a smooth convex surrogate used in logistic regression.\nBoth are convex in the linear predictor; 0–1 loss is not. Convexity here is about optimization landscapes, not generalization by itself.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
         {
           "type": "video",
           "id": "boyd-convex",
           "label": "Boyd EE364a"
-        },
-        {
-          "id": "shalev-uml",
-          "label": "UML Ch. 12–14"
         }
       ]
     },
     {
-      "id": "gradients",
-      "title": "Gradients, subgradients, first-order methods",
-      "html": "\n<ul>\n<li>Differentiable convex $f$: $f(y)\\ge f(x)+\\langle\\nabla f(x), y-x\\rangle$.</li>\n<li>Nondifferentiable: use a <em>subgradient</em> $g$ with the same inequality.</li>\n<li>Projected gradient: $x\\leftarrow\\Pi_C(x-\\eta\\nabla f(x))$ keeps iterates in a convex set $C$.</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">Course split</span>\nPart 1 HW1 asks for <em>statistical</em> guarantees (concentration). Convexity explains when\nERM is computable — UML Ch. 12–14 / Boyd EE364a.\n</div>\n",
+      "id": "hop2-first-order",
+      "title": "Hop 2: first-order methods intuition",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: gradient step</span>\nFor differentiable $f$, a <strong>gradient descent</strong> step is $x\\leftarrow x-\\eta\\nabla f(x)$. For convex smooth $f$, sufficiently small $\\eta$ decreases $f$ and heads toward a global minimizer.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up 1-D</span>\n$f(x)=x^2$, $\\nabla f=2x$. From $x=3$, step $\\eta=0.1$ → $3-0.6=2.4$. Keep stepping toward 0.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this hop exists</span>\nRegularized ERM is often solved by first-order methods. You should picture “follow $-\\nabla$” before seeing subgradients for nondifferentiable penalties like $\\|w\\|_1$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Step size too large?</span>\nEven convex smooth functions can diverge if $\\eta$ exceeds $2/L$ for $L$-smooth $f$. Convexity alone does not forgive wild steps.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Link</span>\nBoyd Ch. 9 sketches unconstrained minimization; we only need the geometric picture.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Step-size intuition</span>\nGradient descent on a convex smooth function is “walk opposite the slope.”\nToo large a step can increase the value even when the function is convex — smoothness constants bound safe $\\eta$.\nSubgradients replace gradients for $|w|_1$-type penalties where the kink lives.\n</div>\n",
       "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
         {
           "type": "video",
           "id": "boyd-convex",
           "label": "Boyd EE364a"
-        },
-        {
-          "id": "shalev-uml",
-          "label": "UML convex chapters"
         }
       ]
     },
     {
-      "id": "convex-vs-concentration",
-      "title": "Where convexity meets concentration",
-      "html": "\n<p>Theory often splits:</p>\n<ol>\n<li><strong>Statistics / generalization:</strong> concentration &amp; uniform convergence (this deck’s core).</li>\n<li><strong>Optimization:</strong> computing an ERM or regularized ERM efficiently (convexity helps).</li>\n</ol>\n<p>HW1 lives almost entirely in (1). Keep (2) as the bridge to later lectures.</p>\n",
+      "id": "hop2-meets-conc",
+      "title": "Hop 2: where convexity meets concentration",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Two different jobs</span>\nConcentration (module 06–07): with high probability, $R_n$ is close to $R$ uniformly on a class.\nConvexity: the map $w\\mapsto R_n(w)$ (or regularized version) is convex in the parameter, so optimization is tractable.\n</div>\n<div class=\"box example\"><span class=\"label\">MIT L3 finite dictionary</span>\nFor finite $|\\mathcal{H}|=M$, concentration alone gives\n$R(\\hat h)\\le R(h_*)+\\sqrt{2\\log(2M/\\delta)/n}$-style bounds — no convexity used.\nConvexity becomes crucial when $\\mathcal{H}$ is parameterized by a continuous convex set.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Convex but no concentration?</span>\nYou can minimize $R_n$ perfectly and still overfit if the class is too rich. Convexity ≠ generalization.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nStudents conflate “convex ERM” with “learns.” Module 07 separates the statistical claim.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Two jobs, two modules</span>\nConcentration answers “is $R_n$ close to $R$?” Convexity answers “can I minimize $R_n$ reliably?”\nMIT L3’s finite dictionary theorem needs only concentration; continuous convex parameterizations need both.\nI write that sentence on exams when tempted to say “convex ERM therefore learns.”\n</div>\n",
       "refs": [
         {
-          "id": "mohri-fml",
-          "label": "Mohri FML (library)"
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
         },
         {
           "id": "shalev-uml",
-          "label": "UML convex ch."
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         }
       ]
     },
     {
-      "id": "regularized-erm",
-      "title": "Regularized ERM (preview)",
-      "html": "\n<p>Often one solves $\\min_h \\widehat R_n(h)+\\lambda\\Omega(h)$ with convex $\\Omega$ (e.g. $\\|w\\|_2^2$).\nRegularization can make the optimum unique and improve generalization; the analysis later uses\nRademacher / stability arguments.</p>\n",
+      "id": "hop2-why-convex-losses",
+      "title": "Hop 2: why convex losses simplify analysis",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: convex loss</span>\nA loss $\\ell(\\cdot,y)$ is convex in the prediction/parameter if segments between losses lie above the graph — e.g. squared loss, hinge, logistic in the linear predictor.\n</div>\n<div class=\"box example\"><span class=\"label\">Squared loss</span>\n$\\ell(\\hat y,y)=(\\hat y-y)^2$ is convex in $\\hat y$. Average over samples keeps convexity.\n</div>\n<div class=\"box step\"><span class=\"label\">Simplifications</span>\n<ul>\n<li>Every local minimum is global.</li>\n<li>Subgradient inequality gives certificates $f(y)\\ge f(x)+\\langle g,y-x\\rangle$.</li>\n<li>Jensen: $\\mathbb{E}f(X)\\ge f(\\mathbb{E}X)$ for convex $f$ (StatProofBook).</li>\n</ul>\n</div>\n<div class=\"box whatif\"><span class=\"label\">0–1 loss?</span>\nNonconvex in the predictor; ERM is combinatorial. Surrogate convex losses are used because of this hop.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Why surrogates exist</span>\n0–1 loss makes ERM combinatorial. Hinge and logistic restore convexity in $w$ for linear scores so first-order methods apply.\nJensen still needs convexity of $f$, not of the loss in $y$.\nSurrogate regret bounds (Part 2 territory) relate surrogate risk to 0–1 risk — not claimed here.\n\nIf $z=y\\langle w,x\\rangle=2$, hinge is $0$ and 0–1 is $0$. If $z=0.5$, hinge is $0.5$ while 0–1 is still $0$.\nIf $z=-1$, hinge is $2$ and 0–1 is $1$. The hinge upper-bounds 0–1 and stays convex in $w$ for linear scores.\nLogistic at the same $z$ values is smooth and strictly positive even for large positive margins.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-jensen",
+          "label": "StatProofBook Jensen",
+          "url": "https://statproofbook.github.io/P/jens-ineq.html"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hop1-sets-fns",
+      "title": "Hop 1: convex sets, combinations, epigraph",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: convex set / combination</span>\n$C$ is convex if $x,y\\in C$ ⇒ $\\theta x+(1-\\theta)y\\in C$ for all $\\theta\\in[0,1]$. That point is a <strong>convex combination</strong>.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: epigraph</span>\n$\\mathrm{epi} f=\\{(x,t): t\\ge f(x)\\}$. $f$ is convex iff $\\mathrm{epi} f$ is a convex set.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$[0,1]$ is convex. $\\{0,1\\}$ is not — the midpoint $1/2$ is missing. $f(x)=x^2$ has convex epigraph; $f(x)=-x^2$ does not.\n</div>\n<div class=\"box step\"><span class=\"label\">Chord picture</span>\nFor convex $f$, the graph lies below chords: $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Open vs closed?</span>\nOptimization often wants closed convex sets so projections / minima exist; open balls are convex but may lack minimizers of continuous functions.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why epigraph convexity ⇔ function convex</span>\nIf $\\mathrm{epi} f$ is convex, take $(x,f(x))$ and $(y,f(y))$ in the epigraph; their segment’s second coordinate upper-bounds $f$ at the convex combination — that is the chord inequality.\n<em>Why the converse:</em> chord inequality keeps any points above the graph inside a convex set when you take segments.\nI redraw the chord once whenever epigraph language feels abstract.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "type": "video",
+          "id": "boyd-convex",
+          "label": "Boyd EE364a"
+        }
+      ]
+    },
+    {
+      "id": "hop1-subgrad",
+      "title": "Hop 1: gradients and subgradient inequality",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: subgradient</span>\n$g$ is a <strong>subgradient</strong> of $f$ at $x$ if $f(y)\\ge f(x)+\\langle g,y-x\\rangle$ for all $y$. If $f$ is differentiable and convex, $\\nabla f(x)$ is the unique subgradient.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up: absolute value</span>\n$f(x)=|x|$ at $0$: any $g\\in[-1,1]$ is a subgradient. At $x=2$, only $g=1$.\n</div>\n<div class=\"box step\"><span class=\"label\">Why the inequality matters</span>\nIt is the first-order characterization of convexity. Minimality: $0$ is a subgradient at $x^*$ ⇒ $x^*$ minimizes $f$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Nonconvex differentiable?</span>\n$\\nabla f(x)=0$ may be a saddle or local max. Subgradient certificates fail without convexity.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Link to ERM</span>\nNonsmooth regularizers ($\\|w\\|_1$) use subgradients; smooth losses use gradients.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Subgradient certificates</span>\nThe inequality $f(y)\\ge f(x)+\\langle g,y-x\\rangle$ is a supporting hyperplane under the graph.\nIf $0$ is a subgradient at $x^*$, then $x^*$ minimizes $f$ — no second-derivative test needed.\nFor $|x|$ at $0$, the whole interval $[-1,1]$ works; uniqueness fails exactly at kinks.\n\nAt $x=2$, the supporting line must have slope $1$. At $x=-3$, slope $-1$. At $0$, any slope in $[-1,1]$ works.\nChecking $f(y)\\ge f(0)+g y$ for all $y$ forces $|g|\\le1$ — a good exam exercise.\nNonsmooth regularizers inherit this picture coordinatewise.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        }
+      ]
+    },
+    {
+      "id": "hop1-reg-erm",
+      "title": "Hop 1: regularized ERM",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: regularized ERM</span>\nMinimize $R_n(w)+\\lambda\\Omega(w)$ with $\\lambda&gt;0$ and penalty $\\Omega$ (e.g. $\\|w\\|_2^2$ or $\\|w\\|_1$).\n</div>\n<div class=\"box example\"><span class=\"label\">Ridge intuition</span>\n$\\Omega(w)=\\|w\\|_2^2$ keeps weights from exploding; with squared loss the objective is strongly convex in $w$ for linear models.\n</div>\n<div class=\"box step\"><span class=\"label\">Why regularization</span>\nStatistically: restrict effective hypothesis complexity. Computationally: improve conditioning. Convexity: if $R_n$ and $\\Omega$ are convex, the sum is convex.\n</div>\n<div class=\"box whatif\"><span class=\"label\">$\\lambda=0$?</span>\nUnregularized ERM may still be convex (least squares) but can overfit rich features; concentration/generalization must carry more burden.\n</div>\n<div class=\"box result\"><span class=\"label\">Bridge to 07</span>\nModule 07 treats risk/ERM statistically; here we only plant the convex objective picture.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">What λ is buying</span>\nRegularization shrinks effective complexity and often improves conditioning.\nIf $R_n$ and $\\Omega$ are convex, so is $R_n+\\lambda\\Omega$ — optimization stays “nice.”\n$\\lambda=0$ can still be convex (least squares) yet overfit; statistics must carry more burden.\n\nSquared loss plus $\\lambda\\|w\\|_2^2$ is strongly convex in $w$ for linear models — unique minimizer, nicer conditioning.\nWith $\\lambda=0$ and wide features, many $w$ fit training data equally well; concentration must control a larger class.\nConvexity of the objective never by itself yields a PAC bound.\n</div>\n",
       "refs": [
         {
           "id": "shalev-uml",
-          "label": "UML"
+          "label": "Shalev–Shwartz UML"
         },
         {
-          "id": "mohri-fml",
-          "label": "Mohri FML"
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "diagram-epigraph",
+      "title": "Diagram: chord and epigraph",
+      "html": "\n<div class=\"box think\"><span class=\"label\">See convexity</span>\nThe chord lies above the graph for a convex function; the epigraph is the region above the graph.\n</div>\n<svg viewBox=\"0 0 420 160\" width=\"100%\" height=\"160\" role=\"img\" aria-label=\"Convex chord schematic\">\n  <path d=\"M40,120 Q210,20 380,120\" fill=\"none\" stroke=\"#1a3a5c\" stroke-width=\"2\"/>\n  <line x1=\"80\" y1=\"100\" x2=\"320\" y2=\"100\" stroke=\"#6b1d1d\" stroke-width=\"2\" stroke-dasharray=\"4\"/>\n  <text x=\"150\" y=\"30\" font-size=\"12\">graph of convex f</text>\n  <text x=\"200\" y=\"95\" font-size=\"11\" fill=\"#6b1d1d\">chord</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Numeric chord</span>\n$f(x)=x^2$, $x=0$, $y=2$: midpoint value $f(1)=1$, chord average $(0+4)/2=2\\ge 1$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Concave inverted</span>\n$-f$ convex means $f$ concave; chords go below the graph.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Chord above the graph</span>\nFor convex $f$ the dashed chord sits above the solid graph between the two endpoints.\nNumeric check: $x^2$ at $0$ and $2$ has midpoint value $1$ under the chord average $2$.\nFlip the picture for concave $-x^2$ — chords go below.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "statproof-jensen",
+          "label": "StatProofBook Jensen",
+          "url": "https://statproofbook.github.io/P/jens-ineq.html"
+        }
+      ]
+    },
+    {
+      "id": "numeric-jensen",
+      "title": "Worked numeric: Jensen on $x^2$",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nJensen (StatProofBook): for convex $f$, $f(\\mathbb{E}X)\\le\\mathbb{E}f(X)$.\n</div>\n<div class=\"box step\"><span class=\"label\">Coin example</span>\n$X\\in\\{0,2\\}$ with equal probability. $\\mathbb{E}X=1$, $f(x)=x^2$. Left: $f(1)=1$. Right: $\\mathbb{E}X^2=(0+4)/2=2$. Indeed $1\\le 2$.\n</div>\n<div class=\"box step\"><span class=\"label\">Local derivation sketch</span>\nFor finite support, $f(\\sum p_i x_i)\\le\\sum p_i f(x_i)$ by iterating the chord definition — that <em>is</em> Jensen for simple r.v.s.\n</div>\n<div class=\"box whatif\"><span class=\"label\">f concave?</span>\nInequality flips. Variance identity $\\mathbb{E}X^2-(\\mathbb{E}X)^2\\ge 0$ is Jensen for $x^2$.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{f(\\mathbb{E}X)\\le\\mathbb{E}f(X)}$ for convex $f$ (when expectations exist).\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Finite-support Jensen is chord iteration</span>\nFor two-point mixtures, Jensen is exactly the chord definition.\nIterating gives finite-support distributions; general r.v.s need a measure-theoretic limit — StatProofBook’s page.\nVariance $\\mathbb{E}X^2-(\\mathbb{E}X)^2\\ge0$ is Jensen for $x^2$ — a useful sanity check.\n\nTake $X\\in\\{0,4\\}$ with probabilities $1/4,3/4$. Mean $=3$. For $f(x)=x^2$: $f(\\mathbb{E}X)=9$, $\\mathbb{E}f(X)=(0+3\\cdot16)/4=12$, and $9\\le12$.\nIf you flip to concave $-x^2$, the inequality flips.\nVariance identity is the $x^2$ case rearranged.\n\nJensen stopped feeling mystical once I saw it as repeating the chord inequality for finite mixtures.\nI always do a two-point numeric check before writing the expectation symbols, because the arithmetic catches orientation errors with concave functions.\nVariance being nonnegative is the same fact for the square function, which makes a nice sanity link to the probability module.\nStatProofBook’s short writeup is enough; I do not need a measure-theory course to use Jensen on homework.\nIf the function is not convex, I simply do not invoke the inequality — no clever exceptions.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-jensen",
+          "label": "StatProofBook Jensen",
+          "url": "https://statproofbook.github.io/P/jens-ineq.html"
+        },
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        }
+      ]
+    },
+    {
+      "id": "playground-convex",
+      "title": "Playground: check a chord inequality",
+      "html": "\n<div class=\"box think\"><span class=\"label\"> numerically</span>\nFor $f(x)=x^2$, sample $\\theta$, $x$, $y$ and verify $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$.\n</div>\n<pre class=\"playground\">\nimport random\n\ndef f(x):\n    return x * x\n\nok = 0\nfor _ in range(20):\n    x, y = random.uniform(-2, 2), random.uniform(-2, 2)\n    theta = random.random()\n    left = f(theta * x + (1 - theta) * y)\n    right = theta * f(x) + (1 - theta) * f(y)\n    ok += int(left <= right + 1e-9)\n    print(f\"θ={theta:.2f} left={left:.4f} right={right:.4f}\")\nprint(\"satisfied\", ok, \"/20\")\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nReplace $f$ by $-x^2$ and watch failures appear.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: what the chord check is testing</span>\nThe loop samples random segments and checks $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$ for $f(x)=x^2$.\n<em>Why:</em> that inequality is the definition of convexity you will use in Jensen’s finite-support proof.\nReplace $f$ by $-x^2$ and count failures — a concave counterexample should violate often.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "statproof-jensen",
+          "label": "StatProofBook Jensen",
+          "url": "https://statproofbook.github.io/P/jens-ineq.html"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-convex",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nConvex sets/epigraphs; subgradient inequality; regularized ERM stays convex; convexity ≠ generalization — concentration still required.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nBoyd & Vandenberghe Ch. 2–3,9 · StatProofBook Jensen · UML convex learning · MIT 18.657 L3 · module 07 for ERM statistics.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After quiz: separate the jobs</span>\nIf I mark “convexity replaces concentration,” I failed the module’s main point.\nRe-read hop2-meets-conc and module 07’s excess-risk decomposition.\nBoyd Ch. 2–3 for geometry; UML for learning with convex losses.\n\nQuiz item on “convexity helps optimization / landscape” is the takeaway.\nIf you answered that convexity replaces concentration, reread hop2-meets-conc and then module 07’s excess-risk split.\nBoyd for geometry; UML for convex learning problems; StatProofBook for Jensen.\n\nThe quiz is really testing whether I confuse optimization geometry with statistical generalization.\nConvex landscapes help algorithms; concentration inequalities help certificates about unseen data; both can be true at once without replacing each other.\nHinge and logistic are concrete convex surrogates I can write in one line each; if I only remember their names, I restudy the glossary aside.\nEpigraph language is optional if I can reliably draw the chord picture and explain why it matches convexity.\nModule seven will not reteach convexity; it will assume I know what problem we are optimizing.\n</div>\n",
+      "refs": [
+        {
+          "id": "boyd-cvxbook",
+          "label": "Boyd & Vandenberghe",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+        },
+        {
+          "id": "statproof-jensen",
+          "label": "StatProofBook Jensen",
+          "url": "https://statproofbook.github.io/P/jens-ineq.html"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "f is convex iff which set is convex?",
+          "choices": [
+            "graph(f)",
+            "epi(f)",
+            "sublevel empty set only",
+            "domain complement"
+          ],
+          "answer": "epi(f)",
+          "why": "Epigraph characterization of convex functions."
+        },
+        {
+          "q": "Jensen for convex f says:",
+          "choices": [
+            "E f(X) ≤ f(E X)",
+            "f(E X) ≤ E f(X)",
+            "f(E X) = E f(X) always",
+            "Var(f(X))=0"
+          ],
+          "answer": "f(E X) ≤ E f(X)",
+          "why": "StatProofBook Jensen / chord definition."
+        },
+        {
+          "q": "Convexity of the ERM objective primarily helps with…",
+          "choices": [
+            "Replacing the need for concentration",
+            "Optimization / landscape (local=global)",
+            "Making VC dimension finite",
+            "Forcing independence of samples"
+          ],
+          "answer": "Optimization / landscape (local=global)",
+          "why": "Generalization still needs uniform deviation control."
+        },
+        {
+          "q": "A subgradient g of f at x satisfies…",
+          "choices": [
+            "f(y) ≤ f(x)+⟨g,y−x⟩",
+            "f(y) ≥ f(x)+⟨g,y−x⟩ for all y",
+            "g=0 always",
+            "g is the Hessian"
+          ],
+          "answer": "f(y) ≥ f(x)+⟨g,y−x⟩ for all y",
+          "why": "First-order convex supporting hyperplane inequality."
         }
       ]
     }

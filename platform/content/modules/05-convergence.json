@@ -4,13 +4,203 @@
   "order": 5,
   "slides": [
     {
-      "id": "modes",
-      "title": "In probability vs almost sure",
-      "html": "\n<ul>\n<li><em>In probability:</em> $\\mathbb{P}(|Y_n-Y|\\ge\\varepsilon)\\to 0$ for every $\\varepsilon&gt;0$.</li>\n<li><em>Almost sure:</em> $\\mathbb{P}(Y_n\\to Y)=1$.</li>\n</ul>\n<p>a.s. ⇒ in probability. Upgrade tool: if $\\sum_n\\mathbb{P}(|Y_n-Y|\\ge\\varepsilon)&lt;\\infty$, Borel–Cantelli I gives a.s. convergence.</p>\n",
+      "id": "ask-conv",
+      "title": "What are modes of convergence asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\n“$X_n\\to X$” is ambiguous until you specify the mode. Learning theory uses convergence in probability for finite-$n$ high-probability statements and almost-sure convergence for pathwise guarantees (Glivenko–Cantelli a.s. versions use Borel–Cantelli).\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> in-probability vs a.s.; limsup / i.o.; Borel–Cantelli I.<br/>\n<strong>Hop 1:</strong> convergence in probability; almost sure convergence; BC lemma I.<br/>\n<strong>Hop 2:</strong> events and indicators; summable probabilities; BC I vs BC II independence need.\nYou need hop 2 because BC I is “sum $\\mathbb{P}(A_n)&lt;\\infty$ ⇒ only finitely many $A_n$ a.s.” — an indicator/series fact.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\n<dfn>i.o.</dfn> means “infinitely often.” <dfn>Limsup</dfn> events capture that. We unpack below.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: WLLN and SLLN</span>\nThe <dfn>weak law of large numbers</dfn> (WLLN) says $\\bar X_n\\to\\mu$ <em>in probability</em>.\nThe <dfn>strong law</dfn> (SLLN) says $\\bar X_n\\to\\mu$ <em>almost surely</em>.\nPart 1 often proves WLLN-style statements with Chebyshev and upgrades selected events to a.s. via Borel–Cantelli I when tails are summable.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 2 ladder"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "statproof-wlln",
+          "label": "StatProofBook WLLN",
+          "url": "https://statproofbook.github.io/P/mean-wlln.html"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "history-conv",
+      "title": "History & where modes show up",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Arc</span>\nBorel–Cantelli lemmas are classical measure-theoretic probability. The WLLN (in probability) vs SLLN (a.s.) distinction is the prototype.\nShaikh / Bartlett GC notes use BC to upgrade countable grids of pointwise a.s. convergences to uniform statements — exactly the Part-1 Glivenko path.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nHW1 Problem 1(c),(e) spirit; module 08 GC; any “eventually forever” claim after exponential tails.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Only quoting WLLN?</span>\nWLLN does not give a.s. convergence by itself. Need stronger moments / BC / SLLN arguments.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Course emphasis</span>\nPart 1 wants you fluent in “in probability” from Chebyshev and “a.s. finitely many” from BC I.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: Glivenko–Cantelli (forward)</span>\n<dfn>Glivenko–Cantelli</dfn> (module 08): $\\sup_t|\\widehat{F}_n(t)-F(t)|\\to0$ almost surely — uniform CDF convergence.\nThe proof uses pointwise convergence plus a grid/monotonicity argument and BC-style bookkeeping — that is why this module’s modes matter before GC.\n\nWLLN: $\\mathbb{P}(|\\bar X_n-\\mu|\\ge\\varepsilon)\\to0$. SLLN: $\\mathbb{P}(\\bar X_n\\to\\mu)=1$.\nGC is an SLLN-style statement for the whole CDF process, not a single mean.\nShaikh/Bartlett notes show how BC turns countable pointwise a.s. facts into uniform ones.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-wlln",
+          "label": "StatProofBook WLLN",
+          "url": "https://statproofbook.github.io/P/mean-wlln.html"
+        },
+        {
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-events-ind",
+      "title": "Hop 2: events and indicators again",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: event sequence</span>\nA sequence of events $(A_n)$ on $(\\Omega,\\mathcal{F},\\mathbb{P})$. The indicator $\\mathbf{1}_{A_n}$ marks whether $A_n$ occurred on a given outcome.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$A_n=\\{|\\bar X_n-\\mu|\\ge\\varepsilon\\}$. Then $\\sum\\mathbb{P}(A_n)&lt;\\infty$ is a numeric series about these deviation events.\n</div>\n<div class=\"box step\"><span class=\"label\">Why revisit indicators</span>\n$\\omega$ belongs to infinitely many $A_n$ iff $\\sum_n \\mathbf{1}_{A_n}(\\omega)=\\infty$. BC I controls that sum.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Forgetting the sample point?</span>\n“$A_n$ happens i.o.” is a property of $\\omega\\in\\Omega$, not a single probability number — until you take $\\mathbb{P}$ of the limsup.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">i.o. is a path property</span>\n$\\omega$ sees $A_n$ infinitely often iff $\\sum_n\\mathbf{1}_{A_n}(\\omega)=\\infty$.\nBC I says that set of $\\omega$ has probability 0 when $\\sum\\mathbb{P}(A_n)<\\infty$.\nI stop saying “$A_n$ becomes rare” and start saying “only finitely many hits a.s.”\n\n$A_n=\\{|\\bar X_n-\\mu|\\ge\\varepsilon\\}$ are the events whose probabilities Hoeffding bounds by $2e^{-2n\\varepsilon^2}$.\nSumming those probabilities is a numeric series — module 01’s job.\nBC I then upgrades the series into “only finitely many $A_n$ a.s.”\n\nThinking of infinitely often as a property of a single outcome path changed how I read almost-sure statements.\nIndicators along the path sum to infinity exactly on the bad limsup set.\nProbabilities of the individual events are only inputs to a numeric series; the conclusion is about paths.\nI stopped saying “the event becomes unlikely” and started saying “only finitely many hits happen almost surely.”\nThat vocabulary shift is the real prerequisite for Glivenko–Cantelli bookkeeping.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-summable",
+      "title": "Hop 2: summable probabilities",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\n“Summable” means $\\sum_n p_n&lt;\\infty$ for $p_n=\\mathbb{P}(A_n)\\ge 0$. Module 01’s geometric series is the workhorse: $p_n\\le 2e^{-cn}$ is summable.\n</div>\n<div class=\"box example\"><span class=\"label\">Numeric</span>\n$p_n=1/n^2$: sum $=\\pi^2/6&lt;\\infty$. $p_n=1/n$: harmonic diverges. $p_n=e^{-n}$: geometric converges.\n</div>\n<div class=\"box step\"><span class=\"label\">Link</span>\nBC I: summability ⇒ $\\mathbb{P}(A_n\\text{ i.o.})=0$. Divergence alone does <em>not</em> imply the opposite without independence (that is BC II territory).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Union bound confusion?</span>\n$\\mathbb{P}(\\cup_{n\\ge N} A_n)\\le\\sum_{n\\ge N}\\mathbb{P}(A_n)=R_N$. If $R_N\\to 0$, the probability of “some future $A_n$” → 0 — the BC I engine.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Union-bound remainders</span>\n$\\mathbb{P}(B_N)\\le\\sum_{n\\ge N}\\mathbb{P}(A_n)\\to0$ is the entire quantitative engine of BC I.\nGeometric tails make the remainder tiny fast; harmonic tails refuse to die.\nDivergence of $\\sum\\mathbb{P}(A_n)$ alone does not force infinitely many hits without independence (BC II).\n\nFor $p_n=2e^{-0.02n}$, remainder after $N=100$ is already tiny ($\\approx2e^{-2}/(1-e^{-0.02})$ scale from the tail formula).\nFor $p_n=1/n$, remainder after $N=100$ is still infinite as a series — harmonic.\nThat table is what I glance at before claiming BC I.\n\nRemainders are the unsung heroes of Borel–Cantelli one: the union bound turns a future catastrophe into a tail sum.\nIf the tail sum goes to zero, the chance of any future hit goes to zero, and continuity finishes the argument.\nExponential tails make remainders collapse quickly; harmonic tails refuse to collapse at all.\nDivergence alone never lets me claim infinitely many hits without an independence hypothesis from the second lemma.\nI keep a tiny remainder table in my notes with one exponential row and one harmonic row.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-bc1-vs-bc2",
+      "title": "Hop 2: BC I vs BC II",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: Borel–Cantelli I</span>\nIf $\\sum\\mathbb{P}(A_n)&lt;\\infty$, then $\\mathbb{P}(A_n\\text{ i.o.})=0$. No independence needed.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: Borel–Cantelli II (contrast)</span>\nIf the $A_n$ are independent and $\\sum\\mathbb{P}(A_n)=\\infty$, then $\\mathbb{P}(A_n\\text{ i.o.})=1$. Independence is essential for this direction.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up contrast</span>\nDependent events can have divergent $\\sum\\mathbb{P}(A_n)$ yet occur only finitely often (or never after a point). Do not cite BC II without independence.\n</div>\n<div class=\"box whatif\"><span class=\"label\">HW1 only needs which?</span>\nAlmost always BC I: concentration gives summable tails, conclude only finitely many bad events a.s.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nMisquoting BC II is a classic exam foot-gun.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Exam foot-gun</span>\nBC I: summable ⇒ not i.o., no independence needed.\nBC II: divergent + independent ⇒ i.o. a.s.\nHW1 almost always wants BC I after exponential tails; quoting BC II without independence is a classic zero.\n\nImagine $A_n=A_1$ for all $n$ with $\\mathbb{P}(A_1)=1/2$. Then $\\sum\\mathbb{P}(A_n)=\\infty$ but the events do not occur i.o. in a new way — they are the same event.\nIndependence hypotheses block this degeneracy for BC II.\nBC I still correctly refuses to claim anything from divergence alone.\n</div>\n",
+      "refs": [
+        {
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-in-prob",
+      "title": "Hop 1: convergence in probability",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: in probability</span>\n$X_n\\to X$ in probability if for every $\\varepsilon&gt;0$, $\\mathbb{P}(|X_n-X|\\ge\\varepsilon)\\to 0$ as $n\\to\\infty$.\n</div>\n<div class=\"box example\"><span class=\"label\">WLLN via Chebyshev</span>\ni.i.d. mean $\\mu$, variance $\\sigma^2$: $\\mathbb{P}(|\\bar X_n-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(n\\varepsilon^2)\\to 0$ (StatProofBook WLLN path).\n</div>\n<div class=\"box step\"><span class=\"label\">Finite-$n$ cousin</span>\nHigh-probability bounds fix $n$ and control $\\mathbb{P}(|X_n-X|\\ge\\varepsilon)\\le\\delta$. Convergence in probability is the $n\\to\\infty$ shadow of that.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Does in-probability imply a.s.?</span>\nNo. There are textbook counterexamples. Extra structure (summable probabilities / subsequence arguments) upgrades modes.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">WLLN as Chebyshev shadow</span>\nChebyshev gives $\\mathbb{P}(|\\bar X-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(n\\varepsilon^2)\\to0$ — that is WLLN under finite variance.\nHigh-probability bounds fix $n$ and control the same probability by $\\delta$; WLLN is the $n\\to\\infty$ shadow.\nIn-probability does not automatically upgrade to a.s.\n\n$\\sigma^2=1$, $\\varepsilon=0.1$: bound $1/(n\\cdot0.01)=100/n$. At $n=10000$ the probability bound is $0.01$.\nThat is WLLN-rate thinking; Hoeffding would be far smaller at the same $n$ for bounded variables.\nConvergence in probability does not name an almost-sure null set.\n\nWeak-law thinking is high-probability thinking with sample size sent to infinity.\nChebyshev gives an explicit polynomial rate under finite variance; stronger tails give stronger rates but the mode is still “in probability” until upgraded.\nI refuse to write almost-sure conclusions from a single Chebyshev inequality without a Borel–Cantelli or strong-law argument.\nThe video intuition helps, yet the definition with epsilon and vanishing probability is what exams test.\nModule six will fix n and delta; this slide fixes the asymptotic shadow of that idea.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-wlln",
+          "label": "StatProofBook WLLN",
+          "url": "https://statproofbook.github.io/P/mean-wlln.html"
+        },
+        {
+          "type": "video",
+          "id": "statquest-lln",
+          "label": "LLN intuition"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-as",
+      "title": "Hop 1: almost-sure convergence",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: almost sure</span>\n$X_n\\to X$ almost surely if $\\mathbb{P}(\\{ \\omega: X_n(\\omega)\\to X(\\omega)\\})=1$.\n</div>\n<div class=\"box example\"><span class=\"label\">Picture</span>\nExcept on a null set of pathological sequences, the random sequence settles at $X(\\omega)$. Stronger than “the chance of being $\\varepsilon$-wrong goes to 0.”\n</div>\n<div class=\"box step\"><span class=\"label\">Implication</span>\nA.s. convergence ⇒ convergence in probability. Converse false in general.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Null set depends on $\\varepsilon$?</span>\nFor a.s. you need one null set that works for the whole sequence convergence (all $\\varepsilon=1/k$). Countable unions of null sets stay null — used in GC proofs.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">One null set for all ε</span>\nA.s. convergence needs a single null set outside which the whole sequence converges.\nUsing countable $\\varepsilon=1/k$ and countable unions of null sets is the usual bookkeeping — also used in GC.\nStronger than “for each fixed $\\varepsilon$, eventually the chance of error is small.”\n\nDraw one long sequence $\\omega$. A.s. convergence says except for a null set of weird sequences, the numbers settle.\nIn-probability allows a moving set of bad $\\omega$ at each $n$ as long as that set’s mass → 0.\nGC wants the pathwise uniform statement — hence BC bookkeeping.\n</div>\n",
+      "refs": [
+        {
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-bci",
+      "title": "Hop 1: Borel–Cantelli I — local argument",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nClaim: $\\sum\\mathbb{P}(A_n)&lt;\\infty$ ⇒ $\\mathbb{P}(\\limsup A_n)=0$, i.e. only finitely many $A_n$ occur a.s.\n</div>\n<div class=\"box step\"><span class=\"label\">Steps + why</span>\n<ol>\n<li>Let $B_N=\\cup_{n\\ge N} A_n$. Then $\\limsup A_n=\\cap_N B_N$.</li>\n<li>$\\mathbb{P}(B_N)\\le\\sum_{n\\ge N}\\mathbb{P}(A_n)\\to 0$ because the series’ remainder → 0. <em>Why:</em> union bound + summability.</li>\n<li>Continuity of probability / monotone limits: $\\mathbb{P}(\\cap B_N)=\\lim\\mathbb{P}(B_N)=0$.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nIf $\\mathbb{P}(A_n)\\le 2e^{-2n\\varepsilon^2}$, the sum converges, so eventually forever $|\\bar X_n-\\mu|&lt;\\varepsilon$ holds a.s. along those events.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Remainder not → 0?</span>\nBC I silent. Harmonic tails are the cautionary tale.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why union bound + continuity</span>\n$B_N=\\cup_{n\\ge N}A_n$ nests downward to the limsup.\n<em>Why union bound:</em> turns a set event into a numeric remainder series.\n<em>Why continuity of $\\mathbb{P}$:</em> probabilities of nested intersections go to the limit probability — finishing $\\mathbb{P}(\\limsup)=0$.\n\n(1) $B_N=\\cup_{n\\ge N}A_n$. (2) $\\mathbb{P}(B_N)\\le R_N\\to0$. (3) $\\mathbb{P}(\\cap B_N)=\\lim\\mathbb{P}(B_N)=0$.\nIf I cannot reproduce those lines without notes, I do not know BC I yet.\nIndependence never appeared — that is the point of the contrast slide.\n\nI can now write the three-line Borel–Cantelli one proof in under a minute, and that is the fluency bar.\nUnion bound, remainder to zero, continuity of probability — no independence, no fancy martingales.\nIf any line feels borrowed from a black box, I rewrite it with a concrete Hoeffding event sequence until it feels local.\nThe what-if about harmonic tails is not optional decoration; it is the boundary of the theorem.\nHomework one expects this proof more than it expects the name of the lemma.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        }
+      ]
+    },
+    {
+      "id": "diagram-io",
+      "title": "Diagram: infinitely often vs eventually forever",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Picture limsup</span>\nOn the outcome axis, mark hits of $A_n$. i.o. means infinitely many hits; BC I says that pattern has probability 0 when probabilities sum.\n</div>\n<svg viewBox=\"0 0 480 150\" width=\"100%\" height=\"150\" role=\"img\" aria-label=\"i.o. events schematic\">\n  <text x=\"10\" y=\"20\" font-size=\"12\">n →</text>\n  <circle cx=\"40\" cy=\"60\" r=\"6\" fill=\"#6b1d1d\"/>\n  <circle cx=\"80\" cy=\"60\" r=\"6\" fill=\"#ccc\"/>\n  <circle cx=\"120\" cy=\"60\" r=\"6\" fill=\"#6b1d1d\"/>\n  <circle cx=\"160\" cy=\"60\" r=\"6\" fill=\"#6b1d1d\"/>\n  <circle cx=\"200\" cy=\"60\" r=\"6\" fill=\"#ccc\"/>\n  <circle cx=\"240\" cy=\"60\" r=\"6\" fill=\"#6b1d1d\"/>\n  <circle cx=\"280\" cy=\"60\" r=\"6\" fill=\"#ccc\"/>\n  <circle cx=\"320\" cy=\"60\" r=\"6\" fill=\"#ccc\"/>\n  <text x=\"40\" y=\"100\" font-size=\"11\">hits = A_n occurred (filled)</text>\n  <text x=\"40\" y=\"130\" font-size=\"11\">i.o. = infinitely many filled circles</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Eventually forever</span>\nComplementary picture: from some $N(\\omega)$ on, no more hits — that is what BC I concludes a.s.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Sparse but infinite hits?</span>\nStill i.o. BC I forbids that almost surely when summable.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Filled circles = hits</span>\nInfinitely many filled marks means the limsup event.\nBC I says that pattern has probability 0 when probabilities sum.\n“Eventually forever good” means from some random $N(\\omega)$ onward, no more fills.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        }
+      ]
+    },
+    {
+      "id": "numeric-bci",
+      "title": "Worked numeric: Hoeffding tails + BC I",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nFix $\\varepsilon=0.1$. Let $A_n=\\{|\\bar X_n-\\mu|\\ge 0.1\\}$ for i.i.d. $[0,1]$ variables. Hoeffding: $\\mathbb{P}(A_n)\\le 2e^{-2n(0.01)}=2e^{-0.02 n}$.\n</div>\n<div class=\"box step\"><span class=\"label\">Sum</span>\n$\\sum_{n\\ge 1}2e^{-0.02 n}=2\\cdot e^{-0.02}/(1-e^{-0.02})\\approx 2\\cdot 0.980/0.0198\\approx 99&lt;\\infty$.\n</div>\n<div class=\"box step\"><span class=\"label\">Conclusion</span>\nBC I ⇒ $\\mathbb{P}(A_n\\text{ i.o.})=0$. Almost every outcome has only finitely many $n$ with deviation $\\ge 0.1$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Replace by $1/n$?</span>\nSum diverges; BC I gives nothing. (Dependent or independent structure would matter for BC II.)\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\nExponential tails + BC I = a.s. eventual good behavior at fixed $\\varepsilon$.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Reading the Hoeffding+BC numeric</span>\nWith $\\varepsilon=0.1$, tails $2e^{-0.02n}$ sum like a geometric series ≈ 99 — finite, so BC I applies.\nThe finite sum being “large” does not block the qualitative a.s. conclusion.\nReplace by $1/n$ and BC I goes silent — same $\\varepsilon$, weaker tool.\n\nTry $\\varepsilon=0.05$ so the exponent is $-2n(0.0025)=-0.005n$. The geometric ratio is closer to 1 and the sum larger, but still finite.\nBC I still applies; finite-sample Hoeffding bounds get worse — different questions.\nHarmonic replacement still fails.\n\nDoing the geometric sum with a concrete epsilon makes the qualitative lemma feel quantitative for a moment.\nA large but finite sum still unlocks almost-sure eventual good behavior; finiteness is the gate, not the magnitude.\nSwitching to harmonic tails with the same epsilon shows the method dying while the probabilistic story looks similar at first glance.\nThat contrast is worth more than memorizing the constant in the geometric closed form.\nI repeat the arithmetic whenever I am about to claim almost-sure convergence from concentration.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "statproof-wlln",
+          "label": "StatProofBook WLLN",
+          "url": "https://statproofbook.github.io/P/mean-wlln.html"
+        }
+      ]
+    },
+    {
+      "id": "playground-bci",
+      "title": "Playground: partial sums of tails",
+      "html": "\n<div class=\"box think\"><span class=\"label\">See remainders shrink</span>\nCompare cumulative sums of $2e^{-0.02 n}$ vs $1/n$ up to $N$.\n</div>\n<pre class=\"playground\">\nimport math\n\nN = 200\ns_exp = 0.0\ns_harm = 0.0\nfor n in range(1, N + 1):\n    s_exp += 2 * math.exp(-0.02 * n)\n    s_harm += 1.0 / n\nprint(f\"sum exp tails up to {N}: {s_exp:.4f}\")\nprint(f\"harmonic up to {N}: {s_harm:.4f}\")\nprint(\"exp series converges as N→∞; harmonic grows like log N\")\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nRaise $N$ to 2000 and watch harmonic keep growing while exp sum stabilizes.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: residual growth vs BC I</span>\nCompare cumulative sums of exponential tails to the harmonic series up to $N$.\n<em>Why:</em> BC I needs the residual $\\sum_{n\\ge N}p_n\\to0$; exponential residuals die, harmonic residuals grow like $\\log$ forever.\nRaise $N$ to 2000 and watch harmonic keep climbing while the exp sum stabilizes — that contrast is the lemma.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         },
         {
           "type": "video",
@@ -20,28 +210,104 @@
       ]
     },
     {
-      "id": "limsup",
-      "title": "$\\limsup$ of events = infinitely often",
-      "html": "\n<p>$$\\limsup_n A_n=\\bigcap_k\\bigcup_{n\\ge k}A_n.$$</p>\n<p>Membership means: no matter how large $k$ is, some later $A_n$ still occurs.</p>\n",
+      "id": "hw-sample-bc",
+      "title": "HW sample: modes on HW1",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Sample from HW1 Problem 1(c),(e) spirit</span>\nDistinguish “for every fixed $t$, empirical CDF converges” (pointwise) from uniform/a.s. upgrades that need grids + BC.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nIf $\\mathbb{P}(A_n)\\le 1/n^{1.1}$, does BC I apply? Yes. If $\\le 1/n$, BC I silent.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Pointer</span>\nModule 08 carries the GC argument; Shaikh/Bartlett notes show countable unions of null sets.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Claiming a.s. from Chebyshev alone?</span>\nChebyshev gives in-probability rates $O(1/n)$. Without summability along a subsequence / stronger tails, a.s. needs more work.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Pointwise vs uniform on HW1</span>\nPointwise CDF convergence at each $t$ is an LLN/BC story per $t$.\nUniform/GC needs a grid (or monotonicity argument) so one null set covers all $t$.\nChebyshev alone gives in-probability rates, not a.s., without extra structure.\n\nPointwise a.s. at each rational $t$ gives a null set $N_t$. Countable union $N=\\cup_{t\\in\\mathbb{Q}N_t$ is still null.\nMonotonicity extends from rationals to all $t$ outside $N$ — half of many GC writeups.\nThat is why modes of convergence are prerequisites for module 08.\n</div>\n",
       "refs": [
         {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 2"
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "bci",
-      "title": "Borel–Cantelli lemma I",
-      "html": "\n<div class=\"box thm\"><span class=\"label\">Theorem</span>\n$$\\sum_n\\mathbb{P}(A_n)&lt;\\infty \\implies \\mathbb{P}(\\limsup_n A_n)=0.$$\nNo independence required.\n</div>\n<ol>\n<li>$B_k=\\bigcup_{n\\ge k}A_n\\downarrow\\limsup A_n$</li>\n<li>$\\mathbb{P}(B_k)\\le\\sum_{n\\ge k}\\mathbb{P}(A_n)\\to 0$</li>\n<li>Continuity of $\\mathbb{P}$ ⇒ done</li>\n</ol>\n",
+      "id": "quiz-further-conv",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nIn-probability vs a.s.; limsup/i.o.; BC I from summable probabilities via union-bound remainders; BC II needs independence.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nStatProofBook WLLN · Shaikh GC notes · Bartlett L9 · LLN intuition video · modules 06 and 08.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After quiz: redraw limsup</span>\nIf I claimed BC I needs independence, redraw the $B_N$ remainder argument.\nIf I flipped a.s. vs in-probability implications, rewrite both definitions with the coin-average example.\nModules 06 and 08 will assume this fluency.\n\nA.s. ⇒ in probability: true. In probability ⇒ a.s.: false in general.\nBC I ⇒ not i.o.: true without independence. Divergent + independent ⇒ i.o.: BC II.\nGetting any arrow backward is an automatic exam miss.\n\nImplication directions on modes of convergence are easy to flip under time pressure, so I drill them cold.\nAlmost sure is stronger than in probability; the converse needs extra structure.\nBorel–Cantelli one never asks for independence; Borel–Cantelli two does.\nGlivenko–Cantelli is waiting in module eight as the flagship application of these modes to an infinite class with order structure.\nIf I cannot explain that sentence, I am not done with this module.\n</div>\n",
       "refs": [
         {
-          "id": "najafi-part1",
-          "label": "Lesson pp. 18–20"
+          "id": "statproof-wlln",
+          "label": "StatProofBook WLLN",
+          "url": "https://statproofbook.github.io/P/mean-wlln.html"
         },
         {
-          "id": "mohri-fml",
-          "label": "Mohri App. C"
+          "id": "shaikh-gc",
+          "label": "Shaikh GC notes",
+          "url": "http://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "type": "video",
+          "id": "statquest-lln",
+          "label": "LLN intuition"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Borel–Cantelli I requires independence of the events A_n?",
+          "choices": [
+            "Yes",
+            "No",
+            "Only if P(A_n)=1/n",
+            "Only for Gaussians"
+          ],
+          "answer": "No",
+          "why": "BC I is the summable direction and needs no independence."
+        },
+        {
+          "q": "Convergence a.s. implies convergence in probability?",
+          "choices": [
+            "Yes",
+            "No",
+            "Only for bounded r.v.s",
+            "Never"
+          ],
+          "answer": "Yes",
+          "why": "A.s. is the stronger mode; converse fails in general."
+        },
+        {
+          "q": "If P(A_n)≤2e^{−cn} for c>0, BC I concludes…",
+          "choices": [
+            "P(A_n i.o.)=1",
+            "P(A_n i.o.)=0",
+            "Nothing",
+            "Independence of A_n"
+          ],
+          "answer": "P(A_n i.o.)=0",
+          "why": "Geometric tails are summable ⇒ BC I."
+        },
+        {
+          "q": "BC II’s divergent+independent conclusion fails without…",
+          "choices": [
+            "Finite variance",
+            "Independence (or suitable substitute)",
+            "Gaussianity",
+            "Bounded differences"
+          ],
+          "answer": "Independence (or suitable substitute)",
+          "why": "The second lemma needs independence for the divergent case."
         }
       ]
     }

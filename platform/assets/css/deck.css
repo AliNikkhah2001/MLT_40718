@@ -141,6 +141,23 @@ button{font-family:var(--sans); cursor:pointer}
 .box.thm{border-left-color:var(--thm); background:#faf6f6}
 .box.def{border-left-color:var(--accent)}
 .box.ok{border-left-color:var(--ok); background:#f4f9f7}
+/* Student-walkthrough aliases */
+.box.think{border-left-color:#5c3d6e; background:#f3ecf6}
+.box.example{border-left-color:var(--accent); background:#eef3f8}
+.box.practice{border-left-color:#8a5a12; background:#fbf3e4}
+.box.intuition{border-left-color:var(--ok); background:#e5f4ef}
+.box.result{border-left-color:var(--thm); background:#faf6f6}
+.box.whatif,.box.watch,.box.corner{border-left-color:#8d3b2e; background:#fff}
+.box.hwq{border-left-color:#8a5a12; background:#fbf3e4}
+.box.hwsol{border-left-color:#5c3d6e; background:#f3ecf6}
+.box .box-title{
+  font:700 .72rem var(--sans);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:block;
+  margin-bottom:.35rem;
+}
 .box .label{
   font:700 .72rem var(--sans);
   letter-spacing:.07em;

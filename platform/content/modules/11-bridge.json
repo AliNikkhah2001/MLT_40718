@@ -4,36 +4,60 @@
   "order": 11,
   "slides": [
     {
-      "id": "rademacher",
-      "title": "Why Rademacher complexity is next",
-      "html": "\n<p>Finite $|\\mathcal{H}|$ and monotone CDF classes are only the beginning.\nRademacher complexity measures the effective size of infinite classes and yields uniform deviation bounds.</p>\n<div class=\"box ok\"><span class=\"label\">You are ready when</span>\nYou can prove Hoeffding/McDiarmid, run a union bound, apply BC I, and explain pointwise vs uniform.\n</div>\n",
+      "id": "ask-bridge",
+      "title": "What is Part 2 asking that Part 1 does not?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nFinite classes and monotone CDF classes are only the beginning.\nPart 2 measures the effective size of rich infinite classes (Rademacher / VC) for uniform deviation bounds that still look like $\\sqrt{\\log(\\cdot)/n}$ or better.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> why Rademacher / capacity after finite-class arguments break.<br/>\n<strong>Hop 1:</strong> finite $|\\mathcal{H}|$ $\\log|\\mathcal{H}|$ barrier; need complexity measures; Rademacher preview.<br/>\n<strong>Hop 2:</strong> uniform convergence from modules 07–08; symmetrization idea (Bartlett); VC dimension as one path.\nYou need hop 2 because Rademacher proofs still sit on concentration + symmetrization — Part 1 is not disposable.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\n<dfn>Rademacher complexity</dfn> averages how well a class correlates with random $\\pm 1$ noise.\n<dfn>VC dimension</dfn> is a combinatorial capacity for binary classes.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Part 1 is not disposable</span>\nFinite-class and GC arguments still sit under Part 2 proofs.\nRademacher replaces $\\log M$ by a complexity term; concentration and symmetrization remain.\nThis module is a map, not a full VC course.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 8"
+          "label": "Course Part 1 notes"
         },
         {
           "id": "mohri-fml",
-          "label": "Mohri Ch. 3"
+          "label": "Mohri FML"
         },
         {
           "id": "wainwright-hds",
-          "label": "Wainwright (library)"
+          "label": "Wainwright HDS"
         }
       ]
     },
     {
-      "id": "checklist",
-      "title": "Self-check before HW1",
-      "html": "\n<ul class=\"checklist\">\n<li>State probability axioms & continuity of $\\mathbb{P}$</li>\n<li>Prove Borel–Cantelli I</li>\n<li>Derive Chebyshev and state Hoeffding</li>\n<li>Explain McDiarmid constants for $\\widehat F_n$, $\\chi$, peaks</li>\n<li>Sketch Glivenko–Cantelli discretization</li>\n<li>Prove MoM $e^{-k/8}$ tail</li>\n<li>Explain infinite-coins non-uniformity</li>\n</ul>\n",
+      "id": "history-bridge",
+      "title": "History: from finite classes to complexity",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Arc</span>\nVapnik–Chervonenkis theory (1970s) gave combinatorial dimensions for uniform convergence.\nRademacher / Gaussian complexities (Koltchinskii, Bartlett, Mendelson, …) gave data-dependent capacity measures popular in modern learning theory texts (UML, Mohri FML, Wainwright HDS).\nBoucheron–Lugosi–Massart Ch. 13 frames empirical-process suprema — the analytic sibling.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nPart 2 course modules; SVMs / neural net capacity heuristics; MIT 18.657 PS1 VC warm-ups.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Stopping at Part 1?</span>\nEnough for HW1’s finite/monotone tools; not enough for general infinite $\\mathcal{H}$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Bridge mindset</span>\nKeep the concentration ladder; upgrade the “union bound over $M$” step to a complexity integral / covering number / Rademacher term.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Two routes to capacity</span>\nVC: combinatorial dimension, shattering.\nRademacher/Gaussian: data-dependent analytic averages.\nCovering numbers sit between them as metric entropy — defined on the log-M barrier slide.\nKeep the concentration ladder; upgrade only the capacity step.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart Ch.13 pointer",
+          "url": "https://academic.oup.com/book/26549/chapter/195079051"
+        },
+        {
+          "id": "wainwright-hds",
+          "label": "Wainwright HDS"
+        }
+      ]
+    },
+    {
+      "id": "hop2-uniform-recall",
+      "title": "Hop 2: uniform convergence recall (07–08)",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What Part 1 already solved</span>\nFinite $|\\mathcal{H}|$: Hoeffding + union ⇒ $\\sup_h |R_n-R|=O(\\sqrt{\\log(|\\mathcal{H}|/\\delta)/n})$.\nMonotone CDF class: discretize + union + BC ⇒ Glivenko–Cantelli.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up numbers</span>\n$M=1000$, $\\delta=0.01$, $\\varepsilon$ scale $\\sqrt{\\log(2M/\\delta)/n}$. The $\\log M$ is the entire finite-class price.\n</div>\n<div class=\"box step\"><span class=\"label\">Why recall here</span>\nRademacher bounds replace $\\log M$ by $2\\mathfrak{R}_n(\\mathcal{H})$ (plus concentration). Same architecture, new capacity.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Infinite coins again?</span>\nPointwise OK, uniform fails — Part 1’s warning that capacity can be infinite in the wrong topology.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">What Part 1 already closed</span>\nFinite $M$: union+Hoeffding. Monotone CDFs: grid+BC.\nInfinite unstructured hypothesis classes: both can fail — need capacity.\nRademacher keeps the same “control the sup deviation” architecture.\n\n$M=10^6$, $\\delta=0.01$: $\\log(2M/\\delta)$ is about $\\log(2\\cdot10^8)\\approx19$ (natural log ~19).\nCompared to $M=2$, the log only grew modestly — union bound is mild in $\\log M$ but undefined for infinite $M$.\nRademacher aims at quantities that stay finite when $M$ does not.\n\nFinite-class and Glivenko–Cantelli successes are the launchpad, not museum pieces.\nI recompute a log-cardinality sample-size term once so I remember what breaks when cardinality becomes infinite.\nRademacher complexity is advertised as a replacement for that log term while leaving the rest of the concentration architecture intact.\nInfinite coins remain the cautionary tale that pointwise convergence is not enough for empirical risk minimization.\nHolding those four sentences together is the entire point of this hop.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Full Part 1 notes"
+          "label": "Course Part 1 notes"
         },
         {
           "id": "shalev-uml",
-          "label": "UML PDF"
+          "label": "Shalev–Shwartz UML"
         },
         {
           "id": "concentration-intro",
@@ -42,25 +66,252 @@
       ]
     },
     {
-      "id": "further-books",
-      "title": "Library & open references",
-      "html": "\n<ul>\n<li><strong>Local PDFs:</strong> Najafi Part 1, Shalev–Shwartz UML, concentration notes, Lerasle MoM, MIT 18.657 PS1.</li>\n<li><strong>Library / purchase:</strong> Mohri FML, Wainwright HDS.</li>\n<li><strong>Open book site:</strong> Vershynin High-Dimensional Probability (concentration sharpenings).</li>\n<li><strong>HW practice:</strong> companion HTML theory guide with collapsible solutions.</li>\n</ul>\n",
+      "id": "hop2-symmetrization",
+      "title": "Hop 2: symmetrization idea (Bartlett)",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: symmetrization</span>\nCompare the empirical process to a ghost sample / Rademacher randomization so that\n$\\mathbb{E}\\sup_h (R-R_n)$ is controlled by an average of $\\sup_h \\frac{1}{n}\\sum \\varepsilon_i \\ell(h(x_i),y_i)$ with random signs $\\varepsilon_i$.\n</div>\n<div class=\"box example\"><span class=\"label\">Toy intuition</span>\nIf a class can fit arbitrary $\\pm 1$ labels on the sample, the Rademacher average is large — high capacity, weak uniform guarantee.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this hop exists</span>\nBartlett Stat210b notes sketch this bridge from GC empirical processes to Rademacher averages. You need the picture before Part 2 calculations.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Skipping concentration after symmetrization?</span>\nStill need a concentration tool for the Rademacher process / bounded differences — module 06 remains underneath.\n</div>\n<!--unique-density-->\n<div class=\"box step\"><span class=\"label\">Finite-class ghost-sample sketch (preview)</span>\nPreview only (non-examinable depth in Part 1): let $R_n'(h)$ be empirical risk on an independent ghost sample.\nThen $\\mathbb{E}\\sup_h(R(h)-R_n(h))$ is controlled by comparing to the ghost sample (tower property / conditioning).\nIntroducing Rademacher signs $\\varepsilon_i$ that randomly swap roles turns the difference into an average of $\\sup_h\\frac1n\\sum\\varepsilon_i \\ell_i(h)$ — the empirical Rademacher complexity.\n<em>Why signs help:</em> they create a symmetric process that concentration tools can handle. Full inequalities live in Part 2 / Bartlett notes; here we only need the picture.\n</div>\n",
       "refs": [
         {
-          "id": "vershynin-hdp",
-          "label": "Vershynin HDP"
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        }
+      ]
+    },
+    {
+      "id": "hop2-vc-path",
+      "title": "Hop 2: VC dimension as one path",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: shattering / VC dimension</span>\nA binary class <strong>shatters</strong> a set of points if all $2^{|S|}$ labelings are realizable.\n<dfn>VC dimension</dfn> is the size of the largest shattered set (or $\\infty$).\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nThresholds on $\\mathbb{R}$: VC dimension 1. Half-planes in $\\mathbb{R}^2$: VC dimension 3.\n</div>\n<div class=\"box step\"><span class=\"label\">Why mention VC on the bridge</span>\nVC is the combinatorial route to uniform convergence rates; Rademacher is the analytic/data-dependent route. Part 2 develops both.\n</div>\n<div class=\"box whatif\"><span class=\"label\">VC infinite?</span>\nNeed restrictions (margins, norms) or other complexities — raw ERM over all functions fails.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Shattering as capacity</span>\nIf a class shatters $d$ points, it realizes every labeling on those points — maximal local complexity.\nVC dimension $d$ lets growth-function bounds replace $\\log M$ by roughly $d\\log n$ terms.\nThresholds (VC=1) learn; all functions (VC infinite) do not.\n\nThresholds on $\\mathbb{R}$ shatter 1 point but not 2 (order matters). Half-planes in $\\mathbb{R}^2$ shatter 3 but not 4.\nThose numbers are the VC dimensions — combinatorial capacity replacing cardinality.\nMIT PS1 Problem 2 asks you to play the same game with other geometric classes.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    },
+    {
+      "id": "hop1-logM-barrier",
+      "title": "Hop 1: the finite $|\\mathcal{{H}}|$ log barrier",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nUnion bound replaces $\\delta$ by $\\delta/M$, inserting $\\log M$ into sample size. That is perfect when $M&lt;\\infty$ and painful when $M=\\infty$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up break</span>\nLinear classifiers in $\\mathbb{R}^d$ form an infinite $\\mathcal{H}$. A naive union bound over “all” hyperplanes is meaningless.\n</div>\n<div class=\"box step\"><span class=\"label\">What must replace $\\log M$</span>\nCovering numbers, VC / fat-shattering dimensions, or Rademacher complexity — quantities that can be finite for infinite classes.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Discretizing parameters on a grid?</span>\nSometimes works (like GC), but grid size explodes with dimension unless you exploit Lipschitz structure — already a complexity argument.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: covering numbers and fat-shattering</span>\nA <dfn>covering number</dfn> $N(\\varepsilon,\\mathcal{F},\\|\\cdot\\|)$ is the size of the smallest $\\varepsilon$-net for a function class — how many balls of radius $\\varepsilon$ are needed to cover $\\mathcal{F}$.\nThe <dfn>fat-shattering dimension</dfn> is a real-valued analogue of VC dimension: it measures how large a set can be shattered with margin by a real-valued class.\nEither can be finite for infinite classes, so they can replace a meaningless $\\log|\\mathcal{H}|$. Part 2 develops the inequalities; here we only need the one-line jobs.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    },
+    {
+      "id": "hop1-need-complexity",
+      "title": "Hop 1: why complexity measures",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nUniform deviation $\\sup_{h\\in\\mathcal{H}|R_n(h)-R(h)|$ scales with “how big $\\mathcal{H}$ looks on $n$ samples,” not raw cardinality.\n</div>\n<div class=\"box example\"><span class=\"label\">Two infinite classes</span>\nAll functions $\\{0,1\\}^\\mathcal{X}$: maximal complexity, no learning.\nThresholds: infinite set, tiny complexity, learns from few samples.\n</div>\n<div class=\"box step\"><span class=\"label\">Part 2’s job</span>\nDefine and bound those complexities; prove generalization bounds; connect to algorithms (SRM, regularization).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Complexity large but sample huge?</span>\nRates still exist; constants matter. High-capacity models need more $n$ or stronger regularization.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why log M fails for infinite H</span>\nCardinality is the wrong size when the hypothesis class is infinite — union bound over “all” hyperplanes does not make sense.\n<em>Why complexity helps:</em> two infinite classes can look very different on $n$ samples (thresholds vs all functions).\nUniform deviation tracks that empirical size, not the set-theoretic one.\n\nAll $\\{0,1\\}$-functions on an infinite $\\mathcal{X}$: shatter arbitrarily large sets — no uniform law of large numbers for ERM.\nThresholds: infinite set, VC dimension 1 — learnable.\nCardinality cannot see the difference; complexity measures can.\n</div>\n",
+      "refs": [
+        {
+          "id": "wainwright-hds",
+          "label": "Wainwright HDS"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    },
+    {
+      "id": "hop1-rademacher",
+      "title": "Hop 1: Rademacher complexity preview",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: empirical Rademacher complexity</span>\nFor a class $\\mathcal{F}$ of functions on a sample $S=(z_1,\\dots,z_n)$,\n$\\mathfrak{R}_S(\\mathcal{F})=\\mathbb{E}_\\varepsilon \\sup_{f\\in\\mathcal{F} \\frac{1}{n}\\sum_{i=1}^n \\varepsilon_i f(z_i)$\nwith $\\varepsilon_i$ i.i.d. uniform on $\\{\\pm 1\\}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Toy $|\\mathcal{H}|=2$</span>\nTwo constant functions $f\\equiv 0$ and $f\\equiv 1$. The sup correlation with signs is order $1$ or $0$ depending on the average of $\\varepsilon_i$; $\\mathfrak{R}_S$ is $O(1/\\sqrt{n})$ scale after expectation — finite-class behavior.\n</div>\n<div class=\"box step\"><span class=\"label\">Bridge statement</span>\nWith high probability, $\\sup_f (\\mathbb{E}f-\\hat{\\mathbb{E}_n f)\\le 2\\mathfrak{R}_n(\\mathcal{F})+\\mathrm{concentration\\ term}$.\nPart 1 tools remain; Part 2 upgrades “structure.”\n</div>\n<div class=\"box whatif\"><span class=\"label\">Skipping Part 1 fluency?</span>\nRademacher proofs still lean on symmetrization and concentration — the ladder in module 06 stays underneath.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Reading the definition slowly</span>\nFix the sample; average over random signs the best correlation any $f$ in the class can achieve.\nRich classes that fit noise have large Rademacher averages; small classes cannot.\nThe high-probability generalization bound keeps a concentration term from Part 1 underneath.\n\nIf for every sign pattern there is an $f$ with $f(z_i)=\\varepsilon_i$, the inner supremum is $1$ and complexity stays large.\nFinite classes cannot fit arbitrary signs once $n>\\log_2 M$ in a strong sense — complexity shrinks like $\\sqrt{\\log M/n}$.\nThat picture is the bridge statement.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "wainwright-hds",
+          "label": "Wainwright HDS"
+        }
+      ]
+    },
+    {
+      "id": "diagram-bridge",
+      "title": "Diagram: Part 1 tools under Part 2",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Stack picture</span>\nComplexity sits on top of the same concentration engine.\n</div>\n<svg viewBox=\"0 0 440 170\" width=\"100%\" height=\"170\" role=\"img\" aria-label=\"Part1 under Part2\">\n  <rect x=\"40\" y=\"20\" width=\"360\" height=\"40\" fill=\"#f5e8e8\" stroke=\"#6b1d1d\"/>\n  <text x=\"100\" y=\"45\" font-size=\"13\">Part 2: Rademacher / VC / coverings</text>\n  <rect x=\"40\" y=\"70\" width=\"360\" height=\"40\" fill=\"#d6e4f5\" stroke=\"#1a3a5c\"/>\n  <text x=\"90\" y=\"95\" font-size=\"13\">Part 1: uniform deviation architecture</text>\n  <rect x=\"40\" y=\"120\" width=\"360\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"70\" y=\"145\" font-size=\"13\">Concentration ladder (Markov…McDiarmid)</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Finite-class special case</span>\nRademacher of a finite class is $O(\\sqrt{\\log M/n})$ — recovers the union-bound rate.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Removing the bottom layer?</span>\nNo high-probability statements; only expectations of suprema.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Stack picture</span>\nBottom: Markov through McDiarmid. Middle: uniform deviation architecture. Top: complexity measures.\nRemove the bottom layer and you only get expectations of suprema, not high-probability HW statements.\nFinite-class Rademacher recovers $\\sqrt{\\log M/n}$ as a special case.\n</div>\n",
+      "refs": [
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-rad-toy",
+      "title": "Worked numeric: $|\\mathcal{{H}}|=2$ Rademacher sketch",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nSample size $n=100$. Class $\\{f_0\\equiv 0, f_1\\equiv 1\\}$ on points (functions constant on $z_i$).\n</div>\n<div class=\"box step\"><span class=\"label\">Computation sketch</span>\n$\\frac{1}{n}\\sum \\varepsilon_i f_0=0$. $\\frac{1}{n}\\sum \\varepsilon_i f_1=\\bar\\varepsilon$.\n$\\sup_f =\\max(0,\\bar\\varepsilon)$ if we only allow these two (actually $\\sup$ is $\\max(0,\\bar\\varepsilon)$ when comparing $0$ and $\\bar\\varepsilon$).\n$\\mathbb{E}|\\bar\\varepsilon|$ for Rademacher averages is order $1/\\sqrt{n}\\approx 0.1$.\n</div>\n<div class=\"box example\"><span class=\"label\">Compare to union bound</span>\n$\\log(2)/n$ scale under squared rates — same ballpark $O(1/\\sqrt{n})$ for deviations.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Rich class fitting all sign patterns?</span>\n$\\sup_f \\frac{1}{n}\\sum \\varepsilon_i f(z_i)$ can be near $1$ — complexity does not shrink.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\nTiny finite classes ⇒ small Rademacher ⇒ Part 1 union bound regenerated.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Size-2 class recovers 1/sqrt(n)</span>\nConstants $\\{0,1\\}$ yield a Rademacher average on the order of $\\mathbb{E}|\\bar\\varepsilon|\\sim 1/\\sqrt{n}$.\nThat matches finite-class union-bound rates up to constants — sanity check that Rademacher is not a totally different religion.\nIf the class fits every sign pattern, the average stays order 1.\n\nFor $n=100$, $1/\\sqrt{n}=0.1$. The playground’s average of $\\max(0,\\bar\\varepsilon)$ should land near that scale (up to constants).\nIf you see values near $0.5$, your sign generator or sample size is wrong.\nRich classes would not show the $1/\\sqrt{n}$ decay.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    },
+    {
+      "id": "playground-rad",
+      "title": "Playground: finite-class Rademacher Monte Carlo",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Simulate</span>\nEstimate $\\mathbb{E}\\max(0,\\bar\\varepsilon)$ for $n$ Rademacher signs (toy $|\\mathcal{H}|=2$ sketch).\n</div>\n<pre class=\"playground\">\nimport random, statistics\n\nn = 100\nreps = 2000\nvals = []\nfor _ in range(reps):\n    s = sum(1 if random.random() < 0.5 else -1 for _ in range(n)) / n\n    vals.append(max(0.0, s))\nprint(f\"mean max(0, mean ε) ≈ {statistics.mean(vals):.4f}\")\nprint(f\"1/sqrt(n) = {n ** -0.5:.4f}\")\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nRaise $n$ to 400; confirm the mean shrinks like $1/\\sqrt{n}$.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: Rademacher Monte Carlo</span>\nThe cell estimates $\\mathbb{E}\\max(0,\\bar\\varepsilon)$ for $n$ random signs — a toy size-2 Rademacher sketch.\n<em>Why:</em> you should see values near $1/\\sqrt{n}$, matching the numeric slide and the finite-class rate scale.\nIncrease $n$ and watch the estimate drop; a class that fits all signs would not drop.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ]
+    },
+    {
+      "id": "mit-vc-hard",
+      "title": "Hard practice: MIT 18.657 PS1 Problem 2 (VC)",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Real OCW problem (from research pack)</span>\nMIT 18.657 PS1 Problem 2 asks VC-dimension questions (polygons / compact convex sets — see OCW PDF).\nThis is a Part-2 teaser: optional hard practice, not fully taught in Part 1.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">How to use it now</span>\nRead the problem statement; try to shatter small point sets with the described classes; compare to the threshold / half-plane warm-ups above.\nFull solutions belong in Part 2 — here the goal is to feel why a combinatorial dimension is the right next object.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Link</span>\nIf you can already compute a VC dimension for thresholds, you are ready for PS1 Problem 2’s geometry variants.\n</div>\n<div class=\"box further\"><span class=\"label\">Do not invent extras</span>\nOnly this MIT PS1 Problem 2 is listed as hard practice in research.json for the bridge module.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">How to use MIT PS1 Problem 2 now</span>\nTry small point sets and see what labelings polygons/convex sets realize — compare to thresholds (VC 1) and half-planes (VC 3).\nFull solutions are Part 2; the teaser is to feel why a combinatorial dimension is the next object.\nDo not invent harder contest problems beyond this OCW pointer.\n</div>\n",
+      "refs": [
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "checklist-hw1",
+      "title": "Self-check before HW1 + further",
+      "html": "\n<div class=\"box practice\"><span class=\"label\">Part 1 fluency checklist</span>\n<ul class=\"checklist\">\n<li>State probability axioms &amp; continuity of $\\mathbb{P}$</li>\n<li>Prove Borel–Cantelli I</li>\n<li>Derive Chebyshev and state Hoeffding</li>\n<li>Explain McDiarmid constants for $\\widehat F_n$, $\\chi$, peaks</li>\n<li>Sketch Glivenko–Cantelli discretization</li>\n<li>Prove MoM $e^{-k/8}$-style tail</li>\n<li>Explain infinite-coins non-uniformity</li>\n</ul>\n</div>\n<div class=\"box hwq\"><span class=\"label\">HW1 final pointer</span>\nProblems 1–2 theorem engine; 3 conceptual warning; 4–7 McDiarmid/union apps. Attempt warm-up + steps + corner before solutions.\n</div>\n<div class=\"box result\"><span class=\"label\">Library</span>\nLocal: Najafi Part 1, UML, concentration notes, MIT PS1. Library: Mohri FML, Wainwright HDS. Open: Vershynin HDP.\n</div>\n<div class=\"box further\"><span class=\"label\">Standards</span>\nStudent walkthrough README · DEEP_TEACHING.md · course AGENTS.md.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Fluency before Part 2</span>\nIf the Part 1 checklist items fail, Rademacher proofs will feel like symbol soup.\nHW1 Problems 1–2 are the theorem engine; 3 the uniform warning; 4–7 the McDiarmid/union apps.\nReturn to this bridge after HW1, not instead of it.\n\nI will not start Part 2 until I can: prove BC I from remainders; invert Hoeffding; find $c_i$ for $\\chi$ and peaks; sketch GC discretization; explain MoM’s $1/4$ block failure probability.\nThat list is the checklist slide without the formatting.\nModule 10’s apps are the dress rehearsal.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         },
         {
           "id": "hw1-theory-guide",
           "label": "HW1 theory guide"
         },
         {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
           "id": "mohri-fml",
-          "label": "Mohri"
+          "label": "Mohri FML"
         },
         {
           "id": "wainwright-hds",
-          "label": "Wainwright"
+          "label": "Wainwright HDS"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Finite-class uniform bounds pay which leading complexity price?",
+          "choices": [
+            "log|H|",
+            "|H|",
+            "1/|H|",
+            "VC=∞ always"
+          ],
+          "answer": "log|H|",
+          "why": "Union bound replaces δ by δ/|H|."
+        },
+        {
+          "q": "Rademacher complexity measures capacity by correlating the class with…",
+          "choices": [
+            "Gaussians only",
+            "random ±1 signs",
+            "deterministic +1 labels",
+            "Cauchy noise"
+          ],
+          "answer": "random ±1 signs",
+          "why": "Definition uses Rademacher variables ε_i."
+        },
+        {
+          "q": "Symmetrization is used to relate uniform deviations to…",
+          "choices": [
+            "Only Markov’s inequality",
+            "Rademacher averages of the class on the sample",
+            "Almost-sure equality R_n=R",
+            "Finite |H| only"
+          ],
+          "answer": "Rademacher averages of the class on the sample",
+          "why": "Bartlett-style bridge from empirical processes to Rademacher."
+        },
+        {
+          "q": "Part 1 concentration tools become unnecessary in Part 2?",
+          "choices": [
+            "Yes",
+            "No — they remain under complexity arguments",
+            "Only for VC",
+            "Only for neural nets"
+          ],
+          "answer": "No — they remain under complexity arguments",
+          "why": "Rademacher proofs still use concentration/symmetrization."
         }
       ]
     }

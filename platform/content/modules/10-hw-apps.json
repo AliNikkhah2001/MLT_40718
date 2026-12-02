@@ -4,65 +4,317 @@
   "order": 10,
   "slides": [
     {
-      "id": "hw1-checklist",
-      "title": "HW1 attack checklist",
-      "html": "\n<ol>\n<li><strong>Name the object</strong> — sum? function of independents? median of blocks?</li>\n<li><strong>Pick the inequality</strong> — Chebyshev / Hoeffding / McDiarmid.</li>\n<li><strong>Get constants</strong> — ranges $(b_i-a_i)$ or differences $c_i$.</li>\n<li><strong>Union bound?</strong> — finite grid / finite class / $2^n$ cuts.</li>\n<li><strong>Asymptotics?</strong> — invert for $n(\\varepsilon,\\delta)$ or feed BC I for a.s.</li>\n</ol>\n<div class=\"box thm\"><span class=\"label\">Common pitfall</span>\nApplying a pointwise bound to a data-dependent $\\hat h$ (or to $\\sup_h$) without a union / complexity step.\n</div>\n",
+      "id": "ask-apps",
+      "title": "What is the HW1 attack checklist asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nBefore writing symbols on Problems 4–7: name the random object, pick the inequality, get constants,\ndecide whether a union bound or BC upgrade is needed, and only then chase $\\varepsilon,\\delta$ algebra.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> amplification, chromatic number, peaks, balanced cuts — apply the toolkit.<br/>\n<strong>Hop 1:</strong> McDiarmid on combinatorial functionals; amplifying weak random algorithms; union bounds over peaks/cuts.<br/>\n<strong>Hop 2:</strong> bounded-differences constants; Chernoff for amplification; when dependence blocks naive Hoeffding.\nYou need hop 2 because “Hoeffding on $\\chi(G)$” is the wrong first move — dependence/nonlinearity force $c_i$.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nAn <dfn>amplification</dfn> repeats a weak random procedure and majority-votes.\nA <dfn>combinatorial functional</dfn> (e.g. $\\chi(G)$) is not a plain sum of edge bits.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Checklist before algebra</span>\nNaming the object first prevents applying Hoeffding to chi(G).\nAmplification is a sum of independent success bits after you define the bits — then Hoeffding is legal.\nPeaks and coloring are nonlinear functionals — McDiarmid with explicit c_i.\n</div>\n",
       "refs": [
         {
           "id": "hw1-theory-guide",
-          "label": "Full Q&A guide"
+          "label": "HW1 theory guide"
         },
         {
           "id": "najafi-part1",
-          "label": "Lesson PDF"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "history-apps",
+      "title": "History & applications of these HW patterns",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where these patterns come from</span>\nMajority amplification is classical randomized-algorithms folklore (boost success probability with independent repeats).\nMcDiarmid-style concentration of graph parameters appears throughout Boucheron–Lugosi–Massart and MIT 18.657 problem sets (bin packing is the cousin of HW chromatic/peaks).\n</div>\n<div class=\"box result\"><span class=\"label\">Course + outside</span>\nHW1 Problems 4–7. Outside: randomized algorithms textbooks; algorithmic concentration surveys; ER-graph cut phenomena.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Treating every problem as a sum?</span>\nCuts can be sums of edge indicators; $\\chi$ and peaks cannot. The checklist’s first line (“name the object”) exists to catch that.\n</div>\n<div class=\"box intuition\"><span class=\"label\">MIT PS1 Problem 4.1</span>\nBin packing $B_n$ with $c_i=1$ is the same bounded-differences move as chromatic number — research hard problem for this module.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: Erdős–Rényi graphs</span>\nAn <dfn>Erdős–Rényi</dfn> (ER) graph $G(n,p)$ has $\\binom{n}{2}$ possible edges included independently with probability $p$.\n“ER edge bits” on HW1 means those independent Bernoulli edge indicators.\nCuts become sums of a subset of those bits; chromatic number is not such a sum.\n</div>\n",
+      "refs": [
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-ci-again",
+      "title": "Hop 2: bounded-differences constants (applied)",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nModule 02 defined $c_i$. Here we compute them for HW functionals.\n</div>\n<div class=\"box example\"><span class=\"label\">Dictionary</span>\n<ul>\n<li>$\\widehat{F}_n(t)$: $c_i=1/n$</li>\n<li>$\\chi(G)$ under vertex exposure: $c_i\\le 1$</li>\n<li>Peaks: $c_i=3$ if one coordinate touches three peak indicators</li>\n<li>Bin packing $B_n$ (MIT): $c_i=1$</li>\n</ul>\n</div>\n<div class=\"box step\"><span class=\"label\">Why recompute each time</span>\nWrong $c_i$ ⇒ wrong exponent. Always argue the one-coordinate swing from definitions, not by memory.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Edge exposure for $\\chi$?</span>\nPossible with different constants; HW1’s intended path is vertex exposure with $c_i\\le 1$.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Recompute c_i on each functional</span>\nECDF: $1/n$. Chromatic: at most 1 under vertex exposure. Peaks: 3 from three windows. Bin packing: 1.\nMemorizing the dictionary without the one-coordinate argument fails when the homework tweaks the functional.\nEdge exposure for chromatic number is a different story — HW1 wants vertices.\n\nPeaks with mistaken $c_i=1$ give $\\sum c_i^2=n$ instead of $9n$, overstating concentration by a factor 9 in the denominator.\nChromatic with $c_i=1$ is tight enough for HW; claiming $c_i=1/n$ would be fantasy.\nAlways re-argue the swing from definitions.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        }
+      ]
+    },
+    {
+      "id": "hop2-chernoff-amp",
+      "title": "Hop 2: Chernoff/Hoeffding for amplification",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: weak learner / gap</span>\nA random algorithm succeeds with probability $\\ge 1/2+\\gamma$ for gap $\\gamma\\in(0,1/2]$. Amplification boosts this toward $1-\\varepsilon$.\n</div>\n<div class=\"box step\"><span class=\"label\">Why Hoeffding appears</span>\n$N$ independent runs → majority. Let $S$ count successes. Centered bounded bits ⇒ Hoeffding/Chernoff on $S/N-(1/2+\\gamma)$.\nFailure when majority is wrong relates to $S$ falling below $N/2$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up algebra</span>\nWant $2e^{-2N\\gamma^2}\\le\\varepsilon$ (order-of-magnitude form used on HW). Then $N\\ge \\log(2/\\varepsilon)/(2\\gamma^2)$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dependent repeats?</span>\nProduct/MGF step fails. HW1 asks why independence of runs is required.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Majority as a concentration event</span>\nEach independent run is a bit with mean at least $1/2+\\gamma$. Majority fails when the empirical mean drops by about $\\gamma$.\nThat is why Hoeffding/Chernoff appears after you define the success indicators — not before.\nDependent repeats break the product step; HW1 asks that explicitly.\n\n$\\gamma=0.01$ needs about $100\\times$ more repeats than $\\gamma=0.1$ for the same $\\varepsilon$ because of $1/\\gamma^2$.\nTiny advantages amplify slowly — that is why weak learners need many rounds or boosting structure.\nIndependence of repeats is the hidden hypothesis in the MGF product.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-dependence",
+      "title": "Hop 2: when dependence blocks naive Hoeffding",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nHoeffding needs independent summands (or a reduction to them). Graph functionals of shared edges are dependent across “parts” of $f$.\n</div>\n<div class=\"box example\"><span class=\"label\">Peaks indicators</span>\nPeak bits at neighboring indices share $X_i$ values — dependent Bernoulli-like bits. Summing them and citing Hoeffding on dependent bits is unjustified; McDiarmid on the whole count is safe.\n</div>\n<div class=\"box example\"><span class=\"label\">Cuts</span>\nFor a <em>fixed</em> cut, edge indicators in ER are independent — Hoeffding applies to that sum.\nUniformly over many cuts, dependence across cut events is handled by union bound, not by pretending one big independent sum.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Ignoring dependence?</span>\nSilent invalid proofs — the most common HW1 combinatorial failure mode.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Dependent peak bits</span>\nNeighboring peak indicators share $X_i$ values, so they are dependent Bernoulli-like bits.\nSumming them and citing Hoeffding is unjustified; McDiarmid on the whole peak count is safe.\nFixed cuts: edge bits are independent — Hoeffding OK; many cuts: union bound across cut events.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Hop 1: HW1 attack checklist",
+      "html": "\n<div class=\"box step\"><span class=\"label\">Five lines</span>\n<ol>\n<li><strong>Name the object</strong> — sum? function of independents? median of blocks?</li>\n<li><strong>Pick the inequality</strong> — Chebyshev / Hoeffding / McDiarmid.</li>\n<li><strong>Get constants</strong> — ranges $(b_i-a_i)$ or differences $c_i$.</li>\n<li><strong>Union bound?</strong> — finite grid / finite class / $2^n$ cuts.</li>\n<li><strong>Asymptotics?</strong> — invert for $n(\\varepsilon,\\delta)$ or feed BC I for a.s.</li>\n</ol>\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nFor each of Problems 4–7, say which checklist line is the bottleneck before opening solutions.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Skipping line 1?</span>\nYou will apply Hoeffding to $\\chi(G)$ and lose points.\n</div>\n<div class=\"box thm\"><span class=\"label\">Common pitfall</span>\nApplying a pointwise bound to a data-dependent $\\hat h$ (or to $\\sup_h$) without a union / complexity step.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Five lines as a habit</span>\nI literally write the five lines in the margin of each HW1 combinatorial problem before any $\\varepsilon$ algebra.\nLine 1 catches chromatic-as-sum mistakes. Line 4 catches missing $2^n$ union factors on cuts.\nLine 5 decides invert-for-$n$ vs feed-BC-for-a.s.\n\nProblem 4 (coloring): object=$\\chi$, tool=McDiarmid, $c_i\\le1$, maybe BC later.\nProblem 7 (cuts): object=cut density, tool=Hoeffding per cut + union over cuts + BC.\nIf those two maps are automatic, the checklist works.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
       "id": "amplification",
-      "title": "Amplifying a weak random algorithm",
-      "html": "\n<p>Success probability $\\ge 1/2+\\gamma$. Repeat $N$ odd times, take majority.\nHoeffding ⇒ error $\\le e^{-2N\\gamma^2}$; invert to pick $N$.</p>\n",
+      "title": "Hop 1: amplifying a weak random algorithm",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nSuccess probability $\\ge 1/2+\\gamma$. Repeat $N$ (odd) times, take majority. Hoeffding ⇒ error $\\le e^{-\\Theta(N\\gamma^2)}$; invert to pick $N$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up numbers</span>\n$\\gamma=0.1$, want error $\\le 0.01$. Using $e^{-2N\\gamma^2}\\le 0.01$: $2N(0.01)\\ge\\log 100\\approx 4.605$ ⇒ $N\\ge 231$ roughly (natural log).\n</div>\n<div class=\"box step\"><span class=\"label\">Why majority</span>\nEach run is a bit with bias $\\gamma$ above $1/2$. Majority fails only if the empirical mean of success bits drops by about $\\gamma$ — a concentration event.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Even $N$?</span>\nTies complicate majority; HW usually takes $N$ odd.\n</div>\n<div class=\"box hwq\"><span class=\"label\">HW1 Problem 6 map</span>\n6(a) Relate majority error to a sum $S_N$. 6(b) Hoeffding tail. 6(c) Invert. 6(d) Why independence?\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Invert N(γ,ε) carefully</span>\nFrom $2e^{-2N\\gamma^2}\\le\\varepsilon$, take logs: $N\\ge\\ln(2/\\varepsilon)/(2\\gamma^2)$.\nDoubling $\\gamma$ quarters $N$ — same $1/\\gamma^2$ lesson as sample complexity in $\\varepsilon$.\nKeep $N$ odd to avoid majority ties on the homework’s preferred writeup.\n\nWith even $N$, majority can tie; the homework’s clean reduction wants a strict majority threshold at $N/2$.\nOdd $N$ avoids the tie event entirely.\nThe concentration statement is about the sum of success bits crossing that threshold.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson invert bound"
+          "label": "Course Part 1 notes"
         },
         {
           "id": "concentration-intro",
-          "label": "Hoeffding"
+          "label": "Concentration notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
         }
       ]
     },
     {
-      "id": "coloring",
-      "title": "Chromatic number concentration",
-      "html": "\n<p>$\\chi(G-v)\\le\\chi(G)\\le\\chi(G-v)+1$ ⇒ vertex exposure has $c_i\\le 1$ ⇒\n$\\mathbb{P}(|\\chi-\\mathbb{E}\\chi|\\ge t)\\le 2e^{-2t^2/n}$.</p>\n",
+      "id": "coloring-peaks",
+      "title": "Hop 1: chromatic number & peaks",
+      "html": "\n<div class=\"box example\"><span class=\"label\">Coloring warm-up Lipschitz</span>\n$\\chi(G-v)\\le\\chi(G)\\le\\chi(G-v)+1$ ⇒ vertex exposure has $c_i\\le 1$.\nMcDiarmid ⇒ $\\mathbb{P}(|\\chi-\\mathbb{E}\\chi|\\ge t)\\le 2e^{-2t^2/n}$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why vertex exposure</span>\nReveal vertices one by one; each reveal changes chromatic number by at most 1 — bounded-differences martingale.\n</div>\n<div class=\"box example\"><span class=\"label\">Peaks</span>\n$\\mathbb{P}(\\mathrm{peak})=1/3$ by symmetry of $3!$ orders among a triple.\nChanging one $X_i$ affects at most 3 peak bits ⇒ McDiarmid with $\\sum c_i^2=9n$.\n</div>\n<div class=\"box result\"><span class=\"label\">a.s. upgrade</span>\nBC upgrades concentration of $P_n/n$ to $1/3$ a.s. along the usual exponential tails.\n</div>\n<div class=\"box whatif\"><span class=\"label\">c_i=1 for peaks?</span>\nToo optimistic — one index participates in three overlapping peak windows.\n</div>\n<!--unique-density-->\n<div class=\"box step\"><span class=\"label\">Peaks P=1/3 by 3-permutation symmetry</span>\nFor a triple of i.i.d. continuous values, all $3!=6$ orderings are equally likely.\nThe middle index is a strict peak iff it holds the unique maximum of the three — and by symmetry the max is equally likely to sit in any of the three positions, hence probability $1/3$.\n<em>Why not 1/2:</em> beating only the left neighbor is not enough; both neighbors matter.\nChanging one $X_i$ touches at most three peak windows ⇒ $c_i=3$.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "McDiarmid setup"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         }
       ]
     },
     {
       "id": "cuts",
-      "title": "Balanced cut densities look alike",
-      "html": "\n<p>One cut: Hoeffding with $m=|S|(n-|S|)$ edges.\nAll balanced cuts: union bound $\\le 2^n$; need $m=\\Theta(n^2)$ so the exponent beats $n\\log 2$.\nThen BC along nested graphs ⇒ a.s. uniform convergence.</p>\n",
+      "title": "Hop 1: balanced cut densities",
+      "html": "\n<div class=\"box example\"><span class=\"label\">One cut</span>\nFor a fixed balanced $S$, the cut is a sum of $m=|S|(n-|S|)=\\Theta(n^2)$ independent ER edge bits — Hoeffding applies with that $m$.\n</div>\n<div class=\"box step\"><span class=\"label\">All balanced cuts</span>\nUnion bound $\\le 2^n$ (or $\\binom{n}{n/2}$). Need the Hoeffding exponent with $m=\\Theta(n^2)$ to beat $n\\log 2$.\nThen BC along nested graphs ⇒ a.s. uniform convergence statements on HW1.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Union without rate?</span>\nA $2^n$ factor destroys polynomial tails; the quadratic number of edges in the exponent is essential.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Checklist lines 4–5</span>\nCuts are the poster child for “union bound + invert / BC.”\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Quadratic edges beat 2^n</span>\nA balanced cut has $m=\\Theta(n^2)$ edges. Hoeffding’s exponent scales with $m\\varepsilon^2$.\nUnion over at most $2^n$ cuts inserts $n\\log 2$ into the log-failure budget — still beaten by $\\Theta(n^2)$ for fixed $\\varepsilon>0$.\nWithout the quadratic edge count, the union bound would be hopeless.\n\nNeed roughly $2m\\varepsilon^2 \\gtrsim n\\log 2 + \\log(1/\\delta)$ for a uniform cut statement after union bound.\nWith $m\\sim n^2/4$, even moderate $\\varepsilon$ works for large $n$.\nPolynomial tails cannot absorb $2^n$; exponential in $m$ can.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Ch. 4–5 tools"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
         }
       ]
     },
     {
-      "id": "peaks",
-      "title": "Peaks in a random sequence",
-      "html": "\n<p>$\\mathbb{P}(\\mathrm{peak})=1/3$ by symmetry of $3!$ orders.\nChanging one $X_i$ affects at most 3 peak bits ⇒ McDiarmid with $\\sum c_i^2=9n$.\nBC upgrades concentration to $P_n/n\\to 1/3$ a.s.</p>\n",
+      "id": "diagram-checklist",
+      "title": "Diagram: which tool for which HW object?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Decision picture</span>\nMatch object → tool before algebra.\n</div>\n<svg viewBox=\"0 0 500 160\" width=\"100%\" height=\"160\" role=\"img\" aria-label=\"HW tool map\">\n  <rect x=\"10\" y=\"20\" width=\"100\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"25\" y=\"45\" font-size=\"11\">majority bits</text>\n  <text x=\"120\" y=\"45\" font-size=\"12\">→ Hoeffding</text>\n  <rect x=\"10\" y=\"70\" width=\"100\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"30\" y=\"95\" font-size=\"11\">χ / peaks</text>\n  <text x=\"120\" y=\"95\" font-size=\"12\">→ McDiarmid</text>\n  <rect x=\"10\" y=\"120\" width=\"100\" height=\"30\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"35\" y=\"140\" font-size=\"11\">one cut</text>\n  <text x=\"120\" y=\"140\" font-size=\"12\">→ Hoeffding on edges</text>\n  <rect x=\"280\" y=\"70\" width=\"200\" height=\"40\" fill=\"#f5e8e8\" stroke=\"#6b1d1d\"/>\n  <text x=\"300\" y=\"95\" font-size=\"11\">many cuts → union + BC</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Numeric cut scale</span>\n$n=100$, $m\\approx 2500$ for balanced cuts. Exponent $-2m\\varepsilon^2$ dominates $\\log(2^n)=n\\log 2$ for fixed $\\varepsilon&gt;0$.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: object → tool map</span>\nMajority success bits → Hoeffding. Chromatic/peaks → McDiarmid. One fixed cut → Hoeffding on ER edges. Many cuts → union (+ BC for a.s.).\n<em>Why the diagram:</em> the algebra is easy once the tool is right; the hard step is the match.\nNumeric cut scale: $m\\approx n^2/4$ edges make $-2m\\varepsilon^2$ dominate $n\\log 2$.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-amp",
+      "title": "Worked numeric: amplification $N(\\gamma,\\varepsilon)$",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\n$\\gamma=0.05$, $\\varepsilon=10^{-3}$. Use $2e^{-2N\\gamma^2}\\le\\varepsilon$.\n</div>\n<div class=\"box step\"><span class=\"label\">Algebra</span>\n$\\log(2/\\varepsilon)=\\log(2000)\\approx 7.6$. $2\\gamma^2=2(0.0025)=0.005$. $N\\ge 7.6/0.005=1520$.\n</div>\n<div class=\"box example\"><span class=\"label\">Compare $\\gamma=0.1$</span>\n$2\\gamma^2=0.02$, $N\\ge 7.6/0.02=380$. Doubling the gap quarters $N$ — same $1/\\gamma^2$ lesson as sample complexity.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dropping the leading 2?</span>\nSmall $\\log 2$ shift; still write two-sided constants carefully on exams.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{N\\gtrsim \\log(2/\\varepsilon)/(2\\gamma^2)}$ under the Hoeffding majority model.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Reading N=1520</span>\n$\\gamma=0.05$, $\\varepsilon=10^{-3}$: $\\ln(2000)\\approx7.6$, $2\\gamma^2=0.005$, $N\\ge1520$.\nAt $\\gamma=0.1$, $N\\ge380$ — feel the $1/\\gamma^2$.\nDropping the leading $2$ only shifts by $\\ln 2$; still write two-sided forms on exams.\n\n$\\gamma=0.2$, $\\varepsilon=10^{-6}$: $\\ln(2/\\varepsilon)=\\ln(2\\cdot10^6)\\approx14.5$, $2\\gamma^2=0.08$, $N\\ge14.5/0.08\\approx181$.\nLarge gaps amplify cheaply even to tiny error.\nThat is the opposite of tiny-$\\gamma$ pain.\n\nAmplification arithmetic is sample-complexity arithmetic with a new story attached: repeats of a weak random algorithm instead of fresh data points.\nI keep the two-sided constant visible even when it only shifts the logarithm by a small amount, because exams reward careful inversion.\nComparing two gaps side by side shows the reciprocal-square dependence better than any slogan.\nWhen the gap is tiny, no reasonable number of repeats saves you; that is useful design intuition, not only homework algebra.\nThe playground exists so I can feel that dependence rather than trust a memorized formula.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-amp",
+      "title": "Playground: amplification sample size",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Edit γ and ε</span>\nPrint the Hoeffding-style $N$ lower bound.\n</div>\n<pre class=\"playground\">\nimport math\n\ngamma = 0.05\neps = 1e-3\nN = math.ceil(math.log(2 / eps) / (2 * gamma ** 2))\nprint(f\"gamma={gamma} eps={eps} => N >= {N}\")\nprint(\"bound\", 2 * math.exp(-2 * N * gamma ** 2))\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nSet $\\gamma=0.1$, $\\varepsilon=0.01$ and compare to the warm-up slide.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: amplification sample size</span>\nThe cell inverts a Hoeffding/Chernoff-style majority bound for editable gap $\\gamma$ and error $\\varepsilon$.\n<em>Why:</em> $N\\propto\\log(1/\\varepsilon)/\\gamma^2$ is the same inversion habit as module 00’s Hoeffding sample size, now for algorithm repeats.\nChange $\\gamma$ by $2\\times$ and confirm $N$ drops about $4\\times$.\n</div>\n",
       "refs": [
         {
           "id": "concentration-intro",
-          "label": "McDiarmid"
+          "label": "Concentration notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "mit-hard-binpack",
+      "title": "Hard practice: MIT 18.657 PS1 Problem 4.1",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Real OCW problem (from research pack)</span>\nPackages $X_i\\in[0,1]$, $B_n=$ minimal number of unit bins. Show\n$\\mathbb{P}(|B_n-\\mathbb{E}B_n|\\ge t)\\le 2e^{-2t^2/n}$.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Walkthrough</span>\n$B_n=f(X_1,\\dots,X_n)$. Changing one package’s size changes the optimal packing by at most one bin\n(you can always open/close at most one extra bin for that item). So McDiarmid constants $c_i=1$, $\\sum c_i^2=n$, and the bound is exactly McDiarmid.\n<em>Why not Hoeffding on a sum?</em> $B_n$ is a nonlinear combinatorial functional — same lesson as $\\chi(G)$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Link to HW1</span>\nColoring/peaks are the course’s versions of this move. Bin packing is the MIT twin listed in research.json.\n</div>\n<div class=\"box further\"><span class=\"label\">Do not invent extras</span>\nOnly this MIT PS1 Problem 4.1 is listed as a hard problem for this module. Full PDF: OCW / local mirror.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Bin packing as the same c_i move</span>\nMIT PS1 4.1’s $B_n$ changes by at most 1 when one item’s size is resampled — same bounded-differences pattern as chromatic number.\nI use it as a transfer test: if I can find $c_i$ for packing, coloring/peaks feel less special.\nFull OCW writeups stay the authority; this slide only sketches.\n</div>\n",
+      "refs": [
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-apps",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nChecklist first; amplification = Hoeffding on majority; $\\chi$/peaks/bin packing = McDiarmid; cuts = Hoeffding + union + BC.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nHW1 guide · concentration notes · Boucheron–Lugosi–Massart · MIT PS1 · bridge module 11.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After quiz: rerun the checklist</span>\nPick Problem 5 (peaks) and write the five checklist lines without notes.\nIf $c_i$ is wrong, re-count peak windows. If the tool is Hoeffding, re-read dependence hop.\nModule 11 is optional Part-2 teaser — finish HW1 fluency first.\n\nMax of three i.i.d. continuous coordinates is equally likely in each position ⇒ peak probability $1/3$.\nIf I wrote $1/2$, I only compared to one neighbor.\n$c_i=3$ follows from three overlapping windows, not from the $1/3$ probability.\n\nThe peaks symmetry argument is the glossary item this module cannot hand-wave: three positions for the maximum, hence one third.\nErdős–Rényi edge bits are independent Bernoullis; chromatic number is not a sum of those bits.\nIf either sentence is shaky, I reread the coloring-peaks and history slides before pretending the checklist is done.\nBin packing on the MIT set is the transfer test for the same bounded-differences move.\nPart two can wait until these homework muscles fire without notes.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "For χ(G) under vertex exposure, a valid c_i is?",
+          "choices": [
+            "1/n",
+            "1",
+            "n",
+            "√n"
+          ],
+          "answer": "1",
+          "why": "Chromatic number changes by at most 1 when one vertex is modified."
+        },
+        {
+          "q": "Amplification’s N scales with gap γ as?",
+          "choices": [
+            "1/γ",
+            "1/γ²",
+            "γ",
+            "log γ"
+          ],
+          "answer": "1/γ²",
+          "why": "Hoeffding exponent −Θ(Nγ²) inverted for fixed ε."
+        },
+        {
+          "q": "Why is Hoeffding-on-dependent peak bits unjustified?",
+          "choices": [
+            "Peaks are continuous",
+            "Neighboring peak indicators share X_i (dependence)",
+            "McDiarmid forbids indicators",
+            "n must be odd"
+          ],
+          "answer": "Neighboring peak indicators share X_i (dependence)",
+          "why": "Use McDiarmid on the whole peak count instead."
+        },
+        {
+          "q": "MIT bin packing uses McDiarmid with c_i=1 because…",
+          "choices": [
+            "B_n is a sum of X_i",
+            "Changing one package changes B_n by at most 1",
+            "Packages are Gaussian",
+            "Union bound over bins"
+          ],
+          "answer": "Changing one package changes B_n by at most 1",
+          "why": "Bounded differences for the packing functional."
         }
       ]
     }

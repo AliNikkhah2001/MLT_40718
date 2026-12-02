@@ -4,10 +4,71 @@
   "order": 1,
   "slides": [
     {
-      "id": "limits-series",
-      "title": "Limits, sequences, and series tails",
-      "kicker": "You need tails of series for Borel–Cantelli, and limits for continuity of probability.",
-      "html": "\n<div class=\"box def\"><span class=\"label\">What to remember</span>\nA series $\\sum a_n$ of nonnegative terms converges iff the remainder\n$R_N=\\sum_{n\\ge N}a_n\\to 0$. Exponential tails always win against polynomials.\n</div>\n<div class=\"two-col\">\n<div>\n<h3>Examples that matter here</h3>\n<ul>\n<li>$\\sum 1/n^2&lt;\\infty$ ⇒ BC I applies</li>\n<li>$\\sum 1/n=\\infty$ ⇒ BC I silent</li>\n<li>$\\sum e^{-cn}&lt;\\infty$ for any $c&gt;0$</li>\n</ul>\n</div>\n<div>\n<h3>Check</h3>\n<p>Does $\\sum_n n\\,e^{-2n\\varepsilon^2}$ converge for fixed $\\varepsilon&gt;0$?\nYes — exponential decay dominates $n$.</p>\n</div>\n</div>\n",
+      "id": "ask-calc",
+      "title": "What do we need from calculus?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nHW1 never asks you to compute a fancy derivative for its own sake. It asks whether a series of\ntail probabilities is summable, and (once) to minimize a Chernoff exponent over a scalar $s&gt;0$.\nThree skills matter: remainders of nonnegative series, “exponential beats polynomial,” and one-variable minimization of $g(s)=-st+\\psi(s)$.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> series tails for BC; exp vs poly; Chernoff dial $s$.<br/>\n<strong>Hop 1:</strong> sequence/series convergence; exp dominates polynomials; $d/ds$ of an MGF / Chernoff exponent.<br/>\n<strong>Hop 2:</strong> derivatives of $\\log$ and $\\exp$; geometric series sum; why we minimize the Chernoff upper bound.\nYou need hop 2 because “set the derivative to zero” is meaningless if $\\log$/$\\exp$ derivatives are foggy.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>series</dfn> $\\sum a_n$ converges when partial sums settle.\nA <dfn>Chernoff exponent</dfn> is the optimized $-st+\\log\\mathbb{E}e^{sZ}$ (or an upper bound on it).\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: MGF (moment-generating function)</span>\nThe <dfn>moment-generating function</dfn> (MGF) of a random variable $Z$ is $M_Z(s)=\\mathbb{E}[e^{sZ}]$ for $s$ where the expectation is finite.\nChernoff applies Markov to the nonnegative $e^{sZ}$ and then optimizes over the free parameter $s>0$ — that is the “dial” this module drills with ordinary one-variable calculus.\n</div>\n",
+      "kicker": "Series tails for Borel–Cantelli; one-variable calculus for Chernoff.",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "history-calc",
+      "title": "History: Chernoff’s dial and course use",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where the calculus showed up</span>\nChernoff (1952) applied Markov to $e^{sX}$ and optimized $s$ — ordinary one-variable calculus turned a free parameter into the sharpest bound in that exponential family.\nHoeffding (1963) and modern concentration books (Boucheron–Lugosi–Massart) still end proofs with “choose $s=\\ldots$” or an equivalent Legendre-transform view.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications (course + outside)</span>\nCourse: invert Hoeffding/McDiarmid to $n(\\varepsilon,\\delta)$; BC I on $\\sum e^{-cn}$. Outside: large-deviations rate functions; MIT 18.657-style homework optimizing exponents.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Skipping the optimization?</span>\nAny fixed $s&gt;0$ still gives a valid Chernoff bound — just usually worse. Homework “sharp constant” answers expect the critical $s$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this module is short but mandatory</span>\nYou are not relearning all of calculus. You are drilling the two moves Part 1 actually uses.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Legendre name vs calculus dial</span>\nOptional vocabulary: optimizing $-st+\\psi(s)$ is sometimes called a Legendre / convex-conjugate step on the log-MGF.\nI keep the scrap-paper picture — set $g'(s)=0$ — because that is what I can reproduce without naming conjugates.\nHoeffding’s lemma later supplies a quadratic upper bound on $\\psi$; the dial still looks the same.\n</div>\n",
+      "refs": [
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "mit-18657-hub",
+          "label": "MIT 18.657 OCW",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-log-exp",
+      "title": "Hop 2: derivatives of exp and log",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: derivative of exp / log</span>\n$\\frac{d}{dx}e^{x}=e^{x}$. For $x&gt;0$, $\\frac{d}{dx}\\log x=1/x$ (natural log). Chain rule: $\\frac{d}{ds}e^{sZ}=Z e^{sZ}$ pathwise when $Z$ is a fixed number.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up numbers</span>\n$\\log(e^3)=3$. Derivative of $\\log(1+s)$ at $s=0$ is $1$. Derivative of $e^{2s}$ at $s=0$ is $2$.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this hop exists</span>\nChernoff’s $g(s)=-st+\\psi(s)$ with $\\psi(s)=\\log\\mathbb{E}e^{sZ}$ needs $\\psi'(s)=\\mathbb{E}[Z e^{sZ}]/\\mathbb{E}e^{sZ}$ (tilted mean). Even when we only upper-bound $\\psi$, we differentiate the bound.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Log base 2?</span>\nChange-of-base only rescales; ML notes almost always mean $\\ln$ inside MGFs. Using $\\log_2$ without converting breaks the $e^{sZ}$ Markov step.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\n“Set $g'(s)=0$” is the whole Chernoff dial. Without $\\exp'/\\log'$, that sentence is a ritual.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Why exp/log derivatives show up</span>\nPathwise $\\frac{d}{ds}e^{sZ}=Z e^{sZ}$. Taking expectations (when justified) gives $M'(s)=\\mathbb{E}[Z e^{sZ}]$, so $(\\log M)'$ is the tilted mean.\nThat is why “set the derivative of the Chernoff exponent to zero” recovers a mean constraint.\nIf your calculator’s $\\log$ is base 2, convert with $\\ln x=\\log_2 x\\cdot\\ln 2$ or the critical point will be off.\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-geometric",
+      "title": "Hop 2: geometric series sum",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: geometric series</span>\nFor $|r|&lt;1$, $\\sum_{n=0}^\\infty r^n=1/(1-r)$. Partial sum $\\sum_{n=0}^{N-1}r^n=(1-r^N)/(1-r)$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$r=1/2$: sum $=2$. $r=e^{-1}\\approx 0.367$: sum $=1/(1-e^{-1})\\approx 1.58$. $r=1$: formula illegal — terms do not go to 0.\n</div>\n<div class=\"box step\"><span class=\"label\">Link to tails</span>\n$\\sum_{n\\ge 1}e^{-cn}=e^{-c}/(1-e^{-c})&lt;\\infty$ for $c&gt;0$. That is exactly the BC I fuel when Hoeffding gives $e^{-\\Theta(n)}$ probabilities.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Ratio $\\ge 1$?</span>\nSeries diverges. If your “tail probability” is only $1/n$, BC I stays silent — geometric structure is doing real work.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nDoes $\\sum_n e^{-2n(0.1)^2}$ converge? Yes — ratio $e^{-0.02}&lt;1$.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Geometric series as BC fuel</span>\nWhenever a proof writes $\\sum_n 2e^{-2n\\varepsilon^2}<\\infty$, I substitute $r=e^{-2\\varepsilon^2}$ and check $|r|<1$ before citing BC I.\nFor $\\varepsilon=0.1$, $r=e^{-0.02}\\approx0.980$ — summable but with a large sum; summability is qualitative.\nHarmonic $1/n$ stays on the same page so I never claim BC I from Chebyshev alone.\n\nTake $c=0.02$ as in Hoeffding with $\\varepsilon=0.1$. Ratio $r=e^{-0.02}\\approx0.9802$, sum from $n=1$ is $r/(1-r)\\approx49.5$ for one-sided geometric — times 2 from two-sided tails still finite.\nCompare to harmonic partial sum to $N=1000$ already $\\approx7.5$ and still climbing.\nI keep both numbers on the same scrap page whenever BC I is tempting after Chebyshev.\n\nWhen I study Borel–Cantelli later, this geometric picture is the only analysis fact I truly need from calculus class.\nI literally write “ratio less than one, therefore the infinite sum converges” in the margin before I mention almost-sure conclusions.\nIf the ratio equals one, the test is silent and I must not pretend summability holds.\nKeeping a harmonic counterexample next to the geometric success case stops me from over-claiming after weak polynomial tails.\nThis is the same habit the walkthrough standard asks for: warm up with numbers, then say why the general case follows.\n</div>\n",
       "refs": [
         {
           "type": "video",
@@ -16,39 +77,210 @@
         },
         {
           "id": "najafi-part1",
-          "label": "Lesson: before you start"
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "derivatives",
-      "title": "Derivatives & optimizing a Chernoff bound",
-      "html": "\n<p>In the Chernoff method you minimize $g(s)=-st+\\psi(s)$ over $s&gt;0$.\nThat is ordinary one-variable calculus: set $g'(s)=0$.</p>\n<div class=\"box thm\"><span class=\"label\">Pattern</span>\nFor Hoeffding, $\\psi(s)\\le s^2\\sigma^2/2$ style bounds produce the optimal\n$s\\propto t$, and substituting yields a quadratic exponent $-2t^2/\\sum(b_i-a_i)^2$.\n</div>\n<p>You do not need multivariable calculus for HW1 — single-variable minimization is enough.</p>\n",
-      "refs": [
-        {
-          "type": "video",
-          "id": "3b1b-essence-calc",
-          "label": "Essence of calculus"
-        },
-        {
-          "id": "concentration-intro",
-          "label": "Chernoff proof walkthrough"
-        }
-      ]
-    },
-    {
-      "id": "exponentials",
-      "title": "Exponentials dominate polynomials",
-      "html": "\n<p>For any $k$ and $c&gt;0$: $n^k e^{-cn}\\to 0$ and $\\sum_n n^k e^{-cn}&lt;\\infty$.</p>\n<div class=\"box def\"><span class=\"label\">Why this matters</span>\nHoeffding + union over a growing grid of size $m=n$ still leaves a summable series\n$\\sum_n n\\,e^{-2n\\varepsilon^2}&lt;\\infty$, so Borel–Cantelli I applies in Glivenko–Cantelli.\n</div>\n",
+      "id": "hop1-series",
+      "title": "Hop 1: sequences, series, remainders",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nA series $\\sum a_n$ of nonnegative terms converges iff the remainder $R_N=\\sum_{n\\ge N}a_n\\to 0$. Borel–Cantelli I cares about whether $\\sum \\mathbb{P}(A_n)&lt;\\infty$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up — three series that decide HW1</span>\n<ul>\n<li>$\\sum 1/n^2$ — converges (p-series, $p=2&gt;1$).</li>\n<li>$\\sum 1/n$ — diverges (harmonic).</li>\n<li>$\\sum e^{-cn}$ for fixed $c&gt;0$ — geometric with ratio $e^{-c}&lt;1$, converges.</li>\n</ul>\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why these three</span>\nBC I fires on the first and third. On the second it stays silent — that is why $1/n$ tails are not enough to promote concentration to almost-sure statements.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Remainder does not go to 0?</span>\nThen infinitely many “budget” remains — you cannot conclude only finitely many events occur a.s. via BC I.\n</div>\n<div class=\"box step\"><span class=\"label\">Local reminder</span>\nNonnegative terms ⇒ convergence is about partial sums being bounded. No alternating-series tricks needed for HW1.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Remainders are the BC I engine</span>\nFor nonnegative series, convergence $\\Leftrightarrow$ remainder $R_N\\to0$.\nIn BC I, $\\mathbb{P}(\\cup_{n\\ge N}A_n)\\le R_N=\\sum_{n\\ge N}\\mathbb{P}(A_n)$, so remainder language appears in analysis and in probability.\nRemembering only “convergent series are nice” makes the limsup argument feel like magic.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "GC proof uses this"
+          "label": "Course Part 1 notes"
         },
         {
           "type": "video",
           "id": "3b1b-essence-calc",
-          "label": "Calculus intuition"
+          "label": "3Blue1Brown calculus"
+        }
+      ]
+    },
+    {
+      "id": "hop1-exp-poly",
+      "title": "Hop 1: exponentials dominate polynomials",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nFor any fixed $k$ and $c&gt;0$: $n^k e^{-cn}\\to 0$ and $\\sum_n n^k e^{-cn}&lt;\\infty$.\n</div>\n<div class=\"box example\"><span class=\"label\">Numeric feel</span>\nCompare $n=50$: $50^2=2500$, $e^{-0.02\\cdot 50}=e^{-1}\\approx 0.37$, product $\\approx 925$ for a slow rate; at $n=500$, $e^{-10}$ crushes $500^2$. The exponential eventually wins.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this matters in GC</span>\nHoeffding + union over a growing grid of size $m=n$ still leaves a summable series $\\sum_n n\\,e^{-2n\\varepsilon^2}&lt;\\infty$ for fixed $\\varepsilon&gt;0$, so Borel–Cantelli I applies in Glivenko–Cantelli arguments.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if $\\varepsilon=\\varepsilon_n\\to 0$?</span>\nIf $\\varepsilon_n$ shrinks too fast (say $1/\\sqrt{n}$), the exponent $-2n\\varepsilon_n^2$ may stay order-1 and the series may diverge. Uniform GC needs a carefully chosen discretization rate.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nUnion bounds introduce polynomial factors in $n$; exponential tails eat them.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why poly×exp still works for GC grids</span>\nA grid of size $n$ costs a factor $n$ in a union bound. Paired with $e^{-cn}$ tails, $\\sum n e^{-cn}$ still converges.\n<em>Why this matters:</em> Glivenko–Cantelli discretizations can let the grid grow and still apply BC I at fixed $\\varepsilon>0$.\nIf $\\varepsilon_n\\sim n^{-1/2}$, the exponent freezes and the poly factor wins — the series diverges.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        }
+      ]
+    },
+    {
+      "id": "hop1-chernoff-opt",
+      "title": "Hop 1: optimizing a Chernoff bound",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nIn the Chernoff method you minimize $g(s)=-st+\\psi(s)$ over $s&gt;0$. That is ordinary one-variable calculus: set $g'(s)=0$ when a minimum exists.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: why minimize?</span>\nMarkov on $e^{sZ}$ gives $\\mathbb{P}(Z\\ge t)\\le e^{-st}\\mathbb{E}e^{sZ}=e^{g(s)}$. Every $s&gt;0$ is legal; the smallest upper bound in this family is $\\inf_{s&gt;0} e^{g(s)}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up (Gaussian-style bound)</span>\nSuppose $\\psi(s)=s^2\\sigma^2/2$. Then $g'(s)=-t+s\\sigma^2$. Critical point $s^*=t/\\sigma^2$. Plug back: $g(s^*)=-t^2/(2\\sigma^2)$. The tail becomes $e^{-t^2/(2\\sigma^2)}$.\n</div>\n<div class=\"box step\"><span class=\"label\">Pattern (Hoeffding)</span>\nFor Hoeffding, $\\psi(s)\\le s^2\\sum(b_i-a_i)^2/8$-style bounds produce optimal $s\\propto t$, and substituting yields a quadratic exponent $-2t^2/\\sum(b_i-a_i)^2$. You do not need multivariable calculus for HW1.\n</div>\n<div class=\"box whatif\"><span class=\"label\">No critical point in $(0,\\infty)$?</span>\nCheck endpoints / domain where the MGF exists. Sometimes the best $s$ is at the boundary of the MGF’s existence interval.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Critical point vs any legal s</span>\nEvery $s>0$ gives a valid Markov-on-exp bound; optimizing only tightens the constant inside that family.\n<em>Why write “for all $s>0$” first:</em> so the logic stays Markov, not “by the Chernoff theorem.”\nIf the MGF exists only on a bounded interval, the best $s$ may sit on the boundary.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        }
+      ]
+    },
+    {
+      "id": "diagram-series",
+      "title": "Diagram: which series feed BC I?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Picture the decision</span>\nBC I needs $\\sum \\mathbb{P}(A_n)&lt;\\infty$. Concentration often supplies $\\mathbb{P}(A_n)\\le 2e^{-2n\\varepsilon^2}$ or $O(1/n^2)$. Harmonic $1/n$ is the classic trap.\n</div>\n<svg viewBox=\"0 0 480 160\" width=\"100%\" height=\"160\" role=\"img\" aria-label=\"Series convergence schematic\">\n  <text x=\"10\" y=\"20\" font-size=\"12\">schematic a_n vs n (log feel)</text>\n  <path d=\"M40,40 C120,50 200,80 400,130\" fill=\"none\" stroke=\"#6b1d1d\" stroke-width=\"2\"/>\n  <path d=\"M40,50 C100,55 160,70 400,90\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n  <path d=\"M40,60 C80,90 120,130 200,145\" fill=\"none\" stroke=\"#1a3a5c\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"40\" font-size=\"11\" fill=\"#6b1d1d\">1/n (diverges)</text>\n  <text x=\"300\" y=\"75\" font-size=\"11\" fill=\"#555\">1/n² (OK)</text>\n  <text x=\"220\" y=\"155\" font-size=\"11\" fill=\"#1a3a5c\">e^(-cn) (OK)</text>\n</svg>\n<div class=\"box example\"><span class=\"label\">Numeric</span>\nPartial sums of $1/n$ up to $N=1000$ are about $\\log 1000\\approx 6.9$ (harmonic) — still growing. Partial sums of $e^{-0.02 n}$ settle quickly.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Poly × exp</span>\n$n e^{-cn}$ still converges for $c&gt;0$ — the diagram’s exponential curve wins against poly growth.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\nBefore quoting BC I on HW1, name the series and check summability with this picture in mind.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Reading the series diagram</span>\nThe red $1/n$ curve is the trap: partial sums grow like $\\log N$.\nBlue $e^{-cn}$ settles; gray $1/n^2$ settles slower but converges.\nBefore any a.s. upgrade on HW1, point to which curve your $\\mathbb{P}(A_n)$ matches.\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-chernoff-dial",
+      "title": "Worked numeric: Chernoff dial for $\\psi(s)=s^2/2$",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nTake $t=2$, $\\psi(s)=s^2/2$ (as if $\\sigma=1$). We compute $g(s)=-2s+s^2/2$ at a few $s$ and at the critical point.\n</div>\n<div class=\"box step\"><span class=\"label\">Steps + why</span>\n<ol>\n<li>$g'(s)=-2+s$. Critical point $s^*=2$. <em>Why:</em> set derivative to 0.</li>\n<li>$g(2)=-4+2=-2$. Bound $e^{g}=e^{-2}\\approx 0.135$.</li>\n<li>At $s=1$: $g(1)=-2+0.5=-1.5$, $e^{-1.5}\\approx 0.223$ — worse.</li>\n<li>At $s=3$: $g(3)=-6+4.5=-1.5$, again worse. The critical point is best in this family.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">Compare to Chebyshev-style</span>\nIf $\\mathrm{Var}=1$, Chebyshev at $t=2$ gives $1/4=0.25$, larger than $0.135$. Same spirit as “MGF methods beat variance-only bounds when the MGF exists.”\n</div>\n<div class=\"box whatif\"><span class=\"label\">t=0?</span>\nTrivial event; optimizing $s$ is pointless. Always keep $t&gt;0$.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{s^*=t/\\sigma^2,\\; \\mathbb{P}(Z\\ge t)\\le e^{-t^2/(2\\sigma^2)}$ under the quadratic $\\psi$ bound.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Recompute the dial by hand</span>\nWith $\\psi(s)=s^2/2$ and $t=2$, $g(s)=-2s+s^2/2$, $g'(s)=-2+s$, so $s^*=2$ and $g^*=-2$.\nComparing $s=1$ and $s=3$ both giving $g=-1.5$ is the parabola: the critical point is a minimum.\nChebyshev’s $1/t^2=1/4$ sitting above $e^{-2}$ is why MGFs matter when they exist.\n\nCover the slide and recompute $s^*$ for $t=3$, $\\sigma^2=1$. You should get $s^*=3$ and $g^*=-4.5$, bound $e^{-4.5}\\approx0.011$.\nThen evaluate $g$ at $s=2$ and $s=4$ to see both are worse.\nIf that takes more than a minute, the exp/log hop is not fluent yet.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-chernoff",
+      "title": "Playground: Chernoff dial",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Turn the dial</span>\nEdit $t$ and a grid of $s$ values. Print $g(s)=-t s + s^2/2$ and highlight the best grid point versus the closed-form $s^*=t$.\n</div>\n<pre class=\"playground\">\nimport math\n\nt = 2.0\nsigma2 = 1.0\ns_star = t / sigma2\ng = lambda s: -t * s + (s ** 2) * sigma2 / 2\nprint(\"s*\", s_star, \"g*\", g(s_star), \"bound\", math.exp(g(s_star)))\nfor s in [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]:\n    print(f\"s={s:.1f} g={g(s):.4f} bound={math.exp(g(s)):.4f}\")\n</pre>\n<div class=\"box intuition\"><span class=\"label\">What you should see</span>\nThe grid minimum sits at $s=2$ when $t=2$. Change $t$ to $3$ and watch $s^*$ move.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nFor $t=1$, confirm $s^*=1$ and bound $e^{-1/2}\\approx 0.606$.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">What the Chernoff playground tests</span>\nCompare a grid of legal $s$ values against closed-form $s^*=t/\\sigma^2$ for quadratic $\\psi$.\n<em>Why:</em> homework often picks a convenient $s$ rather than the optimum — seeing the gap trains the dial.\nChange $t$ and watch both $s^*$ and the best grid bound move together.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        }
+      ]
+    },
+    {
+      "id": "hw-sample-calc",
+      "title": "HW sample & practice",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Sample from HW1 / course use</span>\nWhen a proof writes $\\sum_n \\mathbb{P}(|\\bar X_n-\\mu|\\ge\\varepsilon)\\le\\sum_n 2e^{-2n\\varepsilon^2}&lt;\\infty$, the hidden calculus is: geometric ratio $e^{-2\\varepsilon^2}&lt;1$. Name that ratio on your scrap paper.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nDoes $\\sum_n n\\,e^{-2n\\varepsilon^2}$ converge for fixed $\\varepsilon&gt;0$? Yes — exponential decay dominates $n$. What if $\\varepsilon_n=1/\\sqrt{n}$? The exponent is constant and the series diverges like $\\sum n$.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Pointer</span>\nFull BC upgrades appear in module 05; Hoeffding inversion in 06; GC grid in 08.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Using ratio test wrong?</span>\nFor $a_{n+1}/a_n\\to L$, need $L&lt;1$ for convergence. If $L=1$, ratio test is silent (harmonic case).\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Name the ratio on scrap paper</span>\nBefore citing BC I on a Hoeffding series, write $r=e^{-2\\varepsilon^2}$ and $|r|<1$ explicitly.\nFor poly×exp, treat “exp dominates $n^k$” as a lemma from this module — not a vibe.\nIf $\\varepsilon$ depends on $n$, refuse the fixed-$\\varepsilon$ geometric argument without rechecking the exponent.\n\nIf $\\varepsilon_n=1/\\sqrt{n}$, then $2n\\varepsilon_n^2=2$, so $e^{-2n\\varepsilon_n^2}=e^{-2}$ constant — $\\sum_n n e^{-2}$ diverges violently.\nFixed $\\varepsilon=0.1$ keeps the exponent linear in $n$ and the series geometric.\nGC proofs carefully choose grids so the effective $\\varepsilon$ and grid size still leave a summable series.\n\nHomework writeups that say “the series converges by standard arguments” lose points when the grader wants the ratio named.\nI practice saying the ratio out loud before I cite the lemma so the citation is earned.\nThe dangerous case is when accuracy shrinks with sample size; then the exponent may stop growing and the series test flips from converge to diverge.\nThat trap shows up in uniform laws where you refine a grid while also demanding smaller error.\nModule eight will need exactly this sensitivity, so I treat the practice prompt as rehearsal rather than trivia.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-calc",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nSeries remainders ↔ BC I fuel; exp beats poly; Chernoff is minimize $g(s)=-st+\\psi(s)$ using $\\exp$/$\\log$ derivatives.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\n3Blue1Brown calculus intuition · course Part 1 · Boucheron–Lugosi–Massart Chernoff framing · MIT 18.657 hub · next: 02 linear algebra for $c_i$.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After the quiz, re-derive s*</span>\nIf I miss $s^*=t/\\sigma^2$, I redo the numeric dial slide cold.\nThe series questions are BC readiness checks — module 05 assumes this fluency.\nNext (02) swaps calculus for coordinate Lipschitz constants; keep the “why optimize” voice.\n\nMarkov on $e^{sZ}$ gives a family of bounds; calculus picks the best $s$ in that family; series tails turn exponential probabilities into BC I fuel.\nIf any of those three clauses is foggy, jump to the matching hop slide before module 05.\nModule 02 will not use Chernoff dials — it uses $c_i$ — so finish the dial now.\n\nAfter missing a quiz item I refuse to move on until I can re-derive the critical point for a quadratic log-moment bound without notes.\nSeries questions are really asking whether I am ready for almost-sure upgrades in the convergence module.\nThe Chernoff dial is ordinary one-variable calculus wearing probability clothing; if that sentence feels false, I revisit the exp and log derivative hop.\nNext module switches topics entirely toward coordinate Lipschitz constants, so leftover confusion here will not be repaired later.\nI also reread the history aside about optional Legendre language so I am not intimidated by a name I can safely unpack as “optimize the exponent.”\n</div>\n",
+      "refs": [
+        {
+          "type": "video",
+          "id": "3b1b-essence-calc",
+          "label": "3Blue1Brown calculus"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "mit-18657-hub",
+          "label": "MIT 18.657 OCW",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "For c>0, ∑ e^{−cn} converges because it is geometric with ratio…",
+          "choices": [
+            "e^{c}",
+            "e^{−c} < 1",
+            "1/c",
+            "c"
+          ],
+          "answer": "e^{−c} < 1",
+          "why": "Each term multiplies by e^{−c}; |r|<1 ⇒ geometric converges."
+        },
+        {
+          "q": "If ψ(s)=s²σ²/2, the critical s* for g(s)=−st+ψ(s) is?",
+          "choices": [
+            "tσ²",
+            "t/σ²",
+            "σ²/t",
+            "2t"
+          ],
+          "answer": "t/σ²",
+          "why": "g'(s)=−t+sσ²=0 ⇒ s*=t/σ²."
+        },
+        {
+          "q": "Why can ∑ n e^{−2nε²} still converge for fixed ε>0?",
+          "choices": [
+            "Because n grows faster than any exponential",
+            "Because exponential decay dominates polynomial growth",
+            "Because the terms are negative",
+            "Because BC II requires it"
+          ],
+          "answer": "Because exponential decay dominates polynomial growth",
+          "why": "n^k e^{−cn}→0 and is summable for any fixed k,c>0."
+        },
+        {
+          "q": "Chernoff uses any s>0; optimizing s primarily…",
+          "choices": [
+            "Makes an invalid bound valid",
+            "Finds the tightest bound in that exponential family",
+            "Removes the need for independence",
+            "Replaces Markov’s inequality"
+          ],
+          "answer": "Finds the tightest bound in that exponential family",
+          "why": "Every s gives a valid Markov-on-exp bound; inf_s is the best among them."
         }
       ]
     }

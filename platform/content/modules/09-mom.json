@@ -4,47 +4,314 @@
   "order": 9,
   "slides": [
     {
-      "id": "mom-idea",
-      "title": "Why median of means",
-      "html": "\n<p>Heavy tails break sub-Gaussian concentration for the plain mean.\nSplit into $k$ blocks, average inside, take median across blocks.</p>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"mom-blocks\" width=\"640\" height=\"220\"></canvas>\n<figcaption>Red blocks are outliers; the median still sits among the blue majority.</figcaption>\n</figure>\n",
+      "id": "ask-mom",
+      "title": "What is median-of-means asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nEstimate a mean $\\mu=\\mathbb{E}X$ from i.i.d. samples when only a variance $\\sigma^2&lt;\\infty$ is assumed — not boundedness, not sub-Gaussian tails.\nThe vanilla empirical mean can be ruined by a single huge outlier. <strong>Median of means (MoM)</strong> splits the sample into blocks, averages within blocks, then takes a median of those block means — robust and still nearly sub-Gaussian rates.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> MoM estimator; sub-Gaussian-style rates under finite variance.<br/>\n<strong>Hop 1:</strong> split into $k$ blocks; block means $Z_j$; median $M(Z_1,\\dots,Z_k)$; Chebyshev on a block + binomial/Hoeffding on majority.<br/>\n<strong>Hop 2:</strong> why the mean fails under heavy tails/outliers; choose $k\\sim\\log(1/\\delta)$, $m=n/k$; the $1/4$ bad-block threshold.\nYou need Chebyshev (module 06) because blocks are not assumed bounded — only finite variance.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>block mean</dfn> is the average of $m$ samples inside one partition block.\nThe <dfn>median</dfn> of numbers $z_1,\\dots,z_k$ is a middle value after sorting (for odd $k$, the central one).\n</div>\n",
       "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
         {
           "id": "lerasle-mom",
           "label": "Lerasle MoM notes"
         },
         {
           "id": "najafi-part1",
-          "label": "Ch. 3–4 toolkit"
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "mom-proof",
-      "title": "Proof sketch used in HW1",
-      "html": "\n<ol>\n<li>Chebyshev on blocks ⇒ $\\mathbb{P}(\\mathrm{bad})\\le 1/4$</li>\n<li>Median bad ⇒ majority of blocks bad</li>\n<li>Hoeffding on Bernoulli bad-bits ⇒ $e^{-k/8}$</li>\n<li>Choose $k\\asymp\\log(1/\\delta)$, spend rest on block size $m$</li>\n</ol>\n<p>Rate: $O\\big(\\sigma\\sqrt{\\log(1/\\delta)/N}\\big)$ with only finite variance.</p>\n",
+      "id": "history-apps-mom",
+      "title": "History & applications",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where MoM came from</span>\nMedian-of-means estimators appear in robust statistics and were popularized in high-dimensional probability / learning theory by work surveyed in Lugosi &amp; Mendelson\n“Mean estimation and regression under i.i.d. sampling” (arXiv:1906.04280), with earlier multivariate tournament versions (2017).\nCourse-adjacent: Lerasle’s robust learning notes (local PDF).\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nCourse HW1 Problem 2; robust mean estimation; building blocks for robust ERM.\nOutside: heavy-tailed bandits, secure aggregation heuristics, any pipeline where a few corrupted samples must not dominate.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Vs trimming</span>\nTrimmed means also fight outliers; MoM’s analysis is especially clean with Chebyshev + majority vote and gives explicit $\\delta$-dependence through $k$.\n</div>\n<div class=\"box example\"><span class=\"label\">Course anchor</span>\nHW1 Problem 2 is the first place I must cite the $1/4$ bad-block bound and the $k\\sim\\log(1/\\delta)$ choice with a straight face — not as folklore pulled from a slide title.\n</div>\n",
       "refs": [
         {
-          "id": "lerasle-mom",
-          "label": "Lerasle"
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
         },
         {
-          "id": "concentration-intro",
-          "label": "Hoeffding"
-        }
-      ]
-    },
-    {
-      "id": "mom-parameters",
-      "title": "Choosing $k$ and $m$",
-      "html": "\n<p>Budget $N=km$ samples. Want median failure $\\le\\delta$.</p>\n<ol>\n<li>From Hoeffding on bad-bits: need $k\\gtrsim 8\\log(1/\\delta)$ (or $k\\ge 8\\log(1/\\delta)$ style).</li>\n<li>Spend remaining $m=N/k$ to drive Chebyshev width $\\sigma/\\sqrt{m}$ down.</li>\n<li>Final deviation: $O\\big(\\sigma\\sqrt{\\log(1/\\delta)/N}\\big)$ — same rate shape as sub-Gaussian means, with only variance.</li>\n</ol>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"mom-blocks\" width=\"640\" height=\"200\"></canvas>\n<figcaption>Keep $k$ just large enough for $\\delta$; give the rest to $m$.</figcaption>\n</figure>\n",
-      "refs": [
+          "id": "lugosi-mendelson-2017",
+          "label": "Lugosi–Mendelson 2017",
+          "url": "https://arxiv.org/abs/1702.00482"
+        },
         {
           "id": "lerasle-mom",
-          "label": "Lerasle MoM"
+          "label": "Lerasle MoM notes"
         },
         {
           "id": "hw1-theory-guide",
-          "label": "HW1 MoM solutions"
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hop2-mean-fails",
+      "title": "Hop 2: why the mean alone fails",
+      "html": "\n<div class=\"box example\"><span class=\"label\">Outlier cartoon</span>\nNine samples near $0$, one sample equal to $10^6$. Empirical mean $\\approx 10^5$, useless for estimating a small true mean.\nA median of block means can isolate the catastrophic sample inside one block and outvote it.\n</div>\n<div class=\"box think\"><span class=\"label\">Heavy tails without literal outliers</span>\nEven without adversarial corruption, infinite higher moments make sub-Gaussian concentration of $\\bar X$ false.\nFinite variance still allows Chebyshev on averages of size $m$, which is enough for MoM.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Bounded data?</span>\nIf $X_i\\in[a,b]$, Hoeffding already gives sub-Gaussian tails for $\\bar X$ — MoM is optional. MoM shines when boundedness is unrealistic.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Need this hop</span>\nOtherwise MoM looks like pointless complication. The point is robustness + correct $\\delta$-dependence under weak moment assumptions.\n</div>\n<div class=\"box corner\"><span class=\"label\">One spike vs many small</span>\nA single $10^6$ outlier is dramatic, but Pareto-like tails can ruin $\\bar X$ without any obvious spike — the variance is already telling you the mean is the wrong object to average.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-choose-k",
+      "title": "Hop 2: choosing $k\\sim\\log(1/\\delta)$ and $m=n/k$",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: block parameters</span>\nSplit $n$ samples into $k$ disjoint blocks of length $m=\\lfloor n/k\\rfloor$ (ignore leftovers or fold them).\nEach block mean $Z_j$ has variance $\\sigma^2/m$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Role split</span>\n<strong>$m$ large</strong> ⇒ each $Z_j$ close to $\\mu$ in Chebyshev scale $\\sigma/\\sqrt{m}$.<br/>\n<strong>$k$ large</strong> ⇒ median concentrates by majority: probability many blocks are simultaneously bad decays as $e^{-\\Theta(k)}$.\nSet $k\\asymp\\log(1/\\delta)$ to hit failure probability $\\delta$; then $m\\approx n/k$ yields deviation $\\asymp\\sigma\\sqrt{k/n}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Numbers</span>\n$n=1000$, $\\delta=e^{-10}\\approx 4.5\\cdot 10^{-5}$. Take $k=80\\approx 8\\cdot 10$, $m=12$.\nDeviation scale $\\sigma\\sqrt{4/m}$ (survey constant) vs $\\sigma/\\sqrt{n}$ for the mean — pay a $\\sqrt{k}$ factor to buy exponential $\\delta$ tails without boundedness.\n</div>\n<div class=\"box whatif\"><span class=\"label\">$k=n$, $m=1$?</span>\nMedian of the raw samples estimates a median, not the mean, unless the distribution is symmetric. Keep $m$ large enough that block means are about $\\mu$.\n</div>\n<div class=\"box think\"><span class=\"label\">Orient the knob turning</span>\nWhen homework asks for confidence $\\delta$, I solve for $k$ first from the exponential tail, then read $m=n/k$, then translate back to a deviation radius. Reversing that order is how I accidentally report a tight $\\delta$ with a huge $\\varepsilon$.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-quarter",
+      "title": "Hop 2: the 1/4 bad-block threshold",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Why 1/4?</span>\nChebyshev: $\\mathbb{P}(|Z_j-\\mu|\\ge 2\\sigma/\\sqrt{m})\\le \\mathrm{Var}(Z_j)/(4\\sigma^2/m)=(\\sigma^2/m)/(4\\sigma^2/m)=1/4$.\nSo each block is “bad” with probability at most $1/4$ at that threshold. A block is <strong>good</strong> if $|Z_j-\\mu|&lt;2\\sigma/\\sqrt{m}$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Median needs a majority of goods</span>\nIf strictly more than half the blocks are good, the median of the $Z_j$ must lie in the good interval (any median is between the lower and upper halves).\nActually: if at least half are inside an interval, the median is inside that interval. With bad-prob $\\le 1/4$, expected bad fraction $1/4$; concentration of the binomial keeps bad count $\\le k/2$ with probability $1-e^{-\\Theta(k)}$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Threshold $t=\\sigma/\\sqrt{m}$?</span>\nChebyshev would only give bad-prob $\\le 1$, useless. The factor 2 is the cheapest clean number that yields $\\le 1/4$.\n</div>\n<div class=\"box example\"><span class=\"label\">Count good blocks by hand</span>\nWith $k=7$ blocks and threshold $t$, if at most two blocks land outside $[\\mu-t,\\mu+t]$, at least five are inside — strictly more than half, so the median of the seven $Z_j$ must sit in the good interval.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-split-blocks",
+      "title": "Hop 1: split sample into $k$ blocks",
+      "html": "\n<div class=\"box step\"><span class=\"label\">Procedure</span>\n<ol>\n<li>Permute / partition $\\{1,\\dots,n\\}$ into $k$ blocks $B_1,\\dots,B_k$ of size $m$.</li>\n<li>Compute $Z_j=\\frac{1}{m}\\sum_{i\\in B_j} X_i$.</li>\n<li>Return $\\hat\\mu_{\\mathrm{MoM}=\\mathrm{median}(Z_1,\\dots,Z_k)$.</li>\n</ol>\n</div>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"mom-blocks\" width=\"640\" height=\"260\"></canvas>\n<figcaption>Block means: red blocks are outliers; the median can ignore a minority of bad blocks.</figcaption>\n</figure>\n<div class=\"box example\"><span class=\"label\">Toy partition</span>\n$n=12$, $k=3$, $m=4$. Blocks averages $0.1$, $0.0$, $5.0$ (third block hit by outlier). Median $=0.1$, near the truth; grand mean $\\approx 1.7$.\n</div>\n<div class=\"box think\"><span class=\"label\">Orient: what MoM is buying</span>\nI still only have $n$ numbers, but I refuse to let one corrupted chunk move the whole estimate.\nBlock means localize damage; the median acts like a majority vote among those local summaries.\n</div>\n<div class=\"box step\"><span class=\"label\">Why permute or shuffle indices</span>\nIf I always put the freshest outliers in block one, an adversarial data order could poison a fixed block. Random split makes each index equally likely to land in any block, matching the i.i.d. story in the proof sketch.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Budget between $k$ and $m$</span>\nWith $n\\approx km$, larger $k$ means more votes but noisier block means (smaller $m$). Larger $m$ sharpens each $Z_j$ but leaves fewer blocks to outvote a minority of disasters.\nThe canvas plot is where I sanity-check that tradeoff before touching Chernoff on bad-block counts.\n</div>\n<div class=\"box whatif\"><span class=\"label\">$n$ not divisible by $k$?</span>\nDrop a few points or pad the last block with a smaller $m$. Proofs often assume $n=km$ for cleanliness; implementations round and absorb the slack into constants.\nIf the stray tail is huge, that is exactly the pathology MoM is meant to survive inside one block, not across the whole sample.\n</div>\n<div class=\"box corner\"><span class=\"label\">Median of block means vs trimmed mean</span>\nTrimmed means delete extreme points outright. MoM only deletes <em>whole-block</em> catastrophes via the median gate — a different robustness grammar, tuned to heavy-tailed variance rather than Huber loss.\n</div>\n",
+      "refs": [
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        },
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "hop1-chebyshev-binom",
+      "title": "Hop 1: Chebyshev on blocks + majority",
+      "html": "\n<div class=\"box step\"><span class=\"label\">Proof sketch (Lugosi–Mendelson Thm 2 style)</span>\nLet $t=2\\sigma/\\sqrt{m}$. Each block is bad with $p\\le 1/4$ independently (disjoint i.i.d. blocks).\nLet $N_{\\mathrm{bad}=\\sum_{j=1}^k \\mathbf{1}_{\\mathrm{block}\\,j\\,\\mathrm{bad}$. Then $\\mathbb{E}N_{\\mathrm{bad}\\le k/4$.\nBy Hoeffding/Chernoff on these indicators,\n$\\mathbb{P}(N_{\\mathrm{bad}\\ge k/2)\\le e^{-k/8}$ (constants as in the survey).\nOn the complement, median is within $t$ of $\\mu$.\n</div>\n<div class=\"box result\"><span class=\"label\">Rate</span>\nWith $m=\\lfloor n/k\\rfloor$ and suitable $k$, \n$\\mathbb{P}\\big(|\\hat\\mu_{\\mathrm{MoM}-\\mu| &gt; \\sigma\\sqrt{4/m}\\big)\\le e^{-k/8}$\n(as quoted in research pack from Lugosi–Mendelson).\n</div>\n<div class=\"box intuition\"><span class=\"label\">*Why* median not mean of $Z_j$</span>\nMean of block means $=$ grand mean — no robustness. Median discards minority extremes.\n</div>\n<div class=\"box think\"><span class=\"label\">Orient the two-layer randomness</span>\nLayer one: each block mean fluctuates around $\\mu$ via Chebyshev. Layer two: count how many blocks are simultaneously far — that count is a binomial/Hoeffding problem on $k$ independent votes.\nOnly when layer two says a majority is good do I trust the median of the $Z_j$.\n</div>\n<div class=\"box example\"><span class=\"label\">Align symbols with HW</span>\nIf I write $N_{\\mathrm{bad}\\ge k/2$, I must immediately translate that to failure probability $e^{-k/8}$ and match $\\delta$. Stopping at the Chebyshev line leaves the median step unjustified.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Blocks not i.i.d.?</span>\nThe clean proof assumes disjoint i.i.d. blocks after permutation. Time-series dependence can correlate bad blocks and break the binomial tail — MoM is not a magic wand on dependent data without extra structure.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop0-mom-estimator",
+      "title": "Hop 0: MoM estimator & sub-Gaussian claim",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: MoM estimator</span>\nThe <strong>median-of-means estimator</strong> is the median of $k$ disjoint block empirical means.\n</div>\n<div class=\"box think\"><span class=\"label\">Sub-Gaussian under finite variance</span>\nClassical sub-Gaussian concentration of $\\bar X$ needs Orlicz norms / boundedness.\nMoM achieves\n$\\mathbb{P}(|\\hat\\mu-\\mu|\\ge c\\sigma\\sqrt{\\log(1/\\delta)/n})\\le\\delta$\nby setting $k\\asymp\\log(1/\\delta)$ — same $\\delta$ dependence as sub-Gaussian means, assuming only $\\sigma^2&lt;\\infty$.\n</div>\n<div class=\"box example\"><span class=\"label\">Match parameters</span>\nWant $\\delta=e^{-k/8}$ ⇒ $k=8\\log(1/\\delta)$. Then $m=n/k$ and deviation $2\\sigma/\\sqrt{m}=2\\sigma\\sqrt{k/n}=O\\big(\\sigma\\sqrt{\\log(1/\\delta)/n}\\big)$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Infinite variance?</span>\nChebyshev step fails. Need weaker estimators (medians of the samples, truncated means with different analyses) under only fractional moments.\n</div>\n<div class=\"box step\"><span class=\"label\">Box the claim before using it</span>\nSub-Gaussian-style means $\\mathbb{P}(|\\hat\\mu-\\mu|\\ge \\text{radius})\\le\\delta$ usually need bounded Orlicz norms. MoM’s radius picks up $\\sqrt{\\log(1/\\delta)/n}$ while only assuming $\\sigma^2&lt;\\infty$ — that mismatch is exactly what this estimator is selling.\n</div>\n<div class=\"box corner\"><span class=\"label\">Compare to Hoeffding on $\\bar X$</span>\nIf data were in $[a,b]$, I would not bother with blocks — Hoeffding already delivers exponential $\\delta$ at the empirical mean. MoM is the finite-variance story when boundedness is off the table.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-worked-mom",
+      "title": "Worked numerical: Chebyshev 1/4 + majority",
+      "html": "\n<div class=\"box example\"><span class=\"label\">End-to-end arithmetic</span>\n$\\sigma=1$, $m=16$, threshold $t=2/\\sqrt{16}=0.5$. Each block bad-prob $\\le 1/4$.\nTake $k=32$. Expected bad blocks $\\le 8$. Probability $\\ge 16$ bad:\nuse Hoeffding on Bernoullis with mean $\\le 1/4$:\n$\\mathbb{P}(\\bar B\\ge 1/2)\\le \\exp(-2k(1/2-1/4)^2)=\\exp(-2\\cdot 32\\cdot 1/16)=\\exp(-4)\\approx 0.018$.\n(Survey’s $e^{-k/8}=e^{-4}$ matches this scale.)\nDeviation guarantee: $|\\mathrm{median}-\\mu|\\le 0.5$ except with probability $\\approx 0.018$.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nRecompute $t$ for $m=100$. How does the failure exponent change if $k$ doubles?\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why the mean can “look better” at mild delta</span>\nIn the n=512, t=0.5 comparison, Chebyshev on the grand mean gave a smaller numerical upper bound than MoM’s Hoeffding-on-blocks bound. That does not kill MoM: Chebyshev’s delta scales only like 1/(n t^2), so demanding delta=1e-12 forces enormous n, whereas MoM grows k like log(1/delta) and keeps the same deviation scale.\nI read the worked numbers as a reminder to compare apples to apples — fix the target (epsilon, delta) pair, then ask which method needs fewer samples under only finite variance.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if I take k too large?</span>\nThen m=n/k shrinks and each block mean becomes noisy; the radius 2 sigma/sqrt(m) blows up even though the majority vote is extremely reliable.\nMoM is a budget split between accuracy per block and confidence across blocks. The worked example’s (k=32,m=16) is one balanced point; sliding k without resizing n is how people accidentally “prove” MoM is inaccurate.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-mom",
+      "title": "Playground: mean vs MoM with an outlier",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient: one spike versus block median</span>\nThe playground plants a single value 100 inside otherwise N(0,1) draws, then compares the grand mean to the median of k block means.\nWatch which block absorbs the spike: that block mean jumps, but as long as fewer than half the blocks are poisoned the median stays near zero — exactly the majority-vote geometry from the proof sketch.\nTry moving the outlier index, changing k (hence m), or adding a second spike in a different block. Two corrupted blocks with k=10 still leave a blue majority; five corrupted blocks can flip the median. That breakdown experiment makes the 1/4-bad / 1/2-median thresholds feel less abstract than the algebra alone.\n</div>\n<pre class=\"playground\">\nimport random, statistics\n\nrandom.seed(1)\nn, k = 60, 10\nm = n // k\ndata = [random.gauss(0, 1) for _ in range(n)]\ndata[0] = 100.0  # single outlier\n\nmean_est = sum(data) / n\nblocks = [sum(data[j*m:(j+1)*m]) / m for j in range(k)]\nmom_est = statistics.median(blocks)\n\nprint(f\"true mean ≈ 0 (before outlier)\")\nprint(f\"empirical mean = {mean_est:.3f}\")\nprint(\"block means =\", [round(z, 3) for z in blocks])\nprint(f\"MoM median = {mom_est:.3f}\")\n</pre>\n<div class=\"box intuition\"><span class=\"label\">Expected behavior</span>\nMean jumps toward the outlier; MoM stays near 0 if the outlier sits in one block.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        }
+      ]
+    },
+    {
+      "id": "diagram-majority",
+      "title": "Diagram: good vs bad blocks → median",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Visual majority vote</span>\nThink of each block voting “near $\\mu$” or “far.” Median is a majority vote in one dimension.\n</div>\n<svg viewBox=\"0 0 460 170\" width=\"100%\" height=\"170\" role=\"img\" aria-label=\"MoM number line\">\n  <line x1=\"30\" y1=\"80\" x2=\"430\" y2=\"80\" stroke=\"#333\"/>\n  <circle cx=\"120\" cy=\"80\" r=\"8\" fill=\"#1a3a5c\"/>\n  <circle cx=\"150\" cy=\"80\" r=\"8\" fill=\"#1a3a5c\"/>\n  <circle cx=\"180\" cy=\"80\" r=\"8\" fill=\"#1a3a5c\"/>\n  <circle cx=\"210\" cy=\"80\" r=\"8\" fill=\"#1a3a5c\"/>\n  <circle cx=\"240\" cy=\"80\" r=\"8\" fill=\"#1a3a5c\"/>\n  <circle cx=\"360\" cy=\"80\" r=\"8\" fill=\"#6b1d1d\"/>\n  <circle cx=\"390\" cy=\"80\" r=\"8\" fill=\"#6b1d1d\"/>\n  <text x=\"100\" y=\"50\" font-size=\"12\" fill=\"#1a3a5c\">good Z_j near μ</text>\n  <text x=\"330\" y=\"50\" font-size=\"12\" fill=\"#6b1d1d\">bad</text>\n  <text x=\"160\" y=\"130\" font-size=\"12\">median sits among the blue majority</text>\n  <polygon points=\"210,100 200,115 220,115\" fill=\"#111\"/>\n</svg>\n<div class=\"box whatif\"><span class=\"label\">Half the blocks corrupted?</span>\nIf an adversary controls $\\ge k/2$ blocks, the median can be forced arbitrarily far. Breakdown point is essentially 50% of blocks (hence $&lt;25\\%$ samples if corruption is concentrated, depending on packing).\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        }
+      ]
+    },
+    {
+      "id": "proof-sourced-mom",
+      "title": "Proof pointer: Lugosi–Mendelson survey",
+      "html": "\n<div class=\"box step\"><span class=\"label\">Local summary of Thm 2</span>\nAssume $\\mathbb{E}X=\\mu$, $\\mathrm{Var}(X)\\le\\sigma^2$. Form $k$ block means of size $m$.\nChebyshev ⇒ each $|Z_j-\\mu|\\ge 2\\sigma/\\sqrt{m}$ with prob $\\le 1/4$.\nBinomial / Hoeffding tail on the number of bad blocks ⇒ median deviation bound with probability $e^{-k/8}$.\nCite: arXiv:1906.04280; also Lerasle notes for course flavor; HW1 Problem 2 for exercises.\n</div>\n<div class=\"box further\"><span class=\"label\">Multivariate</span>\nLugosi–Mendelson 2017 tournament / geometric medians extend beyond 1-D medians — out of scope for the 1-D MoM core here.\n</div>\n<div class=\"box practice\"><span class=\"label\">HW1-style</span>\nProve the $1/4$ claim carefully from Chebyshev with $t=2\\sigma/\\sqrt{m}$. Then argue why median of mostly-good scalars is good.\n</div>\n<div class=\"box intuition\"><span class=\"label\">How I cite without black boxes</span>\nI quote arXiv:1906.04280 for the block–median architecture, then reproduce the Chebyshev-to-$1/4$ and majority steps locally so a reader never has to trust a theorem name they did not check.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Constants differ by paper?</span>\nSurvey statements hide absolute constants inside $e^{-\\Theta(k)}$; course homework fixes a convenient $e^{-k/8}$ exponent. I track which version I am using before comparing numeric failure rates.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "lugosi-mendelson-2017",
+          "label": "Lugosi–Mendelson 2017",
+          "url": "https://arxiv.org/abs/1702.00482"
+        },
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        }
+      ]
+    },
+    {
+      "id": "cauchy-corner",
+      "title": "Corner: Cauchy vs finite variance",
+      "html": "\n<div class=\"box whatif\"><span class=\"label\">Cauchy noise?</span>\nStandard Cauchy has no mean (and infinite variance). MoM’s theorem simply does not apply — there is no $\\mu=\\mathbb{E}X$ to estimate.\nIf you still run MoM on Cauchy samples, block “means” are unstable; the median of samples (not MoM) estimates the Cauchy location parameter.\n</div>\n<div class=\"box example\"><span class=\"label\">Finite-variance heavy tail</span>\nStudent-$t$ with $\\nu=3$ has finite mean and variance but heavy tails — empirical mean has ugly finite-sample behavior; MoM is designed for this regime.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Assumptions are not optional</span>\nAlways check: does $\\mathbb{E}X$ exist? Is $\\sigma^2&lt;\\infty$? MoM answers a precise question under those hypotheses.\n</div>\n<div class=\"box step\"><span class=\"label\">What still works on Cauchy</span>\nThe sample median estimates the symmetric location even when $\\mathbb{E}X$ diverges — but that is a different estimand. I do not call it MoM unless block means target a mean that actually exists.\n</div>\n<div class=\"box corner\"><span class=\"label\">Simulate before debating</span>\nDrawing Cauchy samples and running the block-median code from the playground shows medians wobbling while block means drift — a quick sanity check that hypothesis checking is not pedantry.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-mom",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nMoM = block means + median. Chebyshev gives $\\le 1/4$ bad blocks at radius $2\\sigma/\\sqrt{m}$; majority concentration gives $e^{-\\Theta(k)}$ failure probability; choose $k\\sim\\log(1/\\delta)$ for sub-Gaussian $\\delta$-dependence under only finite variance.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nLugosi–Mendelson survey · Lerasle notes · HW1 Problem 2 · bridge module 10 for HW apps · Part 2 for uniform complexities.\n</div>\n<div class=\"box practice\"><span class=\"label\">Cold recall checklist</span>\nWrite Chebyshev with t=2 sigma/sqrt(m) and simplify to 1/4 without peeking. Argue in one paragraph why a median of scalars stays inside an interval that contains more than half the points.\nThen set k so that e^{-Theta(k)} matches a target delta, and express the resulting deviation in terms of sigma, n, and delta. If the 1/4 or the median geometry wobbles, redo the hop-2 slides before the quiz choices.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Story I want intact</span>\nEmpirical means are fragile under heavy tails and outliers; MoM repairs them by isolating damage inside blocks and outvoting bad blocks.\nThe price is a sqrt(log(1/delta)) factor in the deviation, which is exactly the sub-Gaussian confidence dependence people wish they had under only two moments. Cauchy is the corner case that warns you: no mean, no theorem.\n</div>\n<div class=\"box example\"><span class=\"label\">One numeric anchor</span>\nRemember m=16, t=0.5, k=32 → failure about e^{-4}. Doubling k at fixed m halves the failure probability on the exponential scale (constants depending on the Chernoff form) but needs twice the samples if m stays put. That single anchor keeps the algebra from floating away on the quiz.\n</div>\n",
+      "refs": [
+        {
+          "id": "lugosi-mendelson-mom",
+          "label": "Lugosi–Mendelson MoM survey",
+          "url": "https://arxiv.org/abs/1906.04280"
+        },
+        {
+          "id": "lerasle-mom",
+          "label": "Lerasle MoM notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "At threshold t=2σ/√m, Chebyshev bounds the bad-block probability by?",
+          "choices": [
+            "1",
+            "1/2",
+            "1/4",
+            "e^{−m}"
+          ],
+          "answer": "1/4",
+          "why": "Var(Z)=σ²/m so P(|Z−μ|≥2σ/√m)≤ (σ²/m)/(4σ²/m)=1/4."
+        },
+        {
+          "q": "To achieve failure probability ≈δ, MoM typically takes k of order?",
+          "choices": [
+            "n",
+            "1/ε",
+            "log(1/δ)",
+            "σ²"
+          ],
+          "answer": "log(1/δ)",
+          "why": "Binomial/Hoeffding tails on bad blocks are e^{−Θ(k)}; set equal to δ."
+        },
+        {
+          "q": "Why not average the block means?",
+          "choices": [
+            "Too slow to compute",
+            "Average of block means equals the grand mean (no robustness)",
+            "Median is unbiased only then",
+            "Chebyshev forbids it"
+          ],
+          "answer": "Average of block means equals the grand mean (no robustness)",
+          "why": "MoM’s robustness comes from the median step."
+        },
+        {
+          "q": "MoM’s finite-variance guarantee fails for standard Cauchy because:",
+          "choices": [
+            "Cauchy is bounded",
+            "Mean/variance assumptions fail",
+            "k must be even",
+            "Blocks must overlap"
+          ],
+          "answer": "Mean/variance assumptions fail",
+          "why": "Cauchy has no expectation (hence no variance); the theorem’s hypothesis is missing."
         }
       ]
     }

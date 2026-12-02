@@ -4,59 +4,298 @@
   "order": 7,
   "slides": [
     {
-      "id": "risk-erm",
-      "title": "Risk, empirical risk, ERM",
-      "html": "\n<p>True risk $R(h)=\\mathbb{E}_{Z\\sim P}[\\ell(Z,h)]$.\nEmpirical risk $\\widehat R_n(h)=\\frac1n\\sum_i\\ell(Z_i,h)$.\nERM: $\\hat h=\\arg\\min_{h\\in\\mathcal{H}}\\widehat R_n(h)$.</p>\n<div class=\"box thm\"><span class=\"label\">Catch</span>\n$\\hat h$ depends on the sample, so you cannot plug it into a pointwise Hoeffding bound blindly.\n</div>\n",
+      "id": "ask-learning",
+      "title": "What are risk, ERM, and uniform convergence asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nSupervised learning: pick a predictor $h$ from a class $\\mathcal{H}$ so that future loss is small.\nThe invisible target is the <strong>true risk</strong> $R(h)=\\mathbb{E}[\\ell(h(X),Y)]$.\nWe only see a sample, so we minimize the <strong>empirical risk</strong> $R_n(h)$ — that recipe is\n<strong>ERM</strong>. The theoretical question is: when is $R(\\hat h)$ close to $\\inf_{h\\in\\mathcal{H} R(h)$?\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> risk, empirical risk, ERM; pointwise vs simultaneous vs uniform deviation; finite $|\\mathcal{H}|$ bound with $\\log|\\mathcal{H}|$.<br/>\n<strong>Hop 1:</strong> $R(h)=\\mathbb{E}\\ell$; $R_n$; $\\hat h\\in\\arg\\min R_n$; $\\sup_h |R-R_n|$.<br/>\n<strong>Hop 2:</strong> i.i.d. samples; Hoeffding + union bound; the infinite fair-coin class where pointwise OK but uniform fails.\nYou need hop 2 because “ERM works” is not automatic — it needs a uniform deviation control.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\n<dfn>Loss</dfn> $\\ell$ scores a prediction against a label.\n<dfn>Hypothesis class</dfn> $\\mathcal{H}$ is the set of allowed predictors.\nWe define each term carefully on the next slides.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this module sits after concentration</span>\nModule 06 gave tails for averages. Learning needs tails for a whole class of averages — one per hypothesis — and then a comparison between the empirical minimizer and the true minimizer.\nWithout that, “training loss went down” is only a statement about $R_n$, not about $R$. The finite-class case is the first place the story closes completely with tools we already have.\n</div>\n",
       "refs": [
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 1 & 5"
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
         },
         {
-          "id": "shalev-uml",
-          "label": "UML Ch. 2–4"
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
         }
       ]
     },
     {
-      "id": "pointwise-uniform",
-      "title": "Pointwise, simultaneous, uniform",
-      "html": "\n<ol>\n<li>Pointwise: fix $h$, then $n\\to\\infty$.</li>\n<li>Simultaneous countable: still OK (countable union of null sets).</li>\n<li>Uniform: $\\sup_h|\\widehat R_n-R|\\to 0$ — needs union bounds / complexity.</li>\n</ol>\n<p class=\"kicker\">HW1 infinite coins: every coin converges, yet $\\sup_j$ stays large.</p>\n",
+      "id": "history-apps",
+      "title": "History & applications of ERM / PAC",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where the idea showed up</span>\nEmpirical risk minimization is the mathematical name for “fit the training loss.”\nThe PAC (Probably Approximately Correct) framework of Valiant, and the modern textbook treatment in\nShalev-Shwartz & Ben-David <cite>Understanding Machine Learning</cite>, make precise what “works with high probability for large $n$” means.\nMIT 18.657 L3 phrases the finite-dictionary theorem as\n$R(\\hat h)\\le R(\\bar h)+\\sqrt{2\\log(2M/\\delta)/n}$ style bounds.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nCourse: HW1 infinite-coins failure mode; finite $\\mathcal{H}$ sample complexity.\nOutside: any training loop that minimizes average batch loss is ERM (or a stochastic cousin); generalization theory asks when that implies small true risk.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why not stop at LLN?</span>\nLLN says for each fixed $h$, $R_n(h)\\to R(h)$. ERM picks a data-dependent $\\hat h$.\nYou must control <em>all</em> $h$ (or a rich enough net) simultaneously — otherwise the minimizer can chase noise.\n</div>\n<div class=\"box example\"><span class=\"label\">Concrete outside picture</span>\nSpam filter: $\\mathcal{H}$ is a finite set of keyword rules. ERM picks the rule with fewest mistakes on labeled emails.\nPAC-style guarantees say: if $n$ is larger than roughly $\\varepsilon^{-2}\\log(|\\mathcal{H}|/\\delta)$, the chosen rule’s future error is within $2\\varepsilon$ of the best rule in the list — not necessarily human-optimal, but best-in-class.\n</div>\n",
       "refs": [
         {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
+        {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 5"
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "union-finite",
-      "title": "Finite classes & the $\\log|\\mathcal{H}|$ price",
-      "html": "\n<p>Union bound over $|\\mathcal{H}|$ hypotheses replaces $\\delta$ by $\\delta/|\\mathcal{H}|$,\nadding $\\log|\\mathcal{H}|$ inside the sample-complexity square root.</p>\n",
+      "id": "hop2-iid",
+      "title": "Hop 2: i.i.d. samples",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: i.i.d.</span>\nRandom variables $Z_1,\\dots,Z_n$ are <strong>i.i.d.</strong> if they are independent and identically distributed — same law, no dependence between draws.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nFlip one coin $n$ times: outcomes are i.i.d. Bernoulli($p$). Average frequency $\\hat p$ concentrates around $p$ (module 06).\nIf instead the coin’s bias drifts over time, identical distribution fails and vanilla ERM analysis needs a rewrite.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why ERM proofs lean on i.i.d.</span>\nEmpirical risk is an average of i.i.d. loss values $\\ell(h(X_i),Y_i)$ for fixed $h$. Independence → Hoeffding/Chernoff products; identical distribution → each term has mean $R(h)$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dependent data?</span>\nTime series / Markov dependence break the product MGF step. There are extensions, but the basic finite-class proof in this module assumes i.i.d.\n</div>\n<div class=\"box think\"><span class=\"label\">Where i.i.d. is used in the finite-class proof</span>\nFixed $h$: the scalars $\\ell(h(X_i),Y_i)$ must be independent for the Hoeffding product, and identically distributed so each has mean $R(h)$.\nIf the training set is a single long dependent trajectory, you can sometimes revive concentration with mixing assumptions, but the clean MLT Part 1 theorem is the i.i.d. one. Notice ERM itself can still be computed on dependent data — what breaks is the certificate.\n</div><div class=\"box practice\"><span class=\"label\">Practice</span>\nName one place independence is used and one place identical distribution is used in the Hoeffding+union argument.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 5"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-true-risk",
+      "title": "Hop 1: true risk $R(h)$",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: true risk</span>\nFix a hypothesis $h$ and a loss $\\ell$. The <strong>true risk</strong> (population risk) is\n$R(h)=\\mathbb{E}_{(X,Y)\\sim \\mathcal{D}[\\ell(h(X),Y)]$ — the expected loss on a fresh draw from the data-generating distribution $\\mathcal{D}$.\n</div>\n<div class=\"box example\"><span class=\"label\">0–1 loss toy</span>\nBinary classification, $\\ell(\\hat y,y)=\\mathbf{1}_{\\hat y\\ne y}$. Then $R(h)=\\mathbb{P}(h(X)\\ne Y)$ — misclassification probability.\nIf $h$ is wrong 30% of the time on the population, $R(h)=0.3$ even if today’s training set looked perfect.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why we cannot compute $R$</span>\n$\\mathcal{D}$ is unknown. $R(h)$ is an expectation over a world we do not have in closed form — hence the need for $R_n$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Wrong loss?</span>\nIf you train with squared loss but evaluate with 0–1, the ERM for squares need not be optimal for 0–1. Risk is always tied to a chosen $\\ell$.\n</div>\n<div class=\"box think\"><span class=\"label\">Risk is not training accuracy</span>\nStudents sometimes write “risk” for $R_n$. Keep the adjectives: true/population risk vs empirical risk.\nAlso remember the expectation is over $(X,Y)$, not over a random $h$. Once $h$ is fixed (even if it was chosen from data earlier), $R(h)$ is a deterministic number — randomness of $\\hat h$ is handled by working on a high-probability event where all empirical risks are close to their means.\n</div><div class=\"box example\"><span class=\"label\">Squared loss</span>\nRegression with $\\ell(\\hat y,y)=(\\hat y-y)^2$. Then $R(h)=\\mathbb{E}[(h(X)-Y)^2]$, the familiar mean squared error. ERM on a finite dictionary of regressors is nearest-neighbor in empirical MSE.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-empirical-erm",
+      "title": "Hop 1: empirical risk & ERM",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: empirical risk</span>\nGiven i.i.d. sample $S=((X_i,Y_i))_{i=1}^n$, the <strong>empirical risk</strong> of $h$ is\n$R_n(h)=\\frac{1}{n}\\sum_{i=1}^n \\ell(h(X_i),Y_i)$.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: ERM</span>\nAn <strong>empirical risk minimizer</strong> is any $\\hat h\\in\\arg\\min_{h\\in\\mathcal{H} R_n(h)$ (assume a minimizer exists for this module).\n</div>\n<div class=\"box example\"><span class=\"label\">Two classifiers</span>\n$\\mathcal{H}=\\{h_0,h_1\\}$, losses on 4 points: $R_n(h_0)=0.25$, $R_n(h_1)=0.5$. ERM returns $h_0$.\nWhether $R(h_0)$ is actually smaller than $R(h_1)$ depends on generalization — next slides.\n</div>\n<div class=\"box step\"><span class=\"label\">Excess risk decomposition (MIT L3 style)</span>\nWrite $R(\\hat h)-R(h^\\star)=\n[R(\\hat h)-R_n(\\hat h)]+[R_n(\\hat h)-R_n(h^\\star)]+[R_n(h^\\star)-R(h^\\star)]$\nwith $h^\\star\\in\\arg\\min_{\\mathcal{H} R$. The middle bracket is $\\le 0$ by ERM.\nThe outer brackets are controlled by $\\sup_h |R-R_n|$. <em>Why:</em> $|R(\\hat h)-R_n(\\hat h)|\\le\\sup|R-R_n|$, same for $h^\\star$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Multiple minimizers?</span>\nAny ERM works for the same uniform-deviation argument; you may still prefer tie-breaks for computation.\n</div>\n<div class=\"box think\"><span class=\"label\">ERM is a method, not a guarantee</span>\nDefining $\\hat h\\in\\arg\\min R_n$ does not by itself imply anything about $R(\\hat h)$. The guarantee arrives only after uniform deviation control.\nThat is why module 07 spends as much time on $\\Delta_n$ as on the definition of ERM. Computationally, ERM may be hard for large $\\mathcal{H}$; theoretically we still study it as the reference algorithm.\n</div><div class=\"box practice\"><span class=\"label\">Practice</span>\nIn the three-term decomposition, mark which term uses ERM, which uses uniform deviation at $\\hat h$, and which uses it at $h^\\star$.\n</div>\n",
+      "refs": [
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
         },
         {
           "id": "shalev-uml",
-          "label": "UML finite classes"
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hop1-uniform",
+      "title": "Hop 1: uniform deviation $\\sup_h |R-R_n|$",
+      "html": "<div class=\"box def\"><span class=\"label\">Glossary: uniform deviation</span>\nThe random variable $\\Delta_n=\\sup_{h\\in\\mathcal{H}|R(h)-R_n(h)|$ is the <strong>uniform deviation</strong> (or uniform error) of empirical risks across the whole class $\\mathcal{H}$. It is random because $R_n$ depends on the sample $(X_i,Y_i)_{i=1}^n$; different draws give different wiggles of $R_n$, so the worst-case gap over $h$ is itself a random number.\n</div>\n<div class=\"box think\"><span class=\"label\">Why a supremum, not one $|R-R_n|$?</span>\nFor a <em>fixed</em> hypothesis $h$, the LLN already says $|R(h)-R_n(h)|\\to 0$. ERM does not pick a fixed $h$ in advance: it looks at the data and chooses $\\hat h\\in\\arg\\min_h R_n(h)$. After that data-dependent choice, the only deterministic upper bound on $|R(\\hat h)-R_n(\\hat h)|$ that works for every possible $\\hat h$ is the worst-case gap $\\Delta_n$. Controlling one pointwise error is not enough; you need a uniform guarantee so that whichever $h$ ERM lands on, its true and empirical risks are still close.\n</div>\n<div class=\"box think\"><span class=\"label\">Pointwise vs simultaneous vs uniform</span>\n<strong>Pointwise:</strong> for one fixed $h$, $R_n(h)\\to R(h)$ (LLN).<br/>\n<strong>Simultaneous (finite):</strong> for all $h$ in a finite list of size $M$, the max deviation is small — prove it with a union bound over $M$ Hoeffding events.<br/>\n<strong>Uniform (possibly infinite):</strong> $\\Delta_n\\to 0$ in probability / a.s. even when $\\mathcal{H}$ is infinite. That needs capacity structure. Two standard gauges (Part 2): <strong>VC dimension</strong> — the largest number of points a binary class can shatter (realize every labeling) — and <strong>Rademacher averages</strong> — the expected supremum correlation of $\\{h(X_i)\\}$ with random $\\pm 1$ signs, a data-dependent complexity of $\\mathcal{H}$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Bartlett one-liner</span>\nExcess risk of ERM is at most $2\\Delta_n$ (up to the decomposition on the next slides). So the “learning-theory job” for finite and infinite classes alike is: show $\\Delta_n$ is small with high probability. The cartoon below is only a picture of $R$ versus a wiggly $R_n$; the definitions above carry the meaning.\n</div>\n<svg viewBox=\"0 0 440 150\" width=\"100%\" height=\"150\" role=\"img\" aria-label=\"Risk vs empirical risk cartoon\">\n  <text x=\"20\" y=\"24\" font-size=\"12\">cartoon: R(h) curve vs R_n(h) wiggles</text>\n  <path d=\"M30,110 Q120,40 220,70 T410,50\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n  <path d=\"M30,100 Q110,55 200,90 T410,40\" fill=\"none\" stroke=\"#1a3a5c\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"30\" font-size=\"11\" fill=\"#888\">R</text>\n  <text x=\"320\" y=\"100\" font-size=\"11\" fill=\"#1a3a5c\">R_n</text>\n</svg>\n<div class=\"box whatif\"><span class=\"label\">Only pointwise?</span>\nPointwise convergence for each $h$ does <em>not</em> imply $\\Delta_n\\to 0$. If you only know that every fixed coin’s empirical bias settles, but you may pick a different coin after seeing the sample, you can still chase a ghost that looks good on the data and bad in truth. HW1’s infinite fair coins is exactly that counterexample.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\Delta_n=\\sup_h|R-R_n|$ is the random uniform gap; ERM needs it small; finite $|\\mathcal{H}|$ uses union+Hoeffding; infinite classes need VC / Rademacher capacity (later).\n</div>\n",
+      "refs": [
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-hoeffding-union",
+      "title": "Hop 2: Hoeffding + union → finite $|\\mathcal{{H}}|$",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nAssume losses in $[0,1]$ and $\\mathcal{H}=\\{h_1,\\dots,h_M\\}$ finite. Derive a high-probability uniform bound.\n</div>\n<div class=\"box step\"><span class=\"label\">Derivation</span>\n<ol>\n<li>Fix $h_j$. Hoeffding: $\\mathbb{P}(|R(h_j)-R_n(h_j)|\\ge\\varepsilon)\\le 2e^{-2n\\varepsilon^2}$.</li>\n<li>Union bound over $j=1..M$: $\\mathbb{P}(\\exists j:\\,|R-R_n|\\ge\\varepsilon)\\le 2M e^{-2n\\varepsilon^2}$.</li>\n<li>Set $2M e^{-2n\\varepsilon^2}\\le\\delta$ ⇒ $\\varepsilon\\ge\\sqrt{\\frac{\\log(2M/\\delta)}{2n}$. <em>Why log:</em> invert as in module 06 with $\\delta\\leftarrow\\delta$ and leading $2M$.</li>\n</ol>\n</div>\n<div class=\"box result\"><span class=\"label\">Finite-class guarantee (MIT L3 flavor)</span>\nWith probability $\\ge 1-\\delta$, for every $h\\in\\mathcal{H}$, $|R(h)-R_n(h)|\\le\\sqrt{\\log(2M/\\delta)/(2n)}$,\nhence $R(\\hat h)\\le R(h^\\star)+2\\sqrt{\\log(2M/\\delta)/(2n)}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Numbers</span>\n$M=1000$, $\\delta=0.01$, $n=5000$: $\\log(2\\cdot 1000/0.01)=\\log(2\\cdot 10^5)\\approx 12.2$,\n$\\varepsilon\\approx\\sqrt{12.2/(10000)}\\approx 0.035$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">$M=2^n$?</span>\n$\\log M = n\\log 2$ forces $\\varepsilon$ not to vanish unless you change the method — too many hypotheses for this crude union.\n</div>\n<div class=\"box think\"><span class=\"label\">Walk the constants once</span>\nPeople remember $\\sqrt{\\log M / n}$ and forget the $2$’s. Starting from $2M\\exp(-2n\\varepsilon^2)\\le\\delta$, take logs carefully:\n$\\log(2M)-2n\\varepsilon^2\\le\\log\\delta$, so $2n\\varepsilon^2\\ge\\log(2M/\\delta)$, hence $\\varepsilon\\ge\\sqrt{\\log(2M/\\delta)/(2n)}$.\nThose factors matter on homework and match MIT 18.657 L3’s finite-dictionary theorem shape.\n</div><div class=\"box example\"><span class=\"label\">Compare M=2 vs M=200</span>\nSame $\\varepsilon,\\delta$: the ratio of required $n$ is $\\log(4/\\delta)/\\log(400/\\delta)$. For $\\delta=0.01$ that is about $\\log 400/\\log 40000\\approx 6/10.6\\approx 0.56$ — increasing $M$ by $100\\times$ does not cost $100\\times$ samples.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why union is the tax, not the hard part</span>\nHoeffding for one fixed hypothesis is already in module 06. The learning twist is only that ERM looks at all M of them before choosing.\nUnion bound is crude — it pretends the bad events could all happen at once — but for a finite dictionary it is honest and gives the familiar square-root log-M rate.\nWhen I rewrite the invert step on scratch paper I always circle the 2M first, then dig out the log; skipping that is how the constants get mangled on homework.\n</div>\n<div class=\"box corner\"><span class=\"label\">What if losses are correlated across h?</span>\nThey usually are: two similar classifiers have similar losses on the same sample. Union bound ignores that dependence and still upper-bounds the probability.\nSharper tools (chaining, Rademacher) recover dependence structure later; for Part 1 the point is that finiteness alone already closes the ERM argument.\n</div>\n",
+      "refs": [
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
         }
       ]
     },
     {
       "id": "infinite-coins",
-      "title": "Infinite fair coins: pointwise OK, uniform fails",
-      "kicker": "The canonical warning against confusing LLN with uniform convergence.",
-      "html": "\n<p>Coins $j=1,2,\\ldots$ each with mean $1/2$. After $n$ flips of coin $j$,\n$\\widehat p_{n,j}\\to 1/2$ a.s. for every fixed $j$.</p>\n<p>Yet $\\sup_j |\\widehat p_{n,j}-1/2|$ stays order-1: among infinitely many coins,\nsome look extremely biased by chance.</p>\n<div class=\"box thm\"><span class=\"label\">Moral</span>\n$$\\forall h:\\ \\widehat R_n(h)\\to R(h)\\quad\\not\\Rightarrow\\quad\n\\sup_h|\\widehat R_n(h)-R(h)|\\to 0.$$\nYou need a complexity control (finite class, GC monotone class, VC/Rademacher…).\n</div>\n",
+      "title": "Corner: infinite fair coins (pointwise OK, uniform fails)",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Course / HW1-style failure mode</span>\nImagine hypotheses indexed by $t\\in[0,1]$ that “look for” a rare pattern, or the classic countable class of “threshold after seeing a particular infinite sequence of fair bits.”\nThe research/course point: you can have $R_n(h)\\to R(h)$ for each fixed $h$, yet $\\sup_h |R_n-R|$ stays order 1 because the supremum can always pick a hypothesis that overfits the sample.\n</div>\n<div class=\"box example\"><span class=\"label\">Finite warm-up that already smells like trouble</span>\nLet $\\mathcal{H}_m$ have $m$ hypotheses, each a distinct “memorizer” of one of $m$ patterns with true risk $1/2$ (fair noise).\nEmpirical risk of the lucky pattern that matched the sample can be near 0 while true risk stays $1/2$. As $m\\to\\infty$ with $n$ fixed, uniform deviation refuses to shrink.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why finite $|\\mathcal{H}|$ saved us</span>\nUnion bound needed a finite $M$. Without finiteness or other capacity control (<strong>VC dimension</strong> / <strong>Rademacher averages</strong> as glossed on the uniform-deviation slide — Part 2), ERM can chase ghosts.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Does GC contradict this?</span>\nGlivenko–Cantelli classes are special infinite classes where uniform convergence <em>does</em> hold. Threshold classifiers on $\\mathbb{R}$ with 0–1 loss relate to GC for indicators — structure matters.\n</div>\n",
       "refs": [
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 5"
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
         },
         {
           "id": "shalev-uml",
-          "label": "UML uniform convergence"
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-finite-class",
+      "title": "Worked numerical: finite-class sample size",
+      "html": "\n<div class=\"box example\"><span class=\"label\">End-to-end design question</span>\nWant $\\varepsilon=0.05$, $\\delta=0.01$, $M=|\\mathcal{H}|=50$, losses in $[0,1]$.\nFrom $2M e^{-2n\\varepsilon^2}\\le\\delta$:\n$n\\ge \\frac{\\log(2M/\\delta)}{2\\varepsilon^2}=\\frac{\\log(2\\cdot 50/0.01)}{2\\cdot 0.0025}=\\frac{\\log(10000)}{0.005}$.\n$\\log(10000)\\approx 9.21$ (natural log), so $n\\ge 1842$.\n</div>\n<div class=\"box step\"><span class=\"label\">Check</span>\nPlug back: $2\\cdot 50\\cdot e^{-2\\cdot 1842\\cdot 0.0025}=100\\cdot e^{-9.21}\\approx 100\\cdot 0.0001=0.01=\\delta$. ✓\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nRepeat for $M=1$ (single hypothesis). You should recover the plain Hoeffding invert $n\\ge\\log(2/\\delta)/(2\\varepsilon^2)$ — the $\\log M$ term vanishes into $\\log 2$.\n</div>\n<div class=\"box think\"><span class=\"label\">Design vs analysis</span>\nAnalysis: given $n$, deduce $\\varepsilon(n)$. Design: given $(\\varepsilon,\\delta,M)$, deduce $n$. Same inequality, opposite solve.\nOn exams, circle what is given. Also keep losses scaled into $[0,1]$ or replace $2n\\varepsilon^2$ by the appropriate Hoeffding denominator for a different range.\n</div><div class=\"box example\"><span class=\"label\">Range $[0,b]$</span>\nIf losses lie in $[0,b]$, Hoeffding’s exponent becomes $2n\\varepsilon^2/b^2$ for the mean, so $n$ scales like $b^2/\\varepsilon^2$. Always track the length of the interval.\n</div><div class=\"box intuition\"><span class=\"label\">Sanity</span>\nIf $M=1$, you are just estimating one expectation — recover module 06. If $M$ explodes faster than $e^{n}$, the bound refuses to give vanishing $\\varepsilon$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why I bother plugging numbers</span>\nSymbolic big-O hides whether n is hundreds or tens of thousands. After I solve for n I force myself to plug back into the exponential and check that the union bound actually hits delta.\nThat habit catches ln-vs-log10 mistakes and missing factors of two. On design questions the grader cares that you inverted the same inequality you would use for analysis, only solving for n instead of epsilon.\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if delta is tiny?</span>\nPushing delta from 0.01 down to 1e-6 only multiplies the log term; n grows slowly. That is the good news of exponential tails.\nPushing epsilon from 0.05 to 0.01 multiplies n by about 25 — quadratic pain. Capacity M sits in the log, so dictionary size is rarely the dominant cost compared with wanting a tight epsilon.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-sample-complexity",
+      "title": "Playground: finite-|H| sample complexity",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient the calculator like a design problem</span>\nThis cell inverts the same Hoeffding–union inequality we derived for finite dictionaries: given a target uniform accuracy epsilon, a confidence delta, and a dictionary size M, it returns the smallest n that makes the union bound at most delta.\nI treat it as a design desk, not a black box — change one knob at a time. First bump M by ten and watch n barely move (log capacity). Then halve epsilon and watch n roughly quadruple (quadratic accuracy). Finally shrink delta by a factor of e and check that n only picks up about 1/(2 epsilon squared) extra samples.\nThe printed “achieved union bound” line is the honesty check: after ceiling n you should land at or under the requested delta. If you ever see the bound overshoot, you probably used log10 or forgot the leading 2M inside the log.\n</div>\n<pre class=\"playground\">\nimport math\n\nM = 50\neps = 0.05\ndelta = 0.01\n\nn = math.ceil(math.log(2 * M / delta) / (2 * eps ** 2))\n# verify\nbound = 2 * M * math.exp(-2 * n * eps ** 2)\nprint(f\"M={M}, eps={eps}, delta={delta}\")\nprint(f\"required n >= {n}\")\nprint(f\"achieved union bound ≈ {bound:.6f} (target delta={delta})\")\nprint(f\"log|H| price: log(M)={math.log(M):.3f} nats\")\n</pre>\n<div class=\"box intuition\"><span class=\"label\">Read the output</span>\nIncreasing $M$ by a factor $e$ adds about $1/(2\\varepsilon^2)$ samples — logarithmic in capacity, quadratic in $1/\\varepsilon$.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "diagram-decomp",
+      "title": "Diagram: excess-risk decomposition",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Picture the three terms</span>\nERM analysis is bookkeeping: generalization gap at $\\hat h$, optimism of ERM on the sample, generalization gap at $h^\\star$.\n</div>\n<svg viewBox=\"0 0 480 180\" width=\"100%\" height=\"180\" role=\"img\" aria-label=\"Excess risk bars\">\n  <rect x=\"40\" y=\"40\" width=\"120\" height=\"40\" fill=\"#e8eef4\" stroke=\"#1a3a5c\"/>\n  <text x=\"50\" y=\"65\" font-size=\"11\">R(ĥ)−R_n(ĥ)</text>\n  <rect x=\"160\" y=\"40\" width=\"140\" height=\"40\" fill=\"#f6ebe7\" stroke=\"#6b1d1d\"/>\n  <text x=\"170\" y=\"65\" font-size=\"11\">R_n(ĥ)−R_n(h*)</text>\n  <rect x=\"300\" y=\"40\" width=\"140\" height=\"40\" fill=\"#e8eef4\" stroke=\"#1a3a5c\"/>\n  <text x=\"310\" y=\"65\" font-size=\"11\">R_n(h*)−R(h*)</text>\n  <text x=\"40\" y=\"120\" font-size=\"12\">middle ≤ 0 by ERM; sides ≤ Δ_n each ⇒ excess ≤ 2Δ_n</text>\n  <text x=\"40\" y=\"150\" font-size=\"12\">Δ_n = sup_h |R(h)−R_n(h)|</text>\n</svg>\n<div class=\"box intuition\"><span class=\"label\">Why 2Δ_n</span>\nEach side term $\\le\\Delta_n$ in absolute value; middle nonpositive. So $R(\\hat h)-R(h^\\star)\\le 2\\Delta_n$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Approximate ERM?</span>\nIf you only $\\eta$-minimize empirical risk, add $\\eta$ to the middle term — optimization error appears explicitly.\n</div>\n",
+      "refs": [
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "proof-sourced",
+      "title": "Proof pointer: finite dictionary (sourced)",
+      "html": "\n<div class=\"box step\"><span class=\"label\">Local writeup aligned with MIT L3 / UML</span>\nAssume $\\ell\\in[0,1]$, $|\\mathcal{H}|=M$. For each $h$, losses $\\ell(h(X_i),Y_i)$ are i.i.d. in $[0,1]$ with mean $R(h)$.\nHoeffding ⇒ two-sided exponential tail. Union bound ⇒ factor $M$. Invert ⇒\n$\\mathbb{P}\\big(\\Delta_n &gt; \\sqrt{\\log(2M/\\delta)/(2n)}\\big)\\le\\delta$.\nCombine with excess-risk decomposition.\n</div>\n<div class=\"box further\"><span class=\"label\">Where to read more</span>\nUML finite hypothesis classes / PAC chapters · MIT 18.657 L3 · Bartlett notes on why GC matters for ERM · course Part 1 lesson.\n</div>\n<div class=\"box practice\"><span class=\"label\">Textbook-style practice</span>\n(UML-style) Prove that if $\\Delta_n\\le\\varepsilon$ then $R(\\hat h)\\le \\inf_{\\mathcal{H} R + 2\\varepsilon$. Write the three-line decomposition without quoting a theorem name as a black box.\n</div>\n<div class=\"box think\"><span class=\"label\">What “sourced proof” means here</span>\nWe are not citing a black-box theorem name. We reused Hoeffding (proved/sketched in module 06), union bound (Boole), and the excess-risk decomposition written with inequalities on this slide deck.\nUML and MIT L3 are pointers for the same argument in textbook notation. If a step feels missing, it is usually “losses bounded in $[0,1]$” or “$\\hat h$ is a measurable ERM.”\n</div><div class=\"box corner\"><span class=\"label\">What if ERM is randomized?</span>\nSome algorithms return a random element of the approximate minimizer set. The same bound holds on the event $\\{\\Delta_n\\le\\varepsilon\\}$ simultaneously for all $h$, so it applies to whatever $h$ you output after seeing the data.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "mit-18657-l3",
+          "label": "MIT 18.657 L3",
+          "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/e1c43cdb5ad222e94adbdf639b12b395_MIT18_657F15_L3.pdf"
+        },
+        {
+          "id": "bartlett-gc-notes",
+          "label": "Bartlett Stat210b L9",
+          "url": "https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/notes/9notes.pdf"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-learning",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nERM succeeds when empirical risks track true risks <em>uniformly</em> over $\\mathcal{H}$.\nFinite classes: Hoeffding + union → $\\varepsilon\\asymp\\sqrt{\\log(M/\\delta)/n}$.\nInfinite classes need more structure; pointwise LLN alone is not enough.\n</div>\n<div class=\"box further\"><span class=\"label\">Next</span>\nModule 08: Glivenko–Cantelli — a canonical infinite class (CDFs) where uniform convergence holds.\nModule 09: median of means — robust mean estimation when tails are heavy.\n</div>\n<div class=\"box think\"><span class=\"label\">Before Part 2</span>\nYou now have a complete finite-$\\mathcal{H}$ learning theorem. Infinite classes need capacity: VC dimension, Rademacher averages, covering numbers — that is the bridge module / Part 2.\nGC (next) is the canonical infinite success story for distribution functions.\n</div><div class=\"box example\"><span class=\"label\">One-sentence summary worth memorizing</span>\nERM’s excess risk $\\le 2\\sup_h|R-R_n|$; for finite $\\mathcal{H}$ that supremum is $O(\\sqrt{\\log(|\\mathcal{H}|/\\delta)/n})$ with probability $1-\\delta$.\n</div>\n<div class=\"box practice\"><span class=\"label\">Self-drill before flipping answers</span>\nWithout looking: write the three-term excess-risk identity, mark which term is nonpositive by ERM, and state the finite-class epsilon in terms of M, n, and delta.\nThen name one infinite class where uniform convergence still holds (hint: next module) and one cartoon where pointwise LLN holds but the supremum does not.\nIf either story feels fuzzy, revisit the uniform-deviation slide before moving on.\n</div>\n<div class=\"box intuition\"><span class=\"label\">What I want burned into memory</span>\nTraining loss is R_n; the thing we actually care about is R. ERM couples them only through a uniform gap.\nFinite hypothesis classes pay a logarithmic capacity price; infinite classes without structure can refuse to pay any finite price. That single contrast is the whole Part 1 learning punchline.\n</div>\n",
+      "refs": [
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "In the excess-risk decomposition, why is R_n(ĥ)−R_n(h*) ≤ 0?",
+          "choices": [
+            "By Hoeffding",
+            "Because ĥ minimizes empirical risk",
+            "By Markov",
+            "Because losses are bounded"
+          ],
+          "answer": "Because ĥ minimizes empirical risk",
+          "why": "ERM means R_n(ĥ) ≤ R_n(h) for every h, including h*."
+        },
+        {
+          "q": "Finite |H|=M, losses in [0,1]. Uniform ε with prob ≥1−δ scales as?",
+          "choices": [
+            "√(log(M/δ)/n)",
+            "M/n",
+            "1/log n",
+            "δ/M"
+          ],
+          "answer": "√(log(M/δ)/n)",
+          "why": "Hoeffding + union invert to ε ≥ √(log(2M/δ)/(2n))."
+        },
+        {
+          "q": "What fails in the infinite fair-coins / overfit-capable class story?",
+          "choices": [
+            "Pointwise LLN for each fixed h",
+            "Uniform convergence of R_n to R",
+            "i.i.d. sampling",
+            "Existence of R(h)"
+          ],
+          "answer": "Uniform convergence of R_n to R",
+          "why": "Each fixed h concentrates, but the supremum over a too-rich class need not."
+        },
+        {
+          "q": "True risk R(h) is best described as:",
+          "choices": [
+            "Average loss on the training set",
+            "Expected loss on a fresh draw from D",
+            "VC dimension of H",
+            "The ERM output"
+          ],
+          "answer": "Expected loss on a fresh draw from D",
+          "why": "R(h)=E[ℓ(h(X),Y)] under the data-generating distribution."
         }
       ]
     }

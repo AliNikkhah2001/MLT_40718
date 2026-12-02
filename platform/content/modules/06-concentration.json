@@ -4,32 +4,135 @@
   "order": 6,
   "slides": [
     {
-      "id": "markov-chebyshev",
-      "title": "Markov → Chebyshev",
-      "html": "\n<p>Markov: $X\\ge 0\\Rightarrow\\mathbb{P}(X\\ge t)\\le\\mathbb{E}X/t$.</p>\n<p>Chebyshev: $\\mathbb{P}(|X-\\mathbb{E}X|\\ge t)\\le\\mathrm{Var}(X)/t^2$.</p>\n<div class=\"box ok\"><span class=\"label\">MoM block</span>\nBlock mean variance $\\sigma^2/m$; at $t=2\\sigma/\\sqrt{m}$ get probability $\\le 1/4$.\n</div>\n",
+      "id": "ask-conc",
+      "title": "What is the concentration ladder asking?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nI keep seeing statements like “with probability at least $1-\\delta$, the average is within $\\varepsilon$ of its mean.”\nThat is not magic — it is a <strong>tail bound</strong>: an upper bound on\n$\\mathbb{P}(|Z-\\mathbb{E}Z|\\ge\\varepsilon)$. The course calls the toolkit the\n<strong>concentration ladder</strong>: each rung uses more structure about $Z$\n(nonnegativity → variance → bounded independents → Lipschitz functions) and buys\nsharper rates.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map (why these first)</span>\n<strong>Hop 0:</strong> Markov → Chebyshev → union bound → Chernoff/Hoeffding → McDiarmid, then invert to sample size $n(\\varepsilon,\\delta)$.<br/>\n<strong>Hop 1:</strong> nonnegative random variables and indicators; variance; independence products for MGFs; bounded differences.<br/>\n<strong>Hop 2:</strong> expectation of indicators = probability; the square $(X-\\mu)^2$; the moment-generating function / log-Laplace transform; algebra that turns $2e^{-2n\\varepsilon^2}\\le\\delta$ into $n$.\nYou need hop 1–2 because every “by Hoeffding” line on HW1 is really “Markov on $e^{sS}$ after bounding each factor.”\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>tail bound</dfn> controls how often a random quantity is far from its typical value.\nA <dfn>sample-complexity</dfn> formula solves a tail bound for the number of samples $n$ needed so that a deviation event has probability $\\le\\delta$.\nWe define every term again on first use below.\n</div>\n",
       "refs": [
         {
           "id": "concentration-intro",
-          "label": "Intro notes §3"
+          "label": "Concentration notes"
         },
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 4"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
         }
       ]
     },
     {
-      "id": "union-bound",
-      "title": "Union bound — the workhorse of finite classes",
-      "html": "\n<p>$$\\mathbb{P}\\Big(\\bigcup_{i=1}^m A_i\\Big)\\le\\sum_{i=1}^m\\mathbb{P}(A_i).$$</p>\n<ul>\n<li>Finite $\\mathcal{H}$: replace $\\delta$ by $\\delta/|\\mathcal{H}|$ ⇒ $+\\log|\\mathcal{H}|$ in sample size.</li>\n<li>GC grid of size $m$: factor $m$ in front of $e^{-2n\\varepsilon^2}$.</li>\n<li>ER balanced cuts: $\\le 2^n$ events — need exponential rate with $n^2$ in the exponent.</li>\n</ul>\n<p class=\"kicker\">Loose but transparent. Sharper tools (chaining, VC) come in Part 2.</p>\n",
+      "id": "history-apps",
+      "title": "History & where concentration shows up",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Where did these inequalities come from?</span>\nMarkov’s inequality is classical (late 19th / early 20th c. probability). Chebyshev’s inequality (Pafnuty Chebyshev) applies Markov to a squared deviation — the first “use more moments” upgrade.\nThe modern ML ladder — Chernoff method, Hoeffding (1963), Azuma–Hoeffding, McDiarmid’s bounded-differences inequality — is the nonasymptotic language of\n<em>Concentration Inequalities</em> (Boucheron, Lugosi, Massart): control finite-$n$ deviations without waiting for CLT asymptotics.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why the course cares</span>\nEmpirical risk, empirical CDFs, MoM block means, majority vote amplifiers — all need\n“$|\\widehat{R}-R|$ is small with high probability.” Part 1 of MLT is literally\n“turn i.i.d. samples + a concentration tool into a learning guarantee.”\n</div>\n<div class=\"box result\"><span class=\"label\">Applications (course + outside)</span>\nHW1: Hoeffding on $\\widehat{F}_n(t)$, McDiarmid on chromatic number / peaks, amplification.\nOutside: bandits (confidence bounds), randomized algorithms (Chernoff on coin flips), robust statistics (MoM uses Chebyshev on blocks).\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if you only know a CLT?</span>\nCentral-limit “$\\approx$ Gaussian” tells asymptotic shape but does not by itself give a finite-$n$ high-probability $\\varepsilon$ that is legal on a problem set. Concentration inequalities are the homework-safe substitute.\n</div>\n",
       "refs": [
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 5"
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
         },
         {
           "id": "concentration-intro",
           "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-nonneg-indicator",
+      "title": "Hop 2: nonnegative RVs & indicators",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: nonnegative random variable</span>\n$X$ is <strong>nonnegative</strong> if $\\mathbb{P}(X\\ge 0)=1$. Markov’s inequality only claims something for such $X$ (or after you manufacture a nonnegative transform).\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: indicator</span>\nThe <strong>indicator</strong> $\\mathbf{1}_{A}$ is the random variable that equals $1$ on the event $A$ and $0$ otherwise. Then $\\mathbb{E}[\\mathbf{1}_{A}]=\\mathbb{P}(A)$ — probability <em>is</em> an expectation.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up (toy)</span>\nLet $X$ be a score in $\\{0,1,2,3,4\\}$ with mean $\\mathbb{E}X=2$. Event $A=\\{X\\ge 3\\}$. Then $\\mathbf{1}_{A}\\le X/3$ pathwise when $X\\ge 0$ (check: if $X=4$, both sides $1$ vs $4/3$; if $X=1$, left $0$, right $1/3$). Taking expectations yields Markov’s seed.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this hop exists</span>\nYou need this because the entire ladder is “build a nonnegative $Y$, apply $\\mathbb{P}(Y\\ge t)\\le\\mathbb{E}Y/t$.” Chebyshev uses $Y=(X-\\mu)^2$; Chernoff uses $Y=e^{s(X-\\mu)}$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Corner</span>\nWhat if $X$ can be negative? Raw Markov on $X$ is illegal. Either shift/clip, or pass to $|X|$, $X^2$, or $e^{sX}$.\n</div>\n<div class=\"box think\"><span class=\"label\">Study-note digression</span>\nWhen I first saw Markov, I wanted to apply it to signed errors like $X-\\mu$. That fails because the proof uses $X\\ge 0$.\nThe fix is always the same move: manufacture a nonnegative object — absolute value, square, or exponential — then invoke Markov.\nIndicators are the extreme case of that philosophy: they are already $0/1$, and their expectations are probabilities, so every event bound is secretly an expectation bound.\nKeep that dictionary open while climbing the ladder; otherwise Chernoff looks like a different subject instead of “Markov on $e^{sZ}$.”\n</div><div class=\"box practice\"><span class=\"label\">Quick check</span>\nWrite $\\mathbb{P}(X\\ge 3)$ as $\\mathbb{E}[\\mathbf{1}_{\\{X\\ge 3\\}]$ and compare it to $\\mathbb{E}[X]/3$ when $X\\in\\{0,1,2,3,4\\}$ with equal mass. Which is tighter, the true probability or Markov?\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-markov-proof",
+      "title": "Hop 1: Markov — full local proof",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nClaim (StatProofBook / classical): if $X\\ge 0$ a.s. and $a>0$, then $\\mathbb{P}(X\\ge a)\\le \\mathbb{E}[X]/a$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up numbers</span>\n$\\mathbb{E}X=2$, $a=10$ ⇒ $\\mathbb{P}(X\\ge 10)\\le 0.2$. Only the mean entered — no variance, no bounds, no independence. Weak, but always legal for nonnegative $X$.\n</div>\n<div class=\"box step\"><span class=\"label\">Steps + why</span>\n<ol>\n<li>On $\\{X\\ge a\\}$ we have $X\\ge a\\cdot\\mathbf{1}_{\\{X\\ge a\\}$. <em>Why:</em> when the indicator is 1, $X\\ge a$; when it is 0, right side is 0 and $X\\ge 0$.</li>\n<li>Take $\\mathbb{E}$: $\\mathbb{E}X\\ge a\\,\\mathbb{P}(X\\ge a)$. <em>Why:</em> expectation preserves inequalities for integrable r.v.s.</li>\n<li>Divide by $a>0$.</li>\n</ol>\n</div>\n<div class=\"box whatif\"><span class=\"label\">What if $a\\le 0$?</span>\nThe statement is vacuous or silly: $\\mathbb{P}(X\\ge a)=1$ for $a\\le 0$ when $X\\ge 0$, while $\\mathbb{E}X/a$ is nonpositive — so we always take $a>0$.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{\\mathbb{P}(X\\ge a)\\le\\mathbb{E}X/a}$ for $X\\ge 0$, $a>0$. Source walkthrough: StatProofBook Markov.\n</div>\n<div class=\"box think\"><span class=\"label\">Reading the inequality slowly</span>\nMarkov never claims the event $\\{X\\ge a\\}$ is rare for a deep reason about tails — it only uses the budget $\\mathbb{E}X$.\nIf the mean is small, you cannot spend much mass on large values. That accounting identity is why the same proof scales to Chebyshev and Chernoff after you change the currency ($Y=(X-\\mu)^2$ or $Y=e^{sX}$).\nStatProofBook’s page is short because the argument really is three lines; the skill is recognizing when a homework “tail” is secretly asking for a transform + Markov.\n</div><div class=\"box practice\"><span class=\"label\">Practice</span>\nSuppose $X\\ge 0$ and $\\mathbb{E}X=5$. Can $\\mathbb{P}(X\\ge 100)$ be as large as $0.04$? As large as $0.06$? Use Markov to decide which claim is impossible.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-chebyshev-proof",
+      "title": "Hop 1: Chebyshev from Markov",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nWe want a two-sided deviation bound using variance. Trick: feed Markov a nonnegative transform of $X$.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary: variance</span>\n$\\mathrm{Var}(X)=\\mathbb{E}[(X-\\mathbb{E}X)^2]$. It is the expected squared distance from the mean.\n</div>\n<div class=\"box step\"><span class=\"label\">Derivation (*why* on each line)</span>\nLet $\\mu=\\mathbb{E}X$ and $t>0$. Set $Y=(X-\\mu)^2\\ge 0$. Then\n$\\mathbb{P}(|X-\\mu|\\ge t)=\\mathbb{P}(Y\\ge t^2)\\le \\mathbb{E}Y/t^2=\\mathrm{Var}(X)/t^2$.\n<em>Why the first equality:</em> squaring is monotone on $[0,\\infty)$, so $|X-\\mu|\\ge t$ iff $(X-\\mu)^2\\ge t^2$.\n<em>Why the inequality:</em> Markov on $Y$ at level $t^2$.\n</div>\n<div class=\"box example\"><span class=\"label\">Numeric</span>\nIf $\\mathrm{Var}(X)=1$ and $t=2$, Chebyshev says $\\mathbb{P}(|X-\\mu|\\ge 2)\\le 1/4$. For a standard normal the true tail is $\\approx 0.045$, so Chebyshev is correct but loose — typical.\n</div>\n<div class=\"box ok\"><span class=\"label\">MoM block hook</span>\nBlock mean of $m$ i.i.d. variance-$\\sigma^2$ samples has variance $\\sigma^2/m$. At $t=2\\sigma/\\sqrt{m}$ Chebyshev gives failure probability $\\le 1/4$ — the “one-quarter bad block” threshold used in median-of-means.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Infinite variance?</span>\nChebyshev needs finite second moment. Heavy tails with infinite variance need truncated estimators or MoM-style devices that restore finite block variance.\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-chebyshev",
+          "label": "StatProofBook Chebyshev",
+          "url": "https://statproofbook.github.io/P/cheb-ineq.html"
+        },
+        {
+          "id": "statproof-markov",
+          "label": "StatProofBook Markov",
+          "url": "https://statproofbook.github.io/P/mark-ineq.html"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-union",
+      "title": "Hop 1: Union bound (Boole)",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nFinite hypothesis classes, finite grids on $\\mathbb{R}$, and “any of $M$ bad events” proofs all need one inequality: the probability of a union is at most the sum of probabilities.\n</div>\n<div class=\"box step\"><span class=\"label\">Local derivation</span>\n$\\mathbf{1}_{\\cup_i A_i}\\le \\sum_i \\mathbf{1}_{A_i}$ pathwise (if any indicator on the right is 1, the left is 1; if several fire, the right overcounts). Take $\\mathbb{E}$:\n$\\mathbb{P}(\\cup_i A_i)\\le \\sum_i \\mathbb{P}(A_i)$. StatProofBook calls this Boole’s inequality.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nThree coins, each $\\mathbb{P}(\\text{heads})\\le 0.01$. Probability that <em>at least one</em> is heads $\\le 0.03$. Independence not used — union bound never needs it.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Finite-class price</span>\nIf each of $|\\mathcal{H}|$ hypotheses fails with probability $\\le\\delta/|\\mathcal{H}|$, the union fails with probability $\\le\\delta$. Inverting Hoeffding then adds a $\\log|\\mathcal{H}|$ term to sample size.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Infinite class?</span>\nPlain union over uncountably many $t\\in\\mathbb{R}$ or infinite $\\mathcal{H}$ blows up. Glivenko–Cantelli uses monotonicity / a finite $\\varepsilon$-net; VC theory uses combinatorial structure. Do not blindly write “union over all $h$.”\n</div>\n",
+      "refs": [
+        {
+          "id": "statproof-boole",
+          "label": "StatProofBook Boole/union",
+          "url": "https://statproofbook.github.io/P/bool-ineq.html"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-mgf",
+      "title": "Hop 2: MGF / log-Laplace & Chernoff method",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: moment-generating function (MGF)</span>\nFor a real random variable $Z$, the <strong>MGF</strong> is $M_Z(s)=\\mathbb{E}[e^{sZ}]$ when the expectation exists for $s$ in a neighborhood of 0. The <strong>log-Laplace</strong> transform is $\\psi(s)=\\log M_Z(s)$.\n</div>\n<div class=\"box think\"><span class=\"label\">Why introduce $e^{sZ}$?</span>\nMarkov on the nonnegative $e^{sZ}$ (for $s>0$) gives\n$\\mathbb{P}(Z\\ge t)=\\mathbb{P}(e^{sZ}\\ge e^{st})\\le e^{-st}\\mathbb{E}[e^{sZ}]$.\nOptimize over $s>0$ to get the best bound in this family — that optimization is the <strong>Chernoff method</strong>.\n</div>\n<div class=\"box step\"><span class=\"label\">Independence product (*why*)</span>\nIf $Z=\\sum_{i=1}^n (X_i-\\mathbb{E}X_i)$ with independent $X_i$, then\n$\\mathbb{E}[e^{sZ}]=\\prod_i \\mathbb{E}[e^{s(X_i-\\mathbb{E}X_i)}]$.\n<em>Why:</em> expectation of a product of independent factors factors. Each small MGF is then bounded (Hoeffding’s lemma for bounded variables).\n</div>\n<div class=\"box example\"><span class=\"label\">Tiny numeric sketch</span>\nOne fair coin $X\\in\\{0,1\\}$, centered. The Chernoff bound already beats Markov for moderate $t$; with $n$ coins the product yields an $e^{-\\Theta(n t^2)}$ rate.\n</div>\n<div class=\"box whatif\"><span class=\"label\">MGF infinite?</span>\nSome heavy-tailed laws have no MGF in any neighborhood of 0. Then Chernoff/Hoeffding-style exponential bounds fail; Chebyshev/MoM (finite variance only) remain available.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
         },
         {
           "type": "video",
@@ -39,62 +142,197 @@
       ]
     },
     {
-      "id": "chernoff-ladder",
-      "title": "The concentration ladder (intuition map)",
-      "html": "\n<div class=\"two-col\">\n<div>\n<ol>\n<li><strong>Markov</strong> — nonnegative only, slow $1/t$</li>\n<li><strong>Chebyshev</strong> — uses variance, $1/t^2$</li>\n<li><strong>Chernoff / Hoeffding</strong> — exponential tails</li>\n<li><strong>McDiarmid</strong> — functions of many independent bits</li>\n</ol>\n</div>\n<div>\n<div class=\"box ok\"><span class=\"label\">When to use which</span>\n<ul>\n<li>Only mean known → Markov</li>\n<li>Finite variance, no bounds → Chebyshev / MoM</li>\n<li>Bounded independent summands → Hoeffding</li>\n<li>$f$ with small sensitivity → McDiarmid</li>\n</ul>\n</div>\n</div>\n</div>\n",
+      "id": "hoeffding-proof",
+      "title": "Hoeffding: lemma proof, product, bound",
+      "html": "<div class=\"box think\"><span class=\"label\">Orient</span>\nIndependent $X_i\\in[a_i,b_i]$. Want a <strong>sub-Gaussian</strong> tail on $S=\\sum X_i$ around $\\mathbb{E}S$ — meaning an MGF bound of the form $\\mathbb{E}e^{s(S-\\mathbb{E}S)}\\le\\exp(C s^2)$ for some proxy $C$, which Chernoff turns into an $e^{-t^2/(2C)}$-style probability. The missing local piece is a lemma for one bounded centered variable; then independence multiplies the MGFs.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up (one bit)</span>\nTake a single $X\\in\\{0,1\\}$ with $\\mathbb{E}X=p$, and set $Y=X-p\\in[-p,1-p]$. The range length is $1$. Hoeffding’s claim below says $\\mathbb{E}e^{sY}\\le e^{s^2/8}$. For $s=2$ that is $\\le e^{0.5}\\approx 1.65$, which you can check numerically against the exact two-point MGF $(1-p)e^{-sp}+p e^{s(1-p)}$ — the lemma is an upper envelope, not equality.\n</div>\n<div class=\"box step\"><span class=\"label\">Local proof of Hoeffding’s lemma</span>\n<p><strong>Claim.</strong> If $X\\in[a,b]$ a.s. and $\\mathbb{E}X=0$, then for every real $s$,\n$\\mathbb{E}[e^{sX}]\\le\\exp\\!\\big(s^2(b-a)^2/8\\big)$.</p>\n<ol>\n<li><em>Convexity sandwich.</em> The map $x\\mapsto e^{sx}$ is convex, so on the segment $[a,b]$ its graph sits under the chord:\n$e^{sx}\\le \\frac{b-x}{b-a}e^{sa}+\\frac{x-a}{b-a}e^{sb}$.\n<em>Why:</em> any $x$ is the convex combination $\\frac{b-x}{b-a}a+\\frac{x-a}{b-a}b$, and convexity says $f$ of a mixture is $\\le$ the mixture of $f$.</li>\n<li><em>Take expectation, use mean zero.</em>\n$\\mathbb{E}e^{sX}\\le \\frac{b-\\mathbb{E}X}{b-a}e^{sa}+\\frac{\\mathbb{E}X-a}{b-a}e^{sb}=\\frac{b}{b-a}e^{sa}+\\frac{-a}{b-a}e^{sb}$.\n<em>Why:</em> $\\mathbb{E}X=0$ cancels the middle terms; the right-hand side is exactly the MGF of the <em>two-point</em> law on $\\{a,b\\}$ with the same mean $0$. So the worst case among mean-zero laws on $[a,b]$ is that two-point law.</li>\n<li><em>Log-MGF Taylor with a variance ceiling.</em> Write $\\varphi(s)=\\log\\!\\big(\\frac{b}{b-a}e^{sa}+\\frac{-a}{b-a}e^{sb}\\big)$. Directly $\\varphi(0)=0$. Differentiating under the log shows $\\varphi'(0)=\\mathbb{E}[X_{\\mathrm{two-point}]=0$. A second differentiation shows $\\varphi''(s)$ equals the variance of an exponentially tilted copy of that two-point r.v., hence a r.v. still supported on $[a,b]$. Any r.v. in an interval of length $L=b-a$ has variance $\\le L^2/4$ (maximum at the balanced endpoints). Therefore $\\varphi''(s)\\le(b-a)^2/4$ for all $s$.</li>\n<li><em>Integrate the second-derivative bound.</em> Taylor with integral remainder (or “$\\varphi(0)=\\varphi'(0)=0$ plus $\\varphi''\\le M$”) gives $\\varphi(s)\\le s^2(b-a)^2/8$. Exponentiate: $\\mathbb{E}e^{sX}\\le e^{\\varphi(s)}\\le\\exp(s^2(b-a)^2/8)$.</li>\n</ol>\n</div>\n<div class=\"box step\"><span class=\"label\">Product + optimize → Hoeffding</span>\n<ol>\n<li>Center: work with $S-\\mathbb{E}S=\\sum_i (X_i-\\mathbb{E}X_i)$.</li>\n<li>Chernoff: Markov on $e^{s(S-\\mathbb{E}S)}$ for $s>0$ (upper) and $s&lt;0$ (lower).</li>\n<li>Independence: $\\mathbb{E}e^{s(S-\\mathbb{E}S)}=\\prod_i\\mathbb{E}e^{s(X_i-\\mathbb{E}X_i)}\\le\\exp\\!\\big(s^2\\sum_i(b_i-a_i)^2/8\\big)$ by the lemma on each centered summand.</li>\n<li>Optimize $s$: the Chernoff exponent $-st+s^2\\sum(b_i-a_i)^2/8$ is minimized at $s=4t/\\sum(b_i-a_i)^2$, yielding\n$\\mathbb{P}(|S-\\mathbb{E}S|\\ge t)\\le 2\\exp\\big(-2t^2/\\sum_i (b_i-a_i)^2\\big)$.</li>\n</ol>\n</div>\n<div class=\"box example\"><span class=\"label\">i.i.d. $[0,1]$ averages</span>\nFor $\\bar X=n^{-1}\\sum X_i$ with $X_i\\in[0,1]$, we have $\\sum(b_i-a_i)^2=n$ for the sum, and scaling by $1/n$ replaces $t$ by $n\\varepsilon$, so\n$\\mathbb{P}(|\\bar X-\\mathbb{E}\\bar X|\\ge\\varepsilon)\\le 2e^{-2n\\varepsilon^2}$.\n</div>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"hoeffding-vs-chebyshev\" width=\"640\" height=\"260\"></canvas>\n<figcaption>Same $\\varepsilon=0.1$: Hoeffding tails drop exponentially in $n$; Chebyshev only like $1/n$ (variance proxy). The canvas compares rates — the lemma proof above is the carrier of the derivation.</figcaption>\n</figure>\n<div class=\"box whatif\"><span class=\"label\">Forget the leading 2?</span>\nTwo-sided Hoeffding carries a $2$ from the union of upper and lower tails. Dropping it underestimates the sample size by a $\\log 2$ shift — usually small, but write it carefully on exams. Also: if some $X_i$ are not independent, the product step fails and you need a different tool (e.g. McDiarmid).\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{\\mathbb{E}e^{sX}\\le e^{s^2(b-a)^2/8}$ for mean-zero $X\\in[a,b]$, then $\\boxed{\\mathbb{P}(|S-\\mathbb{E}S|\\ge t)\\le 2e^{-2t^2/\\sum(b_i-a_i)^2}$. Proof path: chord bound → two-point worst case → $\\varphi''\\le(b-a)^2/4$ → Chernoff optimize.\n</div>\n",
       "refs": [
         {
           "id": "concentration-intro",
-          "label": "Full notes"
+          "label": "Concentration notes"
         },
         {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 4"
-        }
-      ]
-    },
-    {
-      "id": "hoeffding",
-      "title": "Chernoff method & Hoeffding",
-      "html": "\n<p>Independent bounded $X_i\\in[a_i,b_i]$:\n$$\\mathbb{P}(|S-\\mathbb{E}S|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum(b_i-a_i)^2}\\Big).$$</p>\n<figure class=\"viz\">\n<canvas class=\"plot\" data-plot=\"hoeffding-vs-chebyshev\" width=\"640\" height=\"260\"></canvas>\n<figcaption>Same $\\varepsilon=0.1$: Hoeffding tails drop exponentially in $n$; Chebyshev only like $1/n$.</figcaption>\n</figure>\n",
-      "refs": [
-        {
-          "id": "concentration-intro",
-          "label": "Full Hoeffding proof"
-        },
-        {
-          "id": "najafi-part1",
-          "label": "Lesson Ch. 4"
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
         },
         {
           "id": "mohri-fml",
-          "label": "Mohri App. D"
+          "label": "Mohri FML"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
       "id": "mcdiarmid",
       "title": "McDiarmid bounded differences",
-      "html": "\n<p>If changing coordinate $i$ of independent inputs changes $f$ by at most $c_i$, then\n$$\\mathbb{P}(|f-\\mathbb{E}f|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum c_i^2}\\Big).$$</p>\n<ul>\n<li>Empirical CDF: $c_i=1/n$</li>\n<li>Chromatic number via vertex exposure: $c_i=1$</li>\n<li>Peak count: $c_i=3$</li>\n</ul>\n",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: bounded differences</span>\nA function $f(x_1,\\dots,x_n)$ has <strong>bounded differences</strong> with constants $c_i$ if changing only coordinate $i$ changes $f$ by at most $c_i$, for every configuration of the other coordinates.\n</div>\n<div class=\"box think\"><span class=\"label\">Orient</span>\nHoeffding is about sums. McDiarmid upgrades to any $f$ of independent inputs with small sensitivity — empirical processes, graph parameters, order statistics functionals.\n</div>\n<div class=\"box step\"><span class=\"label\">Statement + proof architecture</span>\nIf $X_1,\\dots,X_n$ independent and $f$ has differences $c_i$, then\n$\\mathbb{P}(|f(X)-\\mathbb{E}f|\\ge t)\\le 2\\exp\\big(-2t^2/\\sum c_i^2\\big)$.\n<em>Why it resembles Hoeffding:</em> a martingale / Azuma argument exposes one coordinate at a time; each step’s increment is bounded by $c_i$, yielding the same quadratic exponent. Full writeups: Boucheron–Lugosi–Massart; MIT 18.657 L3.\n</div>\n<div class=\"box example\"><span class=\"label\">Dictionary</span>\nEmpirical CDF at fixed $t$: $c_i=1/n$. Bin packing number $B_n$ (MIT PS1): changing one package size changes the minimal bin count by at most 1, so $c_i=1$ and $\\sum c_i^2=n$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Large $c_i$?</span>\nIf one coordinate can swing $f$ by $\\Theta(n)$, the exponent dies. Bounded differences is only useful when each $c_i$ is small.\n</div>\n",
       "refs": [
         {
           "id": "concentration-intro",
-          "label": "McDiarmid section"
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
         },
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 4"
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "invert",
-      "title": "Inverting a tail → sample complexity",
-      "html": "\n<p>From $2e^{-2n\\varepsilon^2}\\le\\delta$ deduce\n$\\varepsilon\\ge\\sqrt{\\log(2/\\delta)/(2n)}$, or solve for $n$.</p>\n<p>Same pattern for majority vote: $N\\ge\\frac1{2\\gamma^2}\\log\\frac1\\varepsilon$.</p>\n",
+      "id": "invert-sample",
+      "title": "Hop 2: invert a tail → $n(\\varepsilon,\\delta)$",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nConcentration gives $\\mathbb{P}(\\mathrm{bad})\\le 2e^{-2n\\varepsilon^2}$. Learning / estimation asks the converse: how large must $n$ be so this is $\\le\\delta$?\n</div>\n<div class=\"box step\"><span class=\"label\">Algebra (*why*)</span>\nWant $2e^{-2n\\varepsilon^2}\\le\\delta$. Take $\\log$: $\\log 2 - 2n\\varepsilon^2 \\le \\log\\delta$, so\n$2n\\varepsilon^2 \\ge \\log(2/\\delta)$, hence $n\\ge \\frac{\\log(2/\\delta)}{2\\varepsilon^2}$.\n<em>Why $\\log(2/\\delta)$:</em> $\\log 2 - \\log\\delta = \\log(2/\\delta)$.\n</div>\n<div class=\"box example\"><span class=\"label\">Numbers</span>\n$\\varepsilon=0.1$, $\\delta=0.05$: $\\log(2/0.05)=\\log 40\\approx 3.69$, so $n\\ge 3.69/(2\\cdot 0.01)=184.5$ → $n\\ge 185$.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nFor majority-vote amplification with gap $\\gamma$, Hoeffding gives something like $2e^{-2N\\gamma^2}\\le\\varepsilon$. Solve for $N(\\gamma,\\varepsilon)$. (HW1 style.)\n</div>\n<div class=\"box whatif\"><span class=\"label\">Union-bound $\\delta/M$</span>\nReplace $\\delta$ by $\\delta/M$: $n\\ge \\frac{\\log(2M/\\delta)}{2\\varepsilon^2}$. The $\\log M$ is the finite-class price.\n</div>\n<div class=\"box think\"><span class=\"label\">Why inversion shows up everywhere</span>\nLearning theory statements are usually written as “$n$ large enough ⇒ error $\\le\\varepsilon$ w.p. $\\ge 1-\\delta$.”\nConcentration inequalities are written the other way: “for this $n$, the failure probability is at most $g(n,\\varepsilon)$.”\nInverting $g(n,\\varepsilon)\\le\\delta$ is therefore not optional algebra — it is how you translate a tail tool into a sample-complexity theorem.\nThe same pattern appears for majority vote ($N$ repeats), finite classes ($\\log M$ inside the log), and MoM ($k\\sim\\log(1/\\delta)$).\n</div><div class=\"box example\"><span class=\"label\">Another numeric</span>\nTake $\\varepsilon=0.05$, $\\delta=10^{-3}$. Then $\\log(2/\\delta)=\\log 2000\\approx 7.6$, so $n\\ge 7.6/(2\\cdot 0.0025)=1520$. Doubling $\\varepsilon$ to $0.1$ quarters the required $n$ because of the $\\varepsilon^2$ in the denominator.\n</div>\n",
       "refs": [
         {
           "id": "najafi-part1",
-          "label": "Lesson Ch. 4 invert"
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-ladder",
+      "title": "Playground: compare ladder rates",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Verify the arithmetic yourself</span>\nThe platform loads a Pyodide playground (CoursePlayground). Edit $\\varepsilon$, $n$, and a variance proxy; compare Markov-style $1/(n)$ proxies, Chebyshev, and Hoeffding.\n</div>\n<pre class=\"playground\">\nimport math\n\neps = 0.1\nn = 200\n# Bernoulli(1/2): variance 1/4, so Var(mean)=1/(4n)\nvar_mean = 1.0 / (4 * n)\n\n# Chebyshev: P(|mean-mu|>=eps) <= var / eps^2\ncheb = min(1.0, var_mean / (eps ** 2))\n\n# Hoeffding for [0,1] variables: 2 exp(-2 n eps^2)\nhoeff = min(1.0, 2 * math.exp(-2 * n * eps ** 2))\n\n# Crude Markov on |dev| needs E|dev| — use sqrt(var) as a loose stand-in for scale\nmarkov_proxy = min(1.0, math.sqrt(var_mean) / eps)\n\nprint(f\"n={n}, eps={eps}\")\nprint(f\"Chebyshev bound <= {cheb:.6f}\")\nprint(f\"Hoeffding bound <= {hoeff:.6f}\")\nprint(f\"scale/eps proxy (not a theorem) {markov_proxy:.6f}\")\nprint(\"Invert Hoeffding for delta=0.05:\", math.ceil(math.log(2 / 0.05) / (2 * eps ** 2)))\n</pre>\n<div class=\"box intuition\"><span class=\"label\">What you should see</span>\nAt moderate $n$, Hoeffding is tiny while Chebyshev is still $O(1/n)$. That gap is why bounded variables buy exponential tails.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-worked",
+      "title": "Worked numerical: Hoeffding vs Chebyshev",
+      "html": "<div class=\"box think\"><span class=\"label\">Orient</span>\nWe finally plug numbers into the two bounds we derived: Hoeffding’s $2e^{-2n\\varepsilon^2}$ for $[0,1]$ averages, and Chebyshev with the crude proxy $\\mathrm{Var}(X_i)\\le 1/4$ (the maximum variance of a $[0,1]$ r.v.). The point is not “which bound wins the beauty contest,” but to watch the <em>rate</em> as $n$ grows — exponential versus $1/n$ — with every substitution written out.\n</div>\n<div class=\"box example\"><span class=\"label\">Case $n=100$, $\\varepsilon=0.1$</span>\n<p>i.i.d. bits (or any $[0,1]$ variables), deviation level $\\varepsilon=0.1$, so $\\varepsilon^2=0.01$.</p>\n<ol>\n<li><strong>Hoeffding.</strong> The formula says $2\\exp(-2n\\varepsilon^2)$. Substitute $n=100$: the exponent is $-2\\cdot 100\\cdot 0.01=-2$. Thus $2e^{-2}$. Since $e^{-1}\\approx 0.3679$, we get $e^{-2}\\approx 0.1353$, and $2\\cdot 0.1353\\approx 0.2707$. So Hoeffding guarantees $\\mathbb{P}(|\\bar X-\\mathbb{E}\\bar X|\\ge 0.1)\\le 0.2707$.</li>\n<li><strong>Chebyshev.</strong> $\\mathrm{Var}(\\bar X)=\\mathrm{Var}(X_1)/n\\le (1/4)/n=1/(4n)$. With $n=100$ this is $1/400=0.0025$. Chebyshev reads $\\mathbb{P}(|\\bar X-\\mu|\\ge\\varepsilon)\\le\\mathrm{Var}(\\bar X)/\\varepsilon^2\\le 0.0025/0.01=0.25$.</li>\n</ol>\n<p>At this particular $(n,\\varepsilon)$, the crude Chebyshev number $0.25$ is slightly smaller than Hoeffding’s $0.2707$. That is <em>not</em> a paradox: Hoeffding never uses variance, only the range, so it can lose to a variance-aware bound at moderate $n$.</p>\n</div>\n<div class=\"box example\"><span class=\"label\">Raise $n$ to $400$, keep $\\varepsilon=0.1$</span>\n<ol>\n<li><strong>Hoeffding.</strong> Exponent $-2\\cdot 400\\cdot 0.01=-8$, so $2e^{-8}$. Now $e^{-8}\\approx 0.0003355$, hence $2e^{-8}\\approx 0.000671$. Roughly three orders of magnitude smaller than at $n=100$.</li>\n<li><strong>Chebyshev.</strong> $\\mathrm{Var}(\\bar X)\\le 1/(4\\cdot 400)=1/1600$. Then $1/(1600\\cdot 0.01)=1/16=0.0625$. Only a $4\\times$ improvement from quadrupling $n$, as expected from a $1/n$ bound.</li>\n</ol>\n<p>Exponential decay has taken over: $0.00067$ versus $0.0625$. For large $n$ (or smaller $\\varepsilon$ with $n\\varepsilon^2$ large), Hoeffding wins decisively under only a range assumption.</p>\n</div>\n<svg viewBox=\"0 0 420 160\" width=\"100%\" height=\"160\" role=\"img\" aria-label=\"Schematic tail decay\">\n  <text x=\"10\" y=\"20\" font-size=\"12\">schematic P(dev≥ε) vs n</text>\n  <path d=\"M40,120 C80,110 120,90 200,50 C260,25 320,15 380,10\" fill=\"none\" stroke=\"#1a3a5c\" stroke-width=\"2\"/>\n  <path d=\"M40,120 C100,100 180,80 380,55\" fill=\"none\" stroke=\"#6b1d1d\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"30\" font-size=\"11\" fill=\"#1a3a5c\">Hoeffding</text>\n  <text x=\"300\" y=\"70\" font-size=\"11\" fill=\"#6b1d1d\">Chebyshev</text>\n</svg>\n<div class=\"box whatif\"><span class=\"label\">Wrong range $[a,b]$?</span>\nIf the variables live in $[0,10]$ rather than $[0,1]$, each $(b_i-a_i)^2=100$. For the mean, the Hoeffding exponent becomes $-2n\\varepsilon^2/100$ instead of $-2n\\varepsilon^2$ — tails worsen by that factor of $100$ in the denominator. Always track the range; the SVG above is only a schematic of the shapes, not a calibrated plot of these two numbers.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$n=100$: Hoeffding $\\approx 0.2707$, Chebyshev $\\le 0.25$. $n=400$: Hoeffding $\\approx 0.00067$, Chebyshev $\\le 0.0625$. Same $\\varepsilon=0.1$, range $[0,1]$, variance proxy $1/4$.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "mit-hard-ps1-4",
+      "title": "Hard practice: MIT 18.657 PS1 Problem 4",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Real OCW problem (Rigollet, Fall 2015)</span>\n<strong>Problem 4 — Concentration</strong> (local mirror + OCW PDF in refs).<br/>\n(1) Packages $X_i\\in[0,1]$, $B_n=$ minimal number of unit bins. Show\n$\\mathbb{P}(|B_n-\\mathbb{E}B_n|\\ge t)\\le 2e^{-2t^2/n}$.<br/>\n(2) Vector means with $\\|X_i\\|\\le 1$, mean 0: sub-Gaussian tails / $O(1/\\sqrt{n})$ expectation bounds.<br/>\n(3) Rademacher / self-normalized flavor with $V=n^{-1}\\sum X_i^2$.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Walkthrough sketch for (1)</span>\n$B_n=f(X_1,\\dots,X_n)$. Changing one package’s size can change the optimal packing by at most one bin (you can always open/close at most one extra bin for that item). So McDiarmid constants $c_i=1$, $\\sum c_i^2=n$, and the stated bound is exactly McDiarmid.\n<em>Why not Hoeffding on a sum?</em> $B_n$ is not a sum of the $X_i$ — it is a nonlinear combinatorial functional; bounded differences is the right language.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Vector part intuition</span>\nFor (2), reduce norms carefully (often via a net or directly on $\\langle \\bar X, u\\rangle$ and union/integrate). The course takeaway: bounded vectors still concentrate; constants change with dimension/technique.\n</div>\n<div class=\"box further\"><span class=\"label\">Do not invent extras</span>\nOnly this MIT PS1 Problem 4 is listed as a hard problem in the research pack for this module. Full statement: OCW / <code>sources/open/mit-18657-ps1.pdf</code>.\n</div>\n",
+      "refs": [
+        {
+          "id": "mit-18657-ps1",
+          "label": "MIT 18.657 PS1"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        }
+      ]
+    },
+    {
+      "id": "hw-bridge-further",
+      "title": "HW1 bridge, quiz, further study",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Samples from course HW1</span>\n1(e) McDiarmid/Hoeffding on $\\widehat{F}_n(t)$ with $c_i=1/n$.\n4(c) Concentrate chromatic number with $c_i=1$.\n6(b)–(c) Amplification: Hoeffding on majority, invert for $N(\\gamma,\\varepsilon)$.\n</div>\n<div class=\"box result\"><span class=\"label\">Ladder takeaway</span>\nMarkov (mean) → Chebyshev (variance) → Chernoff/Hoeffding (MGF + bounds) → McDiarmid (Lipschitz of independents) → invert to $n(\\varepsilon,\\delta)$. Union bound adds $\\log M$ for finite classes.\n</div>\n<div class=\"box further\"><span class=\"label\">Further study</span>\nStatProofBook Markov/Chebyshev/Boole · Boucheron–Lugosi–Massart · concentration notes (local) · Mohri App. D · MIT 18.657 L3 (Azuma/Bernstein) · next modules: risk/ERM (07), GC (08), MoM (09).\n</div>\n<div class=\"box think\"><span class=\"label\">How to use this module on HW1</span>\nWhen a problem says “show a high-probability bound,” first ask: what structure do I have — nonnegativity, variance, bounded range, or bounded differences?\nThen pick the matching rung, write the local Markov/transform step (do not just name the inequality), and if the claim is a sample size, invert carefully including leading constants like the $2$ in two-sided Hoeffding.\nMIT PS1 Problem 4 is the stress test for McDiarmid thinking on a nonlinear functional (bin packing).\n</div><div class=\"box intuition\"><span class=\"label\">Voice check</span>\nIf your writeup starts with “by Hoeffding” and no setup of ranges/independence, you skipped the walkthrough standard this course wants. Rebuild the exponent from the product of MGFs or cite McDiarmid constants explicitly.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "mohri-fml",
+          "label": "Mohri FML"
+        },
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Chebyshev’s inequality is obtained by applying Markov to which nonnegative random variable?",
+          "choices": [
+            "e^{sX}",
+            "(X−μ)²",
+            "|X−μ|",
+            "1_{X≥t}"
+          ],
+          "answer": "(X−μ)²",
+          "why": "P(|X−μ|≥t)=P((X−μ)²≥t²)≤E[(X−μ)²]/t²."
+        },
+        {
+          "q": "For i.i.d. X_i in [0,1], Hoeffding gives P(|X̄−EX̄|≥ε) ≤ ?",
+          "choices": [
+            "2e^{−2nε²}",
+            "e^{−nε}/ε",
+            "Var(X̄)/ε",
+            "2e^{−nε}"
+          ],
+          "answer": "2e^{−2nε²}",
+          "why": "∑(b_i−a_i)²=n for the sum, and the mean scales to 2exp(−2nε²)."
+        },
+        {
+          "q": "In MIT PS1 bin packing, why does McDiarmid apply with c_i=1?",
+          "choices": [
+            "B_n is a sum of X_i",
+            "Changing one package changes B_n by at most 1",
+            "Packages are Gaussian",
+            "Union bound over bins"
+          ],
+          "answer": "Changing one package changes B_n by at most 1",
+          "why": "Bounded differences need a Lipschitz-in-each-coordinate property, not linearity."
+        },
+        {
+          "q": "Inverting 2e^{−2nε²}≤δ for n yields which leading term?",
+          "choices": [
+            "n ≥ log(2/δ)/(2ε²)",
+            "n ≥ δ/(2ε²)",
+            "n ≥ 2ε²/log(1/δ)",
+            "n ≥ ε² log(2/δ)"
+          ],
+          "answer": "n ≥ log(2/δ)/(2ε²)",
+          "why": "Take log: log 2 − 2nε² ≤ log δ ⇒ n ≥ log(2/δ)/(2ε²)."
         }
       ]
     }

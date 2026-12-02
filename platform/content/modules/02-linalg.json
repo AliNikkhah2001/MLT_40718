@@ -4,11 +4,91 @@
   "order": 2,
   "slides": [
     {
-      "id": "vectors-norms",
-      "title": "Vectors, inner products, norms",
-      "kicker": "Part 1 of MLT is mostly scalar concentration; norms appear more in Part 2 / Rademacher.",
-      "html": "\n<ul>\n<li>Vector $x\\in\\mathbb{R}^d$, inner product $\\langle x,y\\rangle=\\sum_i x_i y_i$</li>\n<li>Euclidean norm $\\|x\\|_2=\\sqrt{\\langle x,x\\rangle}$</li>\n<li>Lipschitz: $|f(x)-f(y)|\\le L\\|x-y\\|$ — the continuous analogue of bounded differences</li>\n</ul>\n<div class=\"box ok\"><span class=\"label\">For HW1</span>\nYou mainly need: summing coordinates, independence across coordinates, and\n“changing one coordinate moves $f$ by at most $c_i$” (McDiarmid).\n</div>\n",
+      "id": "ask-linalg",
+      "title": "What do we need from linear algebra?",
+      "html": "\n<div class=\"box think\"><span class=\"label\">What is this asking?</span>\nHW1’s combinatorial concentration problems are not about eigenvalues. They ask: if I change one coordinate of the input, how much can $f$ move?\nThat sensitivity is a Lipschitz-in-each-coordinate statement — the language of McDiarmid’s $c_i$.\n</div>\n<div class=\"box prereq\"><span class=\"label\">Two-hop map</span>\n<strong>Hop 0:</strong> vectors/norms; Lipschitz ↔ bounded differences; graph cut preview.<br/>\n<strong>Hop 1:</strong> inner product / Euclidean norm; changing one coordinate; bounded-differences constants $c_i$.<br/>\n<strong>Hop 2:</strong> coordinates as features; adjacency / cut viewpoint; why McDiarmid needs Lipschitz-in-each-coordinate.\nYou need hop 2 because “$c_i=1$” on chromatic number is a story about vertices, not a matrix identity.\n</div>\n<div class=\"box def\"><span class=\"label\">Glossary preview</span>\nA <dfn>norm</dfn> measures vector size. A <dfn>bounded-differences constant</dfn> $c_i$ upper-bounds how much $f$ changes when only coordinate $i$ changes.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: Lipschitz (coordinate sense)</span>\nA map is <dfn>Lipschitz</dfn> with constant $L$ if $|f(x)-f(y)|\\le L\\|x-y\\|$ in some norm.\nMcDiarmid uses a coordinatewise version: changing only coordinate $i$ moves $f$ by at most $c_i$ — Lipschitz-in-each-coordinate with constants $(c_i)$.\nGlobal Lipschitz implies some $c_i$, but combinatorial $f$ often have obvious $c_i$ without a clean global $L$.\n</div>\n",
       "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "history-linalg",
+      "title": "History & where norms meet concentration",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Arc</span>\nClassical linear algebra gives inner products and norms. High-dimensional probability (Vershynin HDP) and concentration books reuse that language for Lipschitz functions of independent coordinates.\nMcDiarmid’s inequality is the bridge HW1 cares about: combinatorial $f$ + independent randomness → sub-Gaussian tails via $\\sum c_i^2$.\n</div>\n<div class=\"box result\"><span class=\"label\">Applications</span>\nCourse: chromatic number, peaks, empirical CDF ($c_i=1/n$), cuts. Outside: algorithmic stability, graph functionals, robust statistics.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Thinking only in matrices?</span>\nUseful later for Part 2 / spectral methods, but HW1 Part-1 problems are mostly coordinate-Lipschitz stories.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why this module before 06</span>\nModule 06 states McDiarmid; here you learn to <em>find</em> $c_i$ on a toy $f$.\n</div>\n<!--unique-density-->\n<div class=\"box def\"><span class=\"label\">Glossary: sub-Gaussian tails</span>\nA centered random variable is <dfn>sub-Gaussian</dfn> with proxy $\\sigma^2$ if its tails decay at least as fast as a Gaussian’s — roughly $\\mathbb{P}(|X|\\ge t)\\le 2e^{-t^2/(2\\sigma^2)}$ (or an equivalent MGF bound).\nMcDiarmid’s conclusion is a sub-Gaussian-style tail for $f(X)-\\mathbb{E}f$ with proxy related to $\\sum c_i^2$.\n“Sub-Gaussian” names a tail shape; it does not mean $f$ is linear.\n</div>\n",
+      "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "shalev-uml",
+          "label": "Shalev–Shwartz UML"
+        }
+      ]
+    },
+    {
+      "id": "hop2-coordinates",
+      "title": "Hop 2: coordinates as features",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: coordinate / feature</span>\nA vector $x=(x_1,\\dots,x_n)$ has <strong>coordinates</strong> $x_i$. In learning they are features; in McDiarmid they are independent random inputs to $f$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$x=(1,0,2)$. Changing the third coordinate to $5$ yields $(1,0,5)$. Only one slot moved — that is the “one-coordinate change” thought experiment.\n</div>\n<div class=\"box step\"><span class=\"label\">Why this hop exists</span>\nBounded differences asks: for every fixed values of the other coordinates, how much can tweaking $x_i$ swing $f(x)$? You must think coordinatewise, not only “$\\|x-y\\|$ small.”\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dependent coordinates?</span>\nMcDiarmid’s classical statement needs independent inputs. Dependence breaks the martingale/exposure argument — different tools required.\n</div>\n<div class=\"box intuition\"><span class=\"label\">You need this because…</span>\nPeople quote “Lipschitz” globally ($|f(x)-f(y)|\\le L\\|x-y\\|$) and forget McDiarmid wants per-coordinate constants, which can be tighter and more combinatorial.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Coordinate thinking drill</span>\nBefore writing $c_i$, freeze all coordinates except $i$ and ask for the worst-case swing of $f$.\nThat bound must hold for every ambient configuration — not only “typical graphs.”\nDependence among coordinates breaks classical McDiarmid even if the swing bound still makes sense.\n</div>\n",
+      "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop2-adjacency-cut",
+      "title": "Hop 2: adjacency / cut viewpoint",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: cut / adjacency</span>\nFor a graph on $n$ vertices, an <strong>adjacency</strong> pattern of edges can be thought of as coordinates (edge indicators). A <strong>cut</strong> value counts edges leaving a set $S$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\nTwo vertices, one possible edge $X\\in\\{0,1\\}$. Cut size across the partition is $X$ itself. Changing that one edge flips the cut by at most 1.\n</div>\n<div class=\"box step\"><span class=\"label\">Link to HW1</span>\nBalanced cuts in ER graphs: many edge indicators; concentration uses Hoeffding/union (module 10) or sensitivity ideas. Chromatic number uses vertex exposure with $c_i\\le 1$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Dense vs sparse</span>\nConstants $c_i$ may stay $O(1)$ even if the graph is dense — what matters is the swing of $f$, not the number of edges alone.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why preview cuts here</span>\nSo module 10 is not the first time you see “edge = coordinate.”\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Edges as coordinates</span>\nViewing edge indicators as coordinates makes a fixed cut a sum — Hoeffding applies.\nChromatic number is not a sum of those indicators; vertex exposure is the sensitivity story.\nModule 10 reuses this vocabulary without redefining “coordinate.”\n</div>\n",
+      "refs": [
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "hop1-inner-norm",
+      "title": "Hop 1: inner products and Euclidean norm",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: inner product / $\\ell_2$ norm</span>\n$\\langle u,v\\rangle=\\sum_i u_i v_i$. Euclidean norm $\\|u\\|_2=\\sqrt{\\langle u,u\\rangle}$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up</span>\n$u=(3,4)$, $\\|u\\|_2=5$. $u=(1,1,1)$, $\\|u\\|_2=\\sqrt{3}$.\n</div>\n<div class=\"box step\"><span class=\"label\">Cauchy–Schwarz (local use)</span>\n$|\\langle u,v\\rangle|\\le\\|u\\|_2\\|v\\|_2$. <em>Why we care lightly:</em> Lipschitz of linear functionals $x\\mapsto\\langle w,x\\rangle$ has constant related to $\\|w\\|$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Other norms?</span>\n$\\|u\\|_\\infty=\\max_i|u_i|$ and $\\|u\\|_1=\\sum|u_i|$ appear in robustness / sparse models. McDiarmid itself is not tied to $\\ell_2$.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Keep norms in the toolkit</span>\nVershynin §1.2 refreshes this; HW1 mostly needs the coordinate story more than spectral norms.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Norms as background</span>\n$\\ell_2$ norms and Cauchy–Schwarz matter for linear predictors and later Rademacher bounds.\nFor HW1 coloring/peaks, spend time on one-coordinate differences instead of singular values.\nKeeping both pictures avoids “I studied LA but cannot find $c_i$.”\n\n$u=(3,4)$ has $\\|u\\|_2=5$. Linear functional $x\\mapsto\\langle u,x\\rangle$ changes by at most $5\\|\\Delta x\\|_2$ — global Lipschitz in $\\ell_2$.\nCoordinatewise, changing one coordinate of $x$ by at most $1$ swings the functional by at most $|u_i|$.\nMcDiarmid prefers that coordinate story even when a global Lipschitz constant exists.\n</div>\n",
+      "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
         {
           "type": "video",
           "id": "3b1b-essence-la",
@@ -16,50 +96,186 @@
         },
         {
           "id": "shalev-uml",
-          "label": "UML appendices"
+          "label": "Shalev–Shwartz UML"
         }
       ]
     },
     {
-      "id": "matrices-light",
-      "title": "Matrices (light touch)",
-      "html": "\n<p>Matrix–vector products and PSD quadratic forms show up in convex ERM and later high-dimensional statistics.\nFor HW1 coloring / cuts, think combinatorial matrices (adjacency) only as intuition.</p>\n<p class=\"kicker\">If a slide later says “Lipschitz in Euclidean norm,” translate to:\nsmall input move ⇒ small output move — same spirit as McDiarmid’s $c_i$.</p>\n",
-      "refs": [
-        {
-          "type": "video",
-          "id": "3b1b-essence-la",
-          "label": "Essence of linear algebra"
-        }
-      ]
-    },
-    {
-      "id": "lipschitz-mcdiarmid",
-      "title": "Lipschitz ↔ bounded differences",
-      "html": "\n<p>Continuous world: $|f(x)-f(y)|\\le L\\|x-y\\|$.</p>\n<p>Discrete sample world (McDiarmid): change one coordinate $x_i$ by any amount in its range,\nand $f$ moves by at most $c_i$. Then\n$$\\mathbb{P}(|f-\\mathbb{E}f|\\ge t)\\le 2\\exp\\Big(-\\frac{2t^2}{\\sum_i c_i^2}\\Big).$$</p>\n<div class=\"box def\"><span class=\"label\">Dictionary</span>\n<ul>\n<li>$\\widehat F_n$: one sample flip changes the average by $1/n$ ⇒ $c_i=1/n$</li>\n<li>Chromatic number under vertex exposure: $c_i\\le 1$</li>\n<li>Peak indicators: one $X_i$ touches three triples ⇒ $c_i=3$</li>\n</ul>\n</div>\n",
+      "id": "hop1-one-coord",
+      "title": "Hop 1: changing one coordinate",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\nFix $x=(x_1,\\dots,x_n)$. Replace $x_i$ by $x_i'$ to get $x^{(i)}$. The difference $|f(x)-f(x^{(i)})|$ is the swing from coordinate $i$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up: average</span>\n$f(x)=n^{-1}\\sum_j x_j$ with $x_j\\in[0,1]$. Changing one coordinate changes $f$ by at most $1/n$. So $c_i=1/n$.\n</div>\n<div class=\"box example\"><span class=\"label\">Warm-up: max</span>\n$f(x)=\\max_j x_j$ on $[0,1]^n$. Changing one coordinate changes the max by at most $1$, so $c_i\\le 1$ (often loose if that coordinate was not the unique max).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Looking only at typical $x$?</span>\n$c_i$ must work for <em>every</em> configuration of the other coordinates — worst case, not average case.\n</div>\n<div class=\"box intuition\"><span class=\"label\">This is the McDiarmid homework skill</span>\nBefore naming the inequality, write the one-coordinate difference bound.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Mean vs max swings</span>\nMean: dilution by $1/n$. Max: swing up to the full range of that coordinate.\nCompute both on $[0,1]^n$ whenever you relearn McDiarmid so the $\\sum c_i^2$ contrast sticks.\nWorst-case $c_i$ for the max is $1$ even if changing a non-max coordinate “usually” does nothing.\n</div>\n",
       "refs": [
         {
           "id": "concentration-intro",
-          "label": "McDiarmid"
+          "label": "Concentration notes"
         },
         {
-          "type": "video",
-          "id": "3b1b-essence-la",
-          "label": "Norms intuition"
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
         }
       ]
     },
     {
-      "id": "adjacency-cuts",
-      "title": "Adjacency / cut view of graphs",
-      "html": "\n<p>An undirected graph on $n$ vertices can be stored as a symmetric $0/1$ adjacency matrix $A$.\nA cut $(S,S^c)$ looks at the sum of possible cross-edges\n$\\sum_{i\\in S,\\,j\\notin S} A_{ij}$.</p>\n<p>In $G(n,p)$ those $A_{ij}$ are i.i.d. Bernoullis — so cut densities are empirical means,\nand Hoeffding applies with $m=|S|(n-|S|)$ trials.</p>\n",
+      "id": "hop1-ci-mcdiarmid",
+      "title": "Hop 1: bounded-differences constants $c_i$",
+      "html": "\n<div class=\"box def\"><span class=\"label\">Glossary: bounded differences</span>\n$f$ has bounded differences with constants $c_i$ if $|f(x)-f(x^{(i)})|\\le c_i$ for all $x,x^{(i)}$ differing only at $i$.\n</div>\n<div class=\"box step\"><span class=\"label\">Why McDiarmid needs this</span>\nIndependent inputs $X_1,\\dots,X_n$ and such an $f$ yield\n$\\mathbb{P}(|f(X)-\\mathbb{E}f|\\ge t)\\le 2\\exp(-2t^2/\\sum_i c_i^2)$.\n<em>Why:</em> exposing one coordinate at a time builds a martingale with bounded increments (module 06).\n</div>\n<div class=\"box example\"><span class=\"label\">Empirical CDF at fixed $t$</span>\n$f=\\widehat{F}_n(t)=n^{-1}\\sum_i \\mathbf{1}_{\\{X_i\\le t\\}$ ⇒ $c_i=1/n$, $\\sum c_i^2=1/n$, Hoeffding-scale tails.\n</div>\n<div class=\"box whatif\"><span class=\"label\">One huge $c_i$?</span>\nIf some $c_j=\\Theta(1)$ while you hoped for $1/n$ rates, the denominator $\\sum c_i^2$ stays large and tails worsen. Find tighter $c_i$ or a different $f$.\n</div>\n<div class=\"box result\"><span class=\"label\">Put together</span>\n$\\boxed{c_i=\\sup|f(x)-f(x^{(i)})|}$ then plug into McDiarmid.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Why sum of squares enters the exponent</span>\nMartingale increments bounded by $c_i$ produce a Hoeffding-style product whose log sums terms like $c_i^2$.\n<em>Why not $\\sum c_i$:</em> the exponent comes from optimizing an MGF/Hoeffding-lemma bound, quadratic in increment sizes.\nOne huge $c_j$ dominates $\\sum c_i^2$ and ruins rates — hunt tighter constants.\n\n$\\widehat{F}_n(t)$ changes by at most $1/n$ when one sample is replaced, for every $t$.\nThen $\\sum c_i^2=1/n$, matching Hoeffding’s $e^{-2nt^2}$ scale for a single $t$.\nIf someone quotes $c_i=1$, they forgot the $1/n$ normalization — a common slip on empirical-process HW.\n</div>\n",
       "refs": [
         {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
           "id": "najafi-part1",
-          "label": "HW cut problems"
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "diagram-ci",
+      "title": "Diagram: one-coordinate exposure",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Picture McDiarmid’s setup</span>\nImagine $n$ slots. Flip slot $i$; $f$ moves by at most $c_i$. The exponent uses $\\sum c_i^2$ like a variance proxy.\n</div>\n<svg viewBox=\"0 0 460 140\" width=\"100%\" height=\"140\" role=\"img\" aria-label=\"Coordinate exposure\">\n  <rect x=\"20\" y=\"40\" width=\"50\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <rect x=\"90\" y=\"40\" width=\"50\" height=\"40\" fill=\"#f5e8e8\" stroke=\"#6b1d1d\"/>\n  <rect x=\"160\" y=\"40\" width=\"50\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <rect x=\"230\" y=\"40\" width=\"50\" height=\"40\" fill=\"#e8eef5\" stroke=\"#1a3a5c\"/>\n  <text x=\"30\" y=\"65\" font-size=\"12\">x1</text>\n  <text x=\"100\" y=\"65\" font-size=\"12\">x2'</text>\n  <text x=\"170\" y=\"65\" font-size=\"12\">x3</text>\n  <text x=\"240\" y=\"65\" font-size=\"12\">x4</text>\n  <text x=\"320\" y=\"55\" font-size=\"12\">|Δf| ≤ c2</text>\n  <path d=\"M140,60 L300,60\" stroke=\"#6b1d1d\" stroke-width=\"2\"/>\n</svg>\n<div class=\"box example\"><span class=\"label\">Peaks preview</span>\nIf one $X_i$ affects at most three peak indicators, a valid choice is $c_i=3$ (HW1 style).\n</div>\n<div class=\"box whatif\"><span class=\"label\">Overlapping influences</span>\nDependencies among indicators are fine — McDiarmid does not need $f$ to be a sum, only the $c_i$ bounds.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Exposure picture</span>\nThe highlighted slot is the only one that changed; $|\\Delta f|\\le c_i$ must hold no matter what the other slots contain.\nPeaks with $c_i=3$ means three indicators can flip when that slot moves.\nOverlaps among indicators are allowed — McDiarmid never required $f$ to be a sum.\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "numeric-ci",
+      "title": "Worked numeric: average vs max",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Orient</span>\n$n=100$, compare $\\sum c_i^2$ for the mean and for the max on $[0,1]^n$.\n</div>\n<div class=\"box step\"><span class=\"label\">Mean</span>\n$c_i=1/100$, $\\sum c_i^2=100\\cdot(1/100)^2=1/100=0.01$. McDiarmid: $2\\exp(-2t^2/0.01)=2e^{-200 t^2}$. At $t=0.1$, bound $2e^{-2}=2/e^2\\approx 0.27$.\n</div>\n<div class=\"box step\"><span class=\"label\">Max</span>\n$c_i=1$, $\\sum c_i^2=100$. Bound $2\\exp(-2t^2/100)$. At $t=0.1$, exponent $-0.002$, bound $\\approx 2$ — useless. Need larger $t$ (order $\\sqrt{n}$) for nontrivial tails.\n</div>\n<div class=\"box intuition\"><span class=\"label\">Why</span>\nMax is sensitive at scale 1 per coordinate; mean dilutes by $1/n$. Same inequality, different usefulness.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Rescaling max?</span>\nSometimes study $\\max/\\log n$ etc.; the $c_i$ change with the functional you chose.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Reading mean-vs-max numbers</span>\nAt $n=100$, $t=0.1$, the mean’s McDiarmid bound is order $e^{-2}$ while the max’s is nearly useless.\nThat is the functional, not a bug: max needs deviations of order $\\sqrt{n}$ for nontrivial tails under $c_i=1$.\nKeep this numeric pair next to the $c_i$ definition.\n\nFor the max with $n=100$, $c_i=1$, want $2e^{-2t^2/100}\\le0.05$.\nThen $e^{-2t^2/100}\\le0.025$, $2t^2/100\\ge\\ln(40)\\approx3.69$, $t^2\\ge184.5$, $t\\gtrsim13.6$ — huge compared to the mean’s $t=0.1$ world.\nThat calculation is the point of the numeric slide.\n\nThe mean-versus-max comparison is my favorite McDiarmid teaching example because the inequality is identical while usefulness flips.\nStudents who only memorize the exponential form never notice that constants decide whether a deviation of one tenth is easy or impossible.\nI recompute the max threshold needed for a five percent bound whenever I feel fuzzy, because the algebra is short and the moral is huge.\nChanging the functional changes the constants; changing the constants changes the sample size story.\nThat moral transfers straight into coloring and peaks on the homework applications module.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        }
+      ]
+    },
+    {
+      "id": "playground-ci",
+      "title": "Playground: find $c_i$ and the exponent",
+      "html": "\n<div class=\"box think\"><span class=\"label\">Experiment</span>\nPick a mode: mean or max. Print $c_i$, $\\sum c_i^2$, and McDiarmid’s bound at a chosen $t$.\n</div>\n<pre class=\"playground\">\nimport math\n\nn = 100\nt = 0.1\nmode = \"mean\"  # or \"max\"\nif mode == \"mean\":\n    c = 1.0 / n\nelse:\n    c = 1.0\nsum_c2 = n * c * c\nbound = min(1.0, 2 * math.exp(-2 * t * t / sum_c2))\nprint(f\"mode={mode} c_i={c} sum c_i^2={sum_c2}\")\nprint(f\"McDiarmid bound at t={t}: {bound:.6f}\")\n</pre>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nSwitch to max; raise $t$ until the bound drops below $0.05$. Roughly $t\\sim\\sqrt{(n/2)\\log(40)}$.\n</div>\n<!--unique-density-->\n<div class=\"box intuition\"><span class=\"label\">Orient: what c_i does to the exponent</span>\nSwitching from mean to max multiplies each $c_i$ by $n$, hence multiplies $\\sum c_i^2$ by $n^2$, which wrecks the exponent at fixed $t$.\n<em>Why this cell exists:</em> sensitivity constants are the entire rate, not cosmetics.\nRaise $t$ for the max until the bound becomes useful — that $t$ scale is the lesson.\n</div>\n",
+      "refs": [
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-la",
+          "label": "3Blue1Brown linear algebra"
+        }
+      ]
+    },
+    {
+      "id": "hw-sample-linalg",
+      "title": "HW sample: coloring & peaks",
+      "html": "\n<div class=\"box hwq\"><span class=\"label\">Sample from HW1</span>\nProblem 4 (coloring): argue $\\chi(G)-\\chi(G-v)\\in\\{0,1\\}$ so vertex exposure has $c_i\\le 1$.\nProblem 5 (peaks): one $X_i$ affects at most three peak indicators ⇒ $c_i=3$.\n</div>\n<div class=\"box hwsol\"><span class=\"label\">Sketch</span>\nColoring: removing/adding a vertex changes chromatic number by at most 1 (you never need more than one extra color for that vertex’s constraints in the difference argument used on the homework).\nPeaks: write the peak indicators that mention index $i$; at most three involve $i$.\n</div>\n<div class=\"box practice\"><span class=\"label\">Practice</span>\nLet $f(X_1,\\dots,X_n)=\\max_i X_i$ with $X_i\\in[0,1]$. What is a valid $c_i$? Answer: $c_i\\le 1$.\n</div>\n<div class=\"box whatif\"><span class=\"label\">Using Hoeffding on χ(G) as if it were a sum?</span>\nIllegal — $\\chi(G)$ is not a sum of independent edge bits. Bounded differences is the right language.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">Coloring and peaks as c_i stories</span>\nColoring: argue $\\chi$ changes by at most $1$ under vertex exposure.\nPeaks: count how many peak indicators mention index $i$ (at most three) — that counting <em>is</em> the Lipschitz proof.\nNeither argument is “by Hoeffding on edges.”\n</div>\n",
+      "refs": [
+        {
+          "id": "hw1-theory-guide",
+          "label": "HW1 theory guide"
+        },
+        {
+          "id": "najafi-part1",
+          "label": "Course Part 1 notes"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        }
+      ]
+    },
+    {
+      "id": "quiz-further-linalg",
+      "title": "Micro-quiz & further study",
+      "html": "\n<div class=\"box result\"><span class=\"label\">Takeaway</span>\nCoordinates → one-coordinate swings → $c_i$ → McDiarmid via $\\sum c_i^2$. Norms/inner products are background; cuts/adjacency preview HW apps.\n</div>\n<div class=\"box further\"><span class=\"label\">Further</span>\nVershynin HDP §1.2 · concentration notes · Boucheron–Lugosi–Massart · 3Blue1Brown LA · modules 06 and 10.\n</div>\n<!--unique-density-->\n<div class=\"box think\"><span class=\"label\">After quiz: recompute one c_i</span>\nIf you miss $\\sum c_i^2$, re-derive McDiarmid’s form from the slide and plug the mean example.\nModule 06 proves the inequality; this module only trains finding $c_i$.\nModule 10 stress-tests the same skill on HW objects.\n\nOn scrap paper: define $f$, argue $|f(x)-f(x^{(i)})|\\le c_i$, write $\\sum c_i^2$, then (and only then) invoke McDiarmid’s exponential.\nIf the writeup starts with “by McDiarmid” and no $c_i$, it fails the walkthrough standard.\nModule 10 will grade that habit on coloring and peaks.\n\nMy pre-exam ritual is to pick a random functional and argue one-coordinate sensitivity on blank paper in under three minutes.\nIf I cannot, I do not yet know this module, regardless of quiz score.\nSub-Gaussian language on the history slide is only a tail-shape nickname for the McDiarmid conclusion; I will not hide behind the nickname without constants.\nInner products stay in the toolkit for later linear classes, but they are not the star of homework one.\nModules six and ten assume this sensitivity habit is automatic.\n</div>\n",
+      "refs": [
+        {
+          "id": "vershynin-hdp",
+          "label": "Vershynin HDP"
+        },
+        {
+          "id": "concentration-intro",
+          "label": "Concentration notes"
+        },
+        {
+          "id": "boucheron-concentration",
+          "label": "Boucheron–Lugosi–Massart",
+          "url": "https://stephane-v-boucheron.fr/publication/mr-3185193/"
+        },
+        {
+          "type": "video",
+          "id": "3b1b-essence-la",
+          "label": "3Blue1Brown linear algebra"
         },
         {
           "id": "hw1-theory-guide",
-          "label": "HW1 guide"
+          "label": "HW1 theory guide"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "For the average of n bounded [0,1] coordinates, a valid c_i is?",
+          "choices": [
+            "1",
+            "1/n",
+            "n",
+            "√n"
+          ],
+          "answer": "1/n",
+          "why": "Changing one coordinate changes the mean by at most 1/n."
+        },
+        {
+          "q": "McDiarmid’s exponent uses which quantity?",
+          "choices": [
+            "∑ c_i",
+            "∑ c_i²",
+            "max c_i only",
+            "∏ c_i"
+          ],
+          "answer": "∑ c_i²",
+          "why": "Bound is 2exp(−2t²/∑c_i²)."
+        },
+        {
+          "q": "Why is Hoeffding-on-a-sum the wrong first tool for χ(G)?",
+          "choices": [
+            "χ(G) is always Gaussian",
+            "χ(G) is not a sum of independent edge bits; use bounded differences",
+            "Graphs have no edges",
+            "c_i must be zero"
+          ],
+          "answer": "χ(G) is not a sum of independent edge bits; use bounded differences",
+          "why": "Combinatorial functionals need sensitivity constants."
+        },
+        {
+          "q": "Bounded-differences c_i must hold…",
+          "choices": [
+            "Only in expectation",
+            "For every configuration of the other coordinates",
+            "Only at the mean vector",
+            "Only when n is even"
+          ],
+          "answer": "For every configuration of the other coordinates",
+          "why": "Worst-case one-coordinate Lipschitz."
         }
       ]
     }
