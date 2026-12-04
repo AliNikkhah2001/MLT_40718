@@ -2,6 +2,8 @@
 """Emit HW1 walkthrough markdown, LaTeX, and HTML from walkthrough_data.
 
 Run:  python3 _emit_walkthrough.py   (then latexmk -pdf hw1-theory-qa.tex)
+Math in the HTML is typeset at build time (inline SVG, no JavaScript needed): run `npm install` once in this
+folder (mathjax-full, see package.json); without node the page falls back to runtime MathJax.
 """
 from __future__ import annotations
 
@@ -9,7 +11,7 @@ import html
 import re
 from pathlib import Path
 
-from walkgen_common import PREAMBLE, html_text, mathjax_head, tex_text
+from walkgen_common import PREAMBLE, html_text, mathjax_head, prerender_math, tex_text
 from walkthrough_data import COURSE, HW, INTRO, PROBLEMS, TERM
 
 ROOT = Path(__file__).resolve().parent
@@ -173,7 +175,7 @@ def main() -> None:
     OUT_MD.write_text(emit_md(), encoding="utf-8")
     OUT_PRE.write_text(PREAMBLE, encoding="utf-8")
     OUT_TEX.write_text(emit_tex(), encoding="utf-8")
-    OUT_HTML.write_text(emit_html(), encoding="utf-8")
+    OUT_HTML.write_text(prerender_math(emit_html()), encoding="utf-8")
     for p in (OUT_MD, OUT_PRE, OUT_TEX, OUT_HTML):
         print(f"Wrote {p}")
 
