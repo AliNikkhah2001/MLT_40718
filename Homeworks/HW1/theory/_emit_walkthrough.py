@@ -172,6 +172,7 @@ def emit_html() -> str:
     <a href="./MLT_HW1.pdf">HW1 PDF</a>
     <a href="./study/hw1-theory-guide.html">Study guide</a>
     <a href="./theory-solutions.html" aria-current="page">Theory solutions</a>
+    <a href="./theory-solutions-handwrite.html">Handwriting sheet</a>
     <a href="./theory/hw1-theory-qa.pdf">Solutions PDF</a>
   </nav>
   <p class="crumb">{html.escape(COURSE)} · {html.escape(HW)}</p>
@@ -182,6 +183,7 @@ def emit_html() -> str:
     <span>Handout: <a href="./MLT_HW1.pdf">MLT_HW1.pdf</a></span>
     <span>Markdown: <a href="./theory/solutions-walkthrough.md">solutions-walkthrough.md</a></span>
     <span>LaTeX/PDF: <a href="./theory/hw1-theory-qa.tex">tex</a> · <a href="./theory/hw1-theory-qa.pdf">pdf</a></span>
+    <span>Handwriting: <a href="./theory-solutions-handwrite.html">HTML</a> · <a href="./theory/hw1-theory-handwrite.pdf">PDF</a></span>
   </div>
   <div class="fold-toolbar"><button type="button" id="expand-all">Expand all</button><button type="button" id="collapse-all">Collapse all</button></div>
   <nav aria-label="Contents">
