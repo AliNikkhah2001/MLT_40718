@@ -67,7 +67,7 @@ details.qa .summary-title { font-weight: 600; }
   border-left: 3px solid var(--line);
 }
 .qa-body em, .qa-body i { color: #3a3548; }
-.think, .example, .corner, .step, .notation, .inwords {
+.think, .example, .corner, .step, .notation, .inwords, .watch {
   margin: .85rem 0;
   padding: .7rem .9rem;
   border-radius: 5px;
@@ -84,6 +84,19 @@ details.qa .summary-title { font-weight: 600; }
   font-style: italic;
   color: #6a5430;
   font-weight: 600;
+}
+.watch {
+  background: #faf6f0;
+  border-color: #e0d0b0;
+  border-style: dashed;
+  font-style: italic;
+  color: #5a4a32;
+}
+.watch::before {
+  content: "Watch the notation. ";
+  font-style: italic;
+  color: #8a5a12;
+  font-weight: 700;
 }
 .inwords {
   background: #eef6f4;

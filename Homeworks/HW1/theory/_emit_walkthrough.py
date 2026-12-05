@@ -17,11 +17,12 @@ from walkthrough_data import COURSE, HW, INTRO, PROBLEMS, TERM
 
 
 def _with_hints(prob_num: int, part: dict) -> dict:
-    """Attach optional notation / in_words hints for this part."""
+    """Attach optional notation / watch / in_words hints for this part."""
     out = dict(part)
     hint = HINTS.get((prob_num, part["id"]))
     if hint:
         out.setdefault("notation", hint.get("notation", ""))
+        out.setdefault("watch", hint.get("watch", ""))
         out.setdefault("in_words", hint.get("in_words", ""))
     return out
 
@@ -40,6 +41,8 @@ def render_body_md(part: dict) -> str:
     lines = [f"*What is being asked.* {part['asking']}\n"]
     if part.get("notation"):
         lines.append(f"**Notation hint.** {part['notation']}\n")
+    if part.get("watch"):
+        lines.append(f"*Watch the notation.* {part['watch']}\n")
     if part.get("in_words"):
         lines.append(f"**In words.** {part['in_words']}\n")
     lines.append(f"**Warm-up.** {part['example']}\n")
@@ -55,6 +58,8 @@ def render_body_tex(part: dict) -> str:
     c = ["\\begin{thinkbox}\n" + tex_text(part["asking"]) + "\n\\end{thinkbox}\n"]
     if part.get("notation"):
         c.append("\\begin{notationbox}\n" + tex_text(part["notation"]) + "\n\\end{notationbox}\n")
+    if part.get("watch"):
+        c.append("\\begin{watchbox}\n" + tex_text(part["watch"]) + "\n\\end{watchbox}\n")
     if part.get("in_words"):
         c.append("\\begin{inwordsbox}\n" + tex_text(part["in_words"]) + "\n\\end{inwordsbox}\n")
     c.append("\\begin{exbox}\n" + tex_text(part["example"]) + "\n\\end{exbox}\n")
@@ -71,6 +76,8 @@ def render_body_html(part: dict) -> str:
     c = [f'<div class="think">{html_text(part["asking"])}</div>\n']
     if part.get("notation"):
         c.append(f'<div class="notation">{html_text(part["notation"])}</div>\n')
+    if part.get("watch"):
+        c.append(f'<div class="watch">{html_text(part["watch"])}</div>\n')
     if part.get("in_words"):
         c.append(f'<div class="inwords">{html_text(part["in_words"])}</div>\n')
     c.append(f'<div class="example">{html_text(part["example"])}</div>\n')
