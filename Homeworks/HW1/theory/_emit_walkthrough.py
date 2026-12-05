@@ -11,8 +11,19 @@ import html
 import re
 from pathlib import Path
 
+from hints_data import HINTS
 from walkgen_common import PREAMBLE, html_text, mathjax_head, prerender_math, tex_text
 from walkthrough_data import COURSE, HW, INTRO, PROBLEMS, TERM
+
+
+def _with_hints(prob_num: int, part: dict) -> dict:
+    """Attach optional notation / in_words hints for this part."""
+    out = dict(part)
+    hint = HINTS.get((prob_num, part["id"]))
+    if hint:
+        out.setdefault("notation", hint.get("notation", ""))
+        out.setdefault("in_words", hint.get("in_words", ""))
+    return out
 
 ROOT = Path(__file__).resolve().parent
 HW1 = ROOT.parent
@@ -26,7 +37,12 @@ MATHJAX_LOCAL = "../../assets/vendor/mathjax/es5/tex-chtml.js"
 
 
 def render_body_md(part: dict) -> str:
-    lines = [f"*What is being asked.* {part['asking']}\n", f"**Warm-up.** {part['example']}\n"]
+    lines = [f"*What is being asked.* {part['asking']}\n"]
+    if part.get("notation"):
+        lines.append(f"**Notation hint.** {part['notation']}\n")
+    if part.get("in_words"):
+        lines.append(f"**In words.** {part['in_words']}\n")
+    lines.append(f"**Warm-up.** {part['example']}\n")
     for i, step in enumerate(part["steps"], 1):
         lines.append(f"**Step {i}.** {step['text']}")
         lines.append(f"\n\n*{step['why']}*\n" if step.get("why") else "")
@@ -36,8 +52,12 @@ def render_body_md(part: dict) -> str:
 
 
 def render_body_tex(part: dict) -> str:
-    c = ["\\begin{thinkbox}\n" + tex_text(part["asking"]) + "\n\\end{thinkbox}\n",
-         "\\begin{exbox}\n" + tex_text(part["example"]) + "\n\\end{exbox}\n"]
+    c = ["\\begin{thinkbox}\n" + tex_text(part["asking"]) + "\n\\end{thinkbox}\n"]
+    if part.get("notation"):
+        c.append("\\begin{notationbox}\n" + tex_text(part["notation"]) + "\n\\end{notationbox}\n")
+    if part.get("in_words"):
+        c.append("\\begin{inwordsbox}\n" + tex_text(part["in_words"]) + "\n\\end{inwordsbox}\n")
+    c.append("\\begin{exbox}\n" + tex_text(part["example"]) + "\n\\end{exbox}\n")
     for i, step in enumerate(part["steps"], 1):
         c.append(f"\\stephead{{Step {i}}} {tex_text(step['text'])}\n")
         if step.get("why"):
@@ -48,8 +68,12 @@ def render_body_tex(part: dict) -> str:
 
 
 def render_body_html(part: dict) -> str:
-    c = [f'<div class="think">{html_text(part["asking"])}</div>\n',
-         f'<div class="example">{html_text(part["example"])}</div>\n']
+    c = [f'<div class="think">{html_text(part["asking"])}</div>\n']
+    if part.get("notation"):
+        c.append(f'<div class="notation">{html_text(part["notation"])}</div>\n')
+    if part.get("in_words"):
+        c.append(f'<div class="inwords">{html_text(part["in_words"])}</div>\n')
+    c.append(f'<div class="example">{html_text(part["example"])}</div>\n')
     for i, step in enumerate(part["steps"], 1):
         c.append(f'<div class="step">\n<span class="step-title">Step {i}.</span>\n<p>{html_text(step["text"])}</p>\n')
         if step.get("why"):
@@ -67,6 +91,7 @@ def emit_md() -> str:
         if prob.get("setup"):
             out.append(prob["setup"] + "\n")
         for part in prob["parts"]:
+            part = _with_hints(prob["num"], part)
             out.append(f"\n### ({part['id']}) {part['title']}\n")
             out.append(f"\n**Question.** {part['question']}\n")
             out.append("\n" + render_body_md(part))
@@ -85,6 +110,7 @@ def emit_tex() -> str:
         if prob.get("setup"):
             out += [tex_text(prob["setup"]), ""]
         for part in prob["parts"]:
+            part = _with_hints(prob["num"], part)
             sub = f"({part['id']}) {tex_text(part['title'])}"
             out.append(rf"\subsection*{{{sub}}}\addcontentsline{{toc}}{{subsection}}{{{sub}}}")
             out += [r"\begin{hwqbox}", tex_text(part["question"]), r"\end{hwqbox}",
@@ -104,6 +130,7 @@ def emit_html() -> str:
         if prob.get("setup"):
             body.append(f'<p class="lede">{html_text(prob["setup"])}</p>')
         for part in prob["parts"]:
+            part = _with_hints(prob["num"], part)
             qid = f'q{prob["num"]}{part["id"]}'
             pt = html_text(part["title"])
             body.append(

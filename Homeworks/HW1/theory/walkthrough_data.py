@@ -4,7 +4,7 @@
 COURSE = r'''MLT 40718 · Machine Learning Theory'''
 HW = r'''Homework 1'''
 TERM = r'''Fall 1405 · Sharif CE'''
-INTRO = r'''Every part of Homework 1, written out in full: what is being asked, a small example, the derivation step by step with the reason for each step, a corner case, and the conclusion. Named inequalities (Hoeffding, McDiarmid, Borel--Cantelli) are stated precisely before they are used.'''
+INTRO = r'''Every part of Homework 1, written out in full: what is being asked, a notation hint (symbols in plain language), an in-words paraphrase, a small example, the derivation step by step with the reason for each step, a corner case, and the conclusion. Named inequalities (Hoeffding, McDiarmid, Borel--Cantelli) are stated precisely before they are used.'''
 
 PROBLEMS = [
     {

@@ -2,7 +2,7 @@
 
 *Fall 1405 · Sharif CE*
 
-Every part of Homework 1, written out in full: what is being asked, a small example, the derivation step by step with the reason for each step, a corner case, and the conclusion. Named inequalities (Hoeffding, McDiarmid, Borel--Cantelli) are stated precisely before they are used.
+Every part of Homework 1, written out in full: what is being asked, a notation hint (symbols in plain language), an in-words paraphrase, a small example, the derivation step by step with the reason for each step, a corner case, and the conclusion. Named inequalities (Hoeffding, McDiarmid, Borel--Cantelli) are stated precisely before they are used.
 
 
 ---
@@ -19,6 +19,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 
 *What is being asked.* Spell out the three objects that make ``probability'' a mathematical object: outcomes, legal events, and a countably additive measure.
+
+**Notation hint.** $\Omega$ = sample space (all possible outcomes). $\omega\in\Omega$ = one outcome. $\mathcal{F}$ = $\sigma$-algebra = the legal events. $2^\Omega$ = all subsets of $\Omega$. $A^c$ = complement of $A$. $\mathbb{P}$ = probability. Countable additivity: for pairwise disjoint $A_n$, $\mathbb{P}(\bigcup_n A_n)=\sum_n\mathbb{P}(A_n)$.
+
+**In words.** In words: a probability space is just ``what can happen,'' ``which questions about outcomes are allowed,'' and ``how much mass each allowed question gets.'' Finite coin-toss examples hide the $\sigma$-algebra; once $\Omega$ is continuous you need it.
 
 **Warm-up.** Coin toss: $\Omega=\{H,T\}$, $\mathcal{F}=\{ \emptyset,\{H\},\{T\},\Omega\}$, $\mathbb{P}(\{H\})=\mathbb{P}(\{T\})=1/2$. Every subset is an event here because $\Omega$ is finite.
 
@@ -50,6 +54,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 *What is being asked.* Show that probability respects nested decreasing limits: the mass of the infinite intersection equals the limit of the masses.
 
+**Notation hint.** $B_1\supseteq B_2\supseteq\cdots$ means nested decreasing events. $\bigcap_k B_k$ = outcomes that stay in every $B_k$ forever. $D_k:=B_k\setminus B_{k+1}$ = the ``shell'' of points that leave exactly at step $k$. $B_\infty$ is shorthand for the infinite intersection.
+
+**In words.** In words: if events shrink, their probabilities shrink to the probability of whatever is left in the end. The proof peels the nest into disjoint shells so countable additivity can talk about an infinite sum whose tail goes to zero.
+
 **Warm-up.** Let $\Omega=[0,1]$ with Lebesgue probability and $B_k=(0,1/k]$. Then $\bigcap_k B_k=\emptyset$ and $\mathbb{P}(B_k)=1/k\to 0=\mathbb{P}(\emptyset)$.
 
 **Step 1.** Write $B_\infty:=\bigcap_k B_k$ and peel shells $D_k:=B_k\setminus B_{k+1}$. Then the shells are disjoint, and every point of $B_1$ either stays in every $B_k$ (hence in $B_\infty$) or leaves at a first index $k$, landing in $D_k$.
@@ -79,6 +87,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 
 *What is being asked.* Prove the first Borel--Cantelli lemma in plain language: if the expected number of events is finite, almost surely only finitely many occur.
+
+**Notation hint.** $\limsup_n A_n=\bigcap_k\bigcup_{n\ge k}A_n$ = ``$A_n$ happens for infinitely many $n$'' (also written $A_n$ i.o.). $B_k:=\bigcup_{n\ge k}A_n$ = ``at least one $A_n$ from $k$ onward.'' Union bound: $\mathbb{P}(\bigcup A_n)\le\sum\mathbb{P}(A_n)$.
+
+**In words.** In words: Borel--Cantelli I says that if the expected number of bad events is finite ($\sum\mathbb{P}(A_n)<\infty$), then almost surely only finitely many bad events occur. Independence is not used. The limsup rewrite turns ``infinitely often'' into a nested intersection that part (b) can handle.
 
 **Warm-up.** Take independent coin flips with $\mathbb{P}(A_n)=1/n^2$. Then $\sum 1/n^2<\infty$, so a.s.\ only finitely many $A_n$ happen. (Independence is not used.)
 
@@ -110,6 +122,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 *What is being asked.* At one fixed height $t$, treat the empirical CDF as an average of i.i.d.\ Bernoulli bits and get mean, variance, and convergence in probability.
 
+**Notation hint.** $F(t)=\mathbb{P}(X\le t)$ = true CDF. $\mathbf{1}\{X_i\le t\}$ = $1$ if true, else $0$. $\widehat F_n(t)=\frac1n\sum_i\mathbf{1}\{X_i\le t\}$ = empirical CDF (fraction of samples $\le t$). $\xrightarrow{P}$ = convergence in probability. $\mathrm{Var}=$ variance. Chebyshev: $\mathbb{P}(|Y-\mathbb{E}Y|\ge\varepsilon)\le\mathrm{Var}(Y)/\varepsilon^2$.
+
+**In words.** In words: fix one height $t$. Each sample contributes a coin flip ``is it $\le t$?'' with success chance $F(t)$. The empirical CDF is just the average of those flips, so its mean is $F(t)$ and its variance shrinks like $1/n$. Chebyshev then says it concentrates in probability — but the $1/n$ tail is too fat for almost-sure arguments later.
+
 **Warm-up.** If $X_i\sim\mathrm{Bern}(1/2)$ and $t=1/2$, then $\mathbf{1}\{X_i\le 1/2\}=\mathbf{1}\{X_i=0\}$ is $\mathrm{Bern}(1/2)=\mathrm{Bern}(F(1/2))$, and $\widehat F_n(1/2)$ is the fraction of zeros in the sample: an ordinary sample mean.
 
 **Step 1.** Set $\xi_i:=\mathbf{1}\{X_i\le t\}$. Then $\xi_i$ are i.i.d.\ Bernoulli with success probability $F(t)=\mathbb{P}(X_1\le t)$, and $\widehat F_n(t)=\frac1n\sum_i\xi_i$.
@@ -139,6 +155,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 
 *What is being asked.* Upgrade the fixed-$t$ Chebyshev tail to an exponential tail, then apply Borel--Cantelli so that $\varepsilon$-deviations happen only finitely often a.s.
+
+**Notation hint.** $A_n^{(\varepsilon)}=\{\omega:|\widehat F_n(t)(\omega)-F(t)|\ge\varepsilon\}$ = the bad event at sample size $n$. McDiarmid / Hoeffding: if changing one input changes $g$ by at most $c_i$, then $\mathbb{P}(|g-\mathbb{E}g|\ge\varepsilon)\le 2\exp(-2\varepsilon^2/\sum c_i^2)$. Here $c_i=1/n$, so $\sum c_i^2=1/n$.
+
+**In words.** In words: upgrade Chebyshev's polynomial tail to an exponential tail. Changing one data point moves $\widehat F_n(t)$ by at most $1/n$, which is why McDiarmid applies. Exponential tails are summable, so Borel--Cantelli I concludes that $\varepsilon$-sized mistakes happen only finitely often almost surely.
 
 **Warm-up.** For $n=1$, $\widehat F_1\in\{0,1\}$. For large $n$, changing one sample $X_i$ changes $\widehat F_n(t)$ by at most $1/n$ — that bounded difference is the McDiarmid constant.
 
@@ -170,6 +190,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 *What is being asked.* Translate ``the sequence does not converge'' into a countable union of limsup events that we already know are null.
 
+**Notation hint.** $B_t=\{\omega:\widehat F_n(t)(\omega)\not\to F(t)\}$ = worlds where the sequence fails to converge at this $t$. $\xrightarrow{a.s.}$ means $\mathbb{P}(\text{convergence})=1$. $A_n^{(1/m)}$ = deviation of size at least $1/m$.
+
+**In words.** In words: ``does not converge'' means ``there exists some $\varepsilon>0$ with infinitely many $\varepsilon$-mistakes.'' Using countable tolerances $\varepsilon=1/m$ turns that existential into a countable union of limsup events we already know are null. Still only one fixed $t$ — the null set may depend on $t$.
+
 **Warm-up.** Real analysis reminder: $a_n\to a$ fails iff $\exists\varepsilon>0$ such that $|a_n-a|\ge\varepsilon$ for infinitely many $n$. Taking $\varepsilon=1/m$ makes the existential quantifier countable.
 
 **Step 1.** If $\widehat F_n(t)\not\to F(t)$, there exists $\varepsilon>0$ with $\omega\in\limsup_n A_n^{(\varepsilon)}$. Choose an integer $m$ with $1/m<\varepsilon$. Then $|\,\cdot\,|\ge\varepsilon$ implies $|\,\cdot\,|\ge 1/m$, so infinitely many $\varepsilon$-deviations yield infinitely many $(1/m)$-deviations: $\omega\in\limsup_n A_n^{(1/m)}$.
@@ -199,6 +223,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 
 *What is being asked.* Use monotonicity of CDFs so that controlling a finite grid of quantile points controls the whole continuum, up to a $1/m$ slack.
+
+**Notation hint.** $t_j=\inf\{t:F(t)\ge j/m\}$ = $j/m$-quantile checkpoint of $F$. $H(t^-)=\lim_{s\uparrow t}H(s)$ = left limit (needed at jumps/atoms). $\sup_t$ = worst-case error over all real $t$. $\Delta$ = max absolute error of $\widehat F_n$ vs $F$ at the finite grid points (values and left limits).
+
+**In words.** In words: you cannot check every $t$, so place finitely many checkpoints at equal probability steps $1/m$. Between checkpoints both CDFs can move by at most about $1/m$. So controlling the grid (plus the $1/m$ slack) controls the whole continuum. Left limits matter whenever $F$ jumps.
 
 **Warm-up.** If $F$ is continuous and strictly increasing, the $t_j$ are ordinary $j/m$-quantiles and $F(t_j)=j/m$. Between $t_j$ and $t_{j+1}$, both $F$ and $\widehat F_n$ can move by at most about $1/m$ plus the endpoint errors.
 
@@ -234,6 +262,10 @@ We build the Glivenko--Cantelli theorem from the ground up: probability space ax
 
 
 *What is being asked.* Finish the classical Glivenko--Cantelli theorem: uniform convergence of the empirical CDF, almost surely.
+
+**Notation hint.** Glivenko--Cantelli: $\sup_t|\widehat F_n(t)-F(t)|\xrightarrow{a.s.}0$. Union bound: $\mathbb{P}(\bigcup E_i)\le\sum\mathbb{P}(E_i)$. Choosing $m=n$ and a slowly vanishing $\varepsilon_n$ makes failure probabilities summable.
+
+**In words.** In words: if the uniform error exceeds $1/m+\varepsilon$, some grid point must be off by more than $\varepsilon$. Bound each grid point by Hoeffding, multiply by how many grid points there are, then pick $m$ growing with $n$ and apply Borel--Cantelli. Pointwise a.s.\ convergence does not automatically become uniform — the grid + union bound is the upgrade.
 
 **Warm-up.** Think of $m-1$ quantile points, each with a left and right evaluation: $2(m-1)$ one-dimensional averages. If the uniform error exceeds $1/m+\varepsilon$, at least one of those averages is off by more than $\varepsilon$.
 
@@ -277,6 +309,10 @@ Let $X_1,\dots,X_N$ be i.i.d.\ with mean $\mu$ and variance $\sigma^2\in(0,\inft
 
 *What is being asked.* Check that each block mean is unbiased with variance $\sigma^2/m$, and that ``being $2$ standard deviations off'' has probability at most $1/4$ by Chebyshev.
 
+**Notation hint.** $X_1,\dots,X_N$ i.i.d.\ with mean $\mu$ and variance $\sigma^2$. $N=km$ with $k$ odd. Block $j$ has mean $Y_j$. Chebyshev: $\mathbb{P}(|Y-\mathbb{E}Y|\ge t)\le\mathrm{Var}(Y)/t^2$. Threshold $2\sigma/\sqrt{m}$ is two block-standard-deviations.
+
+**In words.** In words: each block mean is unbiased for $\mu$ with variance $\sigma^2/m$. Being ``two standard deviations off'' has Chebyshev probability at most $1/4$, no matter what the underlying distribution is (only finite variance needed).
+
 **Warm-up.** One block of $m$ samples: $Y=(X_1+\cdots+X_m)/m$. If $\sigma=1$, $m=100$, then $2\sigma/\sqrt{m}=0.2$, and Chebyshev says $\mathbb{P}(|Y-\mu|\ge 0.2)\le 1/4$.
 
 **Step 1.** Linearity: $\mathbb{E}Y_j=\mu$. Independence inside the block: $\mathrm{Var}(Y_j)=\sigma^2/m$.
@@ -302,6 +338,10 @@ Let $X_1,\dots,X_N$ be i.i.d.\ with mean $\mu$ and variance $\sigma^2\in(0,\inft
 
 *What is being asked.* Turn the geometric idea ``most blocks are good'' into independent Bernoulli random variables with mean at most $1/4$.
 
+**Notation hint.** $Z_j=\mathbf{1}\{|Y_j-\mu|\ge 2\sigma/\sqrt{m}\}$ = ``block $j$ is bad.'' Bernoulli means $Z_j\in\{0,1\}$. Independence of blocks follows because they use disjoint i.i.d.\ samples.
+
+**In words.** In words: turn the geometric idea ``most blocks look OK'' into independent coin flips with success probability $\le 1/4$. Independence is the ingredient Hoeffding will need next.
+
 **Warm-up.** Two disjoint blocks of i.i.d.\ data are independent as $\sigma$-algebras, so any functions of them — including the indicators $Z_1,Z_2$ — are independent.
 
 **Step 1.** The blocks use disjoint sets of indices of the independent variables $X_1,\dots,X_N$. Grouping lemma: if $X_1,\dots,X_N$ are independent and $I_1,\dots,I_k$ are disjoint index sets, then the random vectors $(X_i)_{i\in I_1},\dots,(X_i)_{i\in I_k}$ are independent, and so are any measurable functions $h_j\bigl((X_i)_{i\in I_j}\bigr)$, one function per block. Each $Y_j$ is the average over block $I_j$ and $Z_j=\mathbf{1}\{|Y_j-\mu|\ge 2\sigma/\sqrt m\}$ is a function of $Y_j$, so $Z_1,\dots,Z_k$ are independent.
@@ -326,6 +366,10 @@ Let $X_1,\dots,X_N$ be i.i.d.\ with mean $\mu$ and variance $\sigma^2\in(0,\inft
 
 
 *What is being asked.* Show that if the median of the block means is far from $\mu$, then a majority of blocks must themselves be far from $\mu$.
+
+**Notation hint.** $\hat\mu=\mathrm{median}(Y_1,\dots,Y_k)$. Sorted values $Y_{(1)}\le\cdots\le Y_{(k)}$. For odd $k$, median is $Y_{(r)}$ with $r=(k+1)/2$. Implication: far median $\Rightarrow$ majority of blocks are themselves far.
+
+**In words.** In words: the median can only sit far from $\mu$ if a majority of the block means sit far from $\mu$ on the same side. So ``median fails'' is implied by ``too many bad blocks.'' Odd $k$ keeps the median equal to one of the $Y_j$.
 
 **Warm-up.** Odd $k=5$, threshold $\varepsilon=2\sigma/\sqrt{m}$. If at most $2$ blocks are bad, at least $3$ good $Y_j$ lie in $(\mu-\varepsilon,\mu+\varepsilon)$. The median of five numbers, three of which sit in an interval, cannot leave that interval.
 
@@ -362,6 +406,10 @@ Let $X_1,\dots,X_N$ be i.i.d.\ with mean $\mu$ and variance $\sigma^2\in(0,\inft
 
 *What is being asked.* Concentration for the median of means: the failure probability decays exponentially in the number of blocks $k$, not merely like $1/k$.
 
+**Notation hint.** Hoeffding for independent $[0,1]$ summands: $\mathbb{P}(\sum Z_j-\mathbb{E}\sum Z_j\ge t)\le e^{-2t^2/k}$. Here mean of $\sum Z_j$ is $\le k/4$ and threshold is $(k+1)/2$, so deviation $t\ge k/4$, giving $e^{-k/8}$.
+
+**In words.** In words: majority-of-blocks-bad is a biased-coin majority vote. Because each block is bad with chance only $\le 1/4$, the chance that a majority are bad decays exponentially in the number of blocks $k$.
+
 **Warm-up.** If each block is bad with probability $\le 1/4$, the chance that a majority are bad should be exponentially small in $k$ — like a biased coin majority vote.
 
 **Step 1.** By (c), the bad event sits inside $\{\sum_j Z_j\ge(k+1)/2\}$. Note $\mathbb{E}\sum Z_j\le k/4$, so the threshold $(k+1)/2$ is at least roughly $k/4$ above the mean (for large $k$; precisely $(k+1)/2-k/4=(k+2)/4\ge k/4$).
@@ -386,6 +434,10 @@ Let $X_1,\dots,X_N$ be i.i.d.\ with mean $\mu$ and variance $\sigma^2\in(0,\inft
 
 
 *What is being asked.* Pick the number of blocks large enough for a $\delta$-tail, keep $m$ large enough for a small $\varepsilon=2\sigma/\sqrt{m}$, and read off the final high-probability rate.
+
+**Notation hint.** $\delta$ = allowed failure probability. Choose smallest odd $k\ge 8\log(2/\delta)$, set $m=\lfloor N/k\rfloor$. Final high-probability bound $|\hat\mu-\mu|\le 10\sigma\sqrt{\log(2/\delta)/N}$. Rate $O\big(\sigma\sqrt{\log(1/\delta)/N}\big)$.
+
+**In words.** In words: pick enough blocks so the exponential MoM tail is $\le\delta$, keep blocks long enough so each block mean is accurate, discard a few leftover samples. Compared with Chebyshev on the plain mean, $\sqrt{\log(1/\delta)}$ replaces a $1/\sqrt{\delta}$ blow-up — that is why MoM is used under only finite variance.
 
 **Warm-up.** Want failure $\le\delta$. From (d), $e^{-k/8}\le\delta/2$ forces $k\ge 8\log(2/\delta)$. Then $m\approx N/k$ gives $\varepsilon\asymp\sigma\sqrt{k/N}\asymp\sigma\sqrt{\log(1/\delta)/N}$.
 
@@ -424,6 +476,10 @@ Infinitely many fair coins. At stage $i=1,2,\dots$ toss all coins independently;
 
 *What is being asked.* Prove a strong law for every coin at once: countable many almost-sure statements still leave an almost-sure statement.
 
+**Notation hint.** Infinitely many fair coins. $X_{i,j}$ = toss $i$ of coin $j$. $\widehat p_n(j)=\frac1n\sum_{i=1}^n X_{i,j}$ = empirical heads rate of coin $j$. Simultaneous LLN: a.s., every $j$ has $\widehat p_n(j)\to 1/2$.
+
+**In words.** In words: each single coin obeys the strong law. Countably many coins still OK: countable union of null failure sets is null. This is simultaneous pointwise convergence — not yet uniform over coins.
+
 **Warm-up.** Coin $j=1$ alone is the ordinary SLLN for fair Bernoulli averages. The new issue is doing it for coins $1,2,3,\dots$ on one probability space.
 
 **Step 1.** Fix a coin $j$ and $\varepsilon>0$. Hoeffding's inequality for the average of $n$ independent fair $\{0,1\}$ tosses gives $\mathbb{P}(|\widehat p_n(j)-\tfrac12|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$, and $\sum_n 2e^{-2n\varepsilon^2}<\infty$ (a geometric series with ratio $e^{-2\varepsilon^2}<1$). Borel--Cantelli I gives $\mathbb{P}(|\widehat p_n(j)-\tfrac12|\ge\varepsilon\text{ i.o.})=0$. Apply this with $\varepsilon=1/r$ for each $r\in\mathbb{N}$: the event $N_j=\bigcup_{r\ge 1}\{|\widehat p_n(j)-\tfrac12|\ge 1/r\text{ i.o.}\}$ is a countable union of null sets, hence null, and exactly as in 1(f) it equals $\{\widehat p_n(j)\not\to\tfrac12\}$. So $\widehat p_n(j)\to\tfrac12$ almost surely.
@@ -449,6 +505,10 @@ Infinitely many fair coins. At stage $i=1,2,\dots$ toss all coins independently;
 
 *What is being asked.* With infinitely many independent coins, even an exponentially rare $n$-head streak must occur somewhere.
 
+**Notation hint.** ``All-heads in the first $n$ rounds'' for one coin has probability $2^{-n}$. Among first $m$ coins: $\mathbb{P}(\text{none all-heads})=(1-2^{-n})^m\to 0$ as $m\to\infty$.
+
+**In words.** In words: an exponentially rare streak still happens somewhere if you have infinitely many independent coins. Fix $n$, look at more and more coins, and the chance that none of them is all-heads vanishes.
+
 **Warm-up.** Probability that coin $1$ is all heads in $n$ tosses is $2^{-n}$. That is tiny, but we have as many coins as we want.
 
 **Step 1.** For a fixed coin, $\mathbb{P}(\text{$n$ heads})=2^{-n}$. Among the first $m$ coins, independence gives $\mathbb{P}(\text{none all-heads})=(1-2^{-n})^m$.
@@ -473,6 +533,10 @@ Infinitely many fair coins. At stage $i=1,2,\dots$ toss all coins independently;
 
 
 *What is being asked.* Exhibit a large gap between ``each coin settles'' and ``the worst coin at sample size $n$ settles.''
+
+**Notation hint.** $\sup_{j\ge 1}|\widehat p_n(j)-1/2|$ = worst-coin deviation at sample size $n$. On the event of (b) some coin has $\widehat p_n=1$, so the supremum equals $1/2$. Pointwise $\neq$ uniform.
+
+**In words.** In words: every fixed coin settles to $1/2$, but at each finite $n$ there is always some wild coin whose empirical rate is still $1$. The maximizing coin is allowed to depend on $n$ and runs off to infinity. Same moral as learning theory: pointwise concentration of $\widehat R_n(h)$ does not control a data-dependent $\hat h$.
 
 **Warm-up.** On the event of (b), some coin has $\widehat p_n(j)=1$, whose distance to $1/2$ is exactly $1/2$. So the supremum over coins is pinned at $1/2$.
 
@@ -506,6 +570,10 @@ Let $G\sim G(n,p)$ be an Erd\H{o}s--R\'enyi graph and $\chi(G)$ its chromatic nu
 
 *What is being asked.* Show chromatic number is extremely stable under local edge edits at a single vertex.
 
+**Notation hint.** $G\sim G(n,p)$ Erd\H{o}s--R\'enyi. $\chi(G)$ = chromatic number (min colors for a proper coloring). $G-v$ = delete vertex $v$ and its edges. Lipschitz: changing edges at one vertex changes $\chi$ by at most $1$.
+
+**In words.** In words: coloring without $v$ cannot need more colors than coloring with $v$. And you can always color $v$ with one brand-new color. So $\chi$ is extremely stable under local edits at a single vertex.
+
 **Warm-up.** A triangle $K_3$ has $\chi=3$. Delete one vertex: remaining edge has $\chi=2$, and $2\le 3\le 2+1$.
 
 **Step 1.** Left inequality: any proper coloring of $G$ restricts to a proper coloring of the induced subgraph $G-v$, so $\chi(G-v)\le\chi(G)$.
@@ -535,6 +603,10 @@ Let $G\sim G(n,p)$ be an Erd\H{o}s--R\'enyi graph and $\chi(G)$ its chromatic nu
 
 
 *What is being asked.* Set up the vertex-exposure representation so McDiarmid applies to $\chi(G)$.
+
+**Notation hint.** Vertex exposure: $Z_i$ encodes all edges between vertex $i$ and $\{1,\dots,i-1\}$. Then $\chi(G)=g(Z_1,\dots,Z_n)$ with McDiarmid constants $c_i\le 1$.
+
+**In words.** In words: reveal the graph vertex by vertex. Bundles $Z_i$ are independent because they use disjoint edge sets. Changing one bundle only edits edges at one vertex, so $\chi$ moves by at most $1$ by part (a).
 
 **Warm-up.** In $G(n,p)$, every potential edge is an independent Bern$(p)$ bit. Grouping edges by the larger endpoint gives independent bundles $Z_2,\dots,Z_n$ ($Z_1$ is empty).
 
@@ -566,6 +638,10 @@ Let $G\sim G(n,p)$ be an Erd\H{o}s--R\'enyi graph and $\chi(G)$ its chromatic nu
 
 *What is being asked.* Apply McDiarmid's inequality with the constants from (b).
 
+**Notation hint.** McDiarmid: $\mathbb{P}(|g-\mathbb{E}g|\ge t)\le 2\exp(-2t^2/\sum c_i^2)$. With $\sum c_i^2\le n$ get $2e^{-2t^2/n}$. The width does not depend on $p$; only $\mathbb{E}\chi$ does.
+
+**In words.** In words: chromatic number concentrates in a $\sqrt{n}$-width window around its mean. Bounded differences come from combinatorics, not from the edge probability $p$.
+
 **Warm-up.** McDiarmid reminder: $\mathbb{P}(|g-\mathbb{E}g|\ge t)\le 2\exp\big(-2t^2/\sum c_i^2\big)$. Here $\sum c_i^2\le n$.
 
 **Step 1.** McDiarmid's inequality: if $Z_1,\dots,Z_n$ are independent and $g$ changes by at most $c_i$ when only $Z_i$ changes, then $\mathbb{P}(|g-\mathbb{E}g|\ge t)\le 2\exp(-2t^2/\sum_ic_i^2)$. From (b), $c_i\le 1$, so $\sum_{i=1}^nc_i^2\le n$ ($Z_1$ encodes no edges, so in fact $c_1=0$ and the sum is at most $n-1$). The bound $2\exp(-2t^2/s)$ increases with $s$, so replacing $\sum_ic_i^2$ by the larger number $n$ gives $\mathbb{P}(|\chi(G)-\mathbb{E}\chi(G)|\ge t)\le 2e^{-2t^2/n}$.
@@ -592,6 +668,10 @@ Let $n\ge 3$ and $X_1,\dots,X_n$ i.i.d.\ Uniform$[0,1]$. Index $i\in\{2,\dots,n-
 
 
 *What is being asked.* Use exchangeability of continuous i.i.d.\ triples: every ordering is equally likely.
+
+**Notation hint.** $X_1,\dots,X_n$ i.i.d.\ Uniform$[0,1]$. Index $i$ is a peak if $X_{i-1}<X_i>X_{i+1}$. $P_n=$ number of peaks. Linearity of expectation does not need independence of the indicators.
+
+**In words.** In words: in a random triple of distinct numbers, the largest is equally likely in any of the three positions. Being a peak means the middle is largest — chance $1/3$. There are $n-2$ interior indices, so $\mathbb{E}P_n=(n-2)/3$.
 
 **Warm-up.** For three distinct numbers, the largest is equally likely to sit in any of the three positions. Being a peak means the largest is in the middle — probability $1/3$.
 
@@ -623,6 +703,10 @@ Let $n\ge 3$ and $X_1,\dots,X_n$ i.i.d.\ Uniform$[0,1]$. Index $i\in\{2,\dots,n-
 
 *What is being asked.* Establish the bounded-difference constants $c_i=3$ for $P_n$ as a function of $(X_1,\dots,X_n)$.
 
+**Notation hint.** Peak indicator at site $j$ depends only on the window $(X_{j-1},X_j,X_{j+1})$. Changing $X_i$ can affect windows centered at $i-1,i,i+1$ — at most three. McDiarmid constant $c_i=3$.
+
+**In words.** In words: peaks are a sliding window of width 3. One coordinate appears in at most three windows, so flipping one sample changes the peak count by at most 3.
+
 **Warm-up.** Peak status at site $j$ depends only on the triple $(X_{j-1},X_j,X_{j+1})$. The coordinate $X_i$ appears in at most the triples centered at $i-1,i,i+1$.
 
 **Step 1.** The indicator that $j$ is a peak is a function of $(X_{j-1},X_j,X_{j+1})$ only (for $j\in\{2,\dots,n-1\}$).
@@ -648,6 +732,10 @@ Let $n\ge 3$ and $X_1,\dots,X_n$ i.i.d.\ Uniform$[0,1]$. Index $i\in\{2,\dots,n-
 
 *What is being asked.* Feed $c_i=3$ into McDiarmid.
 
+**Notation hint.** McDiarmid with $\sum c_i^2=9n$ and center $\mathbb{E}P_n=(n-2)/3$ gives $\mathbb{P}(|P_n-\mathbb{E}P_n|\ge t)\le 2\exp(-2t^2/(9n))$.
+
+**In words.** In words: even though neighboring peak indicators are dependent, bounded differences still give a clean exponential concentration around the mean.
+
 **Warm-up.** With $c_i=3$ for all $i$, $\sum c_i^2=9n$, so the McDiarmid exponent is $-2t^2/(9n)$.
 
 **Step 1.** McDiarmid with $\sum c_i^2=9n$ and centering at $\mathbb{E}P_n=(n-2)/3$ yields the stated tail.
@@ -667,6 +755,10 @@ Let $n\ge 3$ and $X_1,\dots,X_n$ i.i.d.\ Uniform$[0,1]$. Index $i\in\{2,\dots,n-
 
 
 *What is being asked.* Combine the expectation asymptotics with summable concentration tails.
+
+**Notation hint.** Want $P_n/n\xrightarrow{a.s.}1/3$. Choose deviations $t_n=n^{2/3}$ so $t_n/n\to 0$ while the McDiarmid probabilities are summable; then apply Borel--Cantelli I.
+
+**In words.** In words: means go to $1/3$, and noise $|P_n-\mathbb{E}P_n|/n$ goes to $0$ almost surely because the concentration tails are summable. Dependence among peaks would break a naive i.i.d.\ SLLN; McDiarmid + BC bypasses that.
 
 **Warm-up.** Choose deviations $t_n=n^{2/3}$. Then $t_n/n\to 0$ while $\exp(-2t_n^2/(9n))=\exp(-2n^{1/3}/9)$ is summable.
 
@@ -705,6 +797,10 @@ A randomized algorithm for a YES/NO decision problem is correct with probability
 
 *What is being asked.* Translate majority vote into a statement about a binomial-type sum.
 
+**Notation hint.** Each run is correct with probability $\ge 1/2+\gamma$. $X_i=$ correctness of run $i$. $S_N=\sum_i X_i$. $N$ odd so majority has no ties. Majority errs iff $S_N<N/2$.
+
+**In words.** In words: majority vote fails exactly when fewer than half the independent runs are correct. The expected number of correct runs is at least $N/2+N\gamma$.
+
 **Warm-up.** If each run is a coin with bias $\gamma$ toward truth, majority fails only when the number of correct runs is a minority.
 
 **Step 1.** Each $\mathbb{E}X_i\ge 1/2+\gamma$, so linearity yields $\mathbb{E}S_N\ge N(1/2+\gamma)$.
@@ -729,6 +825,10 @@ A randomized algorithm for a YES/NO decision problem is correct with probability
 
 
 *What is being asked.* One-sided Hoeffding: the sum would have to fall at least $N\gamma$ below its mean.
+
+**Notation hint.** One-sided Hoeffding: $\mathbb{P}(S_N-\mathbb{E}S_N\le -t)\le e^{-2t^2/N}$. Error needs a downward gap of size $t=N\gamma$, giving $e^{-2N\gamma^2}$.
+
+**In words.** In words: to fool majority, the sum of correct runs must fall at least $N\gamma$ below its mean. Hoeffding says that large downward swing is exponentially unlikely in $N\gamma^2$.
 
 **Warm-up.** Mean is at least $N/2+N\gamma$; error needs $S_N<N/2$, a gap of more than $N\gamma$.
 
@@ -755,6 +855,10 @@ A randomized algorithm for a YES/NO decision problem is correct with probability
 
 *What is being asked.* Invert the exponential tail to read off how many repetitions are enough.
 
+**Notation hint.** Invert $e^{-2N\gamma^2}\le\varepsilon$ to get $N\ge\frac1{2\gamma^2}\log\frac1\varepsilon$. Take the smallest odd integer at least that large.
+
+**In words.** In words: exponential tails invert to a logarithmic number of repetitions. Amplification cost is $\Theta(\gamma^{-2}\log(1/\varepsilon))$.
+
 **Warm-up.** Solve $e^{-2N\gamma^2}\le\varepsilon$ for $N$.
 
 **Step 1.** Need $e^{-2N\gamma^2}\le\varepsilon$, i.e.\ $N\ge\frac1{2\gamma^2}\log\frac1\varepsilon$. Take the smallest odd integer at least this large.
@@ -774,6 +878,10 @@ A randomized algorithm for a YES/NO decision problem is correct with probability
 
 
 *What is being asked.* Locate exactly where the proof used independence, and give a counterexample intuition when it fails.
+
+**Notation hint.** Independence is used when the moment generating function of the sum factors: $\mathbb{E}e^{\lambda(S_N-\mathbb{E}S_N)}=\prod_i\mathbb{E}e^{\lambda(X_i-\mathbb{E}X_i)}$. Pairwise independence only gives Chebyshev $O(1/N)$, not exponential decay.
+
+**In words.** In words: if every run reuses the same randomness, majority of $N$ runs is just one run — error never improves. Fresh independent randomness is what makes repetition amplify. Pairwise independence is not enough for the exponential bound.
 
 **Warm-up.** If every run reuses the same random seed, all $N$ runs return the same answer, so the majority of $N$ runs is just one run.
 
@@ -812,6 +920,10 @@ Let $n\ge 3$, $p\in(0,1)$, and $G_n\sim G(n,p)$. For $S\subseteq[n]$, write $e(S
 
 *What is being asked.* For one deterministic cut, the empirical cut density is an average of independent Bernoullis.
 
+**Notation hint.** Cut density $\widehat p_n(S)=e(S,S^c)/(|S|(n-|S|))$ = fraction of possible cross edges that are present. For fixed $S$, this is an average of $m=|S|(n-|S|)$ i.i.d.\ Bern$(p)$ bits. $\mathbb{E}\widehat p_n(S)=p$.
+
+**In words.** In words: one deterministic balanced cut is easy — just Hoeffding on its cross edges. The cut must be fixed before seeing the graph; a data-dependent cut would break this step.
+
 **Warm-up.** If $|S|=n/2$, there are $n^2/4$ possible cross edges. Each is present independently with probability $p$, so the fraction concentrates around $p$.
 
 **Step 1.** There are $m=|S|(n-|S|)$ potential cross edges, each i.i.d.\ Bern$(p)$. Hence $\widehat p_n(S)$ is their average and $\mathbb{E}\widehat p_n(S)=p$.
@@ -836,6 +948,10 @@ Let $n\ge 3$, $p\in(0,1)$, and $G_n\sim G(n,p)$. For $S\subseteq[n]$, write $e(S
 
 
 *What is being asked.* Lift one-cut concentration to all balanced cuts by a union bound, using $|S|(n-|S|)\ge 2n^2/9$.
+
+**Notation hint.** $\mathcal{S}_n$ = balanced cuts ($n/3\le|S|\le 2n/3$). $|\mathcal{S}_n|\le 2^n$. For balanced $S$, $|S|(n-|S|)\ge 2n^2/9$. Uniform tail $\le 2^{n+1}e^{-4n^2\varepsilon^2/9}$.
+
+**In words.** In words: union-bound over all balanced cuts. Combinatorial cost $2^n$ is only exponential in $n$, while each cut concentrates with exponent $\Omega(n^2\varepsilon^2)$. Balance is crucial: tiny cuts have too few edges and the $n^2$ disappears.
 
 **Warm-up.** Worst balanced cut for concentration is the most unbalanced allowed: $|S|=n/3$, giving $m=(n/3)(2n/3)=2n^2/9$.
 
@@ -867,6 +983,10 @@ Let $n\ge 3$, $p\in(0,1)$, and $G_n\sim G(n,p)$. For $S\subseteq[n]$, write $e(S
 
 *What is being asked.* Invert the uniform tail from (b) to get an explicit $\varepsilon(n,\delta)$.
 
+**Notation hint.** Invert the uniform tail: set $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$ and solve for $\varepsilon^\star=\sqrt{9\big((n+1)\log 2+\log(1/\delta)\big)/(4n^2)}$. Then w.p.\ $\ge 1-\delta$ the supremum is $<\varepsilon^\star$.
+
+**In words.** In words: same algebra as ``how many samples for confidence $\delta$.'' The rate looks like $1/\sqrt{n}$ times $\sqrt{\log}$ factors — all balanced empirical cut densities hug $p$.
+
 **Warm-up.** Set the right-hand side of (b) $\le\delta$ and solve for $\varepsilon$.
 
 **Step 1.** Require $2^{n+1}e^{-4n^2\varepsilon^2/9}\le\delta$. Take logs: $(n+1)\log 2+\log(1/\delta)\le 4n^2\varepsilon^2/9$.
@@ -891,6 +1011,10 @@ Let $n\ge 3$, $p\in(0,1)$, and $G_n\sim G(n,p)$. For $S\subseteq[n]$, write $e(S
 
 
 *What is being asked.* Use Borel--Cantelli on a vanishing sequence $\varepsilon_n$, now that everything lives on one probability space.
+
+**Notation hint.** Nest all $G_n$ into one infinite ER graph so every $n$ lives on the same sample space. Choose $\varepsilon_n\to 0$ slowly (e.g.\ $n^{-1/4}$) so $\sum_n\mathbb{P}(\sup|\widehat p_n-p|\ge\varepsilon_n)<\infty$, then Borel--Cantelli I.
+
+**In words.** In words: this is the cut-density analogue of Glivenko--Cantelli. Nesting matters: without a coupling, ``a.s.\ for each $n$'' lives on different spaces and cannot be intersected into one almost-sure statement for all $n$.
 
 **Warm-up.** Choose $\varepsilon_n\to 0$ slowly, e.g.\ $\varepsilon_n^2\asymp (\log n)/n$, so that $\sum_n 2^{n}e^{-c n^2\varepsilon_n^2}<\infty$.
 
