@@ -5,3 +5,5 @@ Homeworks/HW1/study/__pycache__/
 
 Homeworks/HW1/theory/node_modules/
 Homeworks/HW1/theory/package-lock.json
+Homeworks/*/theory/node_modules/
+Homeworks/*/theory/package-lock.json

@@ -1,0 +1,305 @@
+\documentclass[10pt,a4paper]{article}
+\input{student-handwrite-preamble}
+\title{Homework 2 -- handwriting sheet\\[0.25em]\large MLT 40718 $\cdot$ Machine Learning Theory}
+\author{Full answers, condensed for copying onto paper}
+\date{Fall 1405 $\cdot$ Sharif CE}
+\begin{document}
+\maketitle
+\noindent Handwriting sheet for Homework 2 theory. Every part keeps the full correct derivation and the final statement, but drops study-only prose (notation hints, in-words paraphrases, warm-up examples, why-asides, corner commentary). Use this to copy onto paper; keep the detailed walkthrough open when you want intuition.
+
+{\small Detailed walkthrough (study version): \texttt{theory-solutions.html} / \texttt{hw2-theory-qa.pdf}.}
+
+\section*{Problem 1. PAC learning: disks, triangles, boxes, interval unions (10)}\addcontentsline{toc}{section}{Problem 1. PAC learning: disks, triangles, boxes, interval unions (10)}
+{\small For each concept class $\mathcal{C}$ we must give a realizable PAC learner and a sample-size bound in $\varepsilon,\delta$. Restriction: \textbf{no VC-dimension arguments}---only finiteness after discretization, the empirical risk bound for finite $\mathcal{H}$, or one-parameter geometric trapping of the error region.}
+
+\subsection*{(a) Origin-centered disks in $\mathbb{R}^2$}
+\noindent\textbf{Q.}\enspace Show $\mathcal{C}=\{B_r(0):r>0\}$ (closed disks about the origin) is PAC-learnable. Give algorithm and $m(\varepsilon,\delta)$.
+\begin{enumerate}
+\item ERM: $\hat r=\max\{\|x\|:(x,1)\in S\}$; realizable $\Rightarrow\hat r\le R^\star$.
+\item Risk $R(h_{\hat r})=\Pr(\hat r<\|X\|\le R^\star)$. If $R>\varepsilon$, annulus mass $>\varepsilon$.
+\item Miss all of annulus: $(1-\varepsilon)^m\le e^{-\varepsilon m}$. Set $m\ge\frac1\varepsilon\ln\frac1\delta$. (Or discretize $r$: $|\mathcal{H}|=O(1/\varepsilon)$, finite PAC.)
+\end{enumerate}
+\finalans{Consistent ERM; $m=O(\varepsilon^{-1}(\ln\frac1\delta+\ln\frac1\varepsilon))$.}
+
+\subsection*{(b) Right triangles on the positive axes}
+\noindent\textbf{Q.}\enspace PAC-learn $\mathcal{C}=\{\Delta(a,b):a,b>0\}$ where $\Delta(a,b)$ is the triangle with vertices $(0,0),(a,0),(0,b)$ and legs on the $+$axes.
+\begin{enumerate}
+\item ERM: $\hat a=\max x$ on positives, $\hat b=\max y$; realizable $\Rightarrow\hat a\le a^\star,\hat b\le b^\star$.
+\item Error region $\subseteq\Delta(a^\star,b^\star)\setminus\Delta(\hat a,\hat b)$ in first quadrant.
+\item Trap or grid: $m\ge\frac1\varepsilon\ln\frac1\delta$ or $|\mathcal{H}|=O(\varepsilon^{-2})$ on a bounded domain.
+\end{enumerate}
+\finalans{ERM via coordinate maxima; sample complexity $m=\Omega(\varepsilon^{-1}\ln\frac1\delta)$ (geometric trap) or $O(\varepsilon^{-3}\ln\frac1\delta)$ on a bounded box via discretization.}
+
+\subsection*{(c) Axis-aligned boxes in $\mathbb{R}^n$}
+\noindent\textbf{Q.}\enspace PAC-learn $\mathcal{C}=\{\prod_{i=1}^n[a_i,b_i]: a_i\le b_i\}$.
+\begin{enumerate}
+\item ERM per axis: $\hat a_i=\min x_i^+$, $\hat b_i=\max x_i^+$.
+\item Bad mass in union of $2n$ face slabs; some slab $\ge\varepsilon/(2n)$.
+\item $m\ge\frac{2n}{\varepsilon}\ln\frac1\delta$ (or $|\mathcal{H}|\le m^{2n}$ discretization).
+\end{enumerate}
+\finalans{$m=O\bigl(\frac n\varepsilon(\ln m+\ln\frac1\delta)\bigr)$.}
+
+\subsection*{(d) Unions of $\le p$ closed intervals on $\mathbb{R}$}
+\noindent\textbf{Q.}\enspace PAC-learn $\mathcal{C}=\bigcup_{j=1}^p[a_j,b_j]$ with $a_j\le b_j$.
+\begin{enumerate}
+\item Sort sample; endpoints w.l.o.g.\ at $x_{(i)}$ or $\pm\infty$.
+\item $|\mathcal{H}_S|\le(m+2)^{2p}$. Finite PAC: $\mathbb{P}(\exists h:\hat R_S=0,R>\varepsilon)\le|\mathcal{H}|2e^{-\varepsilon m/2}$.
+\item Solve $m=O\bigl(\frac p\varepsilon(\ln\frac1\varepsilon+\ln\frac1\delta)\bigr)$.
+\end{enumerate}
+\finalans{ERM over breakpoint choices on the sorted sample; $m=O\bigl(\frac p\varepsilon(\ln\frac1\varepsilon+\ln\frac1\delta)\bigr)$ via finite $\mathcal{H}_S$.}
+
+\section*{Problem 2. Rademacher complexity: thresholds, monotonicity, intervals (15 (+5 bonus))}\addcontentsline{toc}{section}{Problem 2. Rademacher complexity: thresholds, monotonicity, intervals (15 (+5 bonus))}
+{\small Finite classes $\mathcal{F},\mathcal{G}$ on $\mathcal{X}$; empirical Rademacher $\hat{\mathfrak{R}}_S(\mathcal{F})=\frac1m\mathbb{E}_\sigma\sup_{f\in\mathcal{F}}\sum_i\sigma_i f(x_i)$. On $\mathcal{X}=[n]$, $S=(1,\ldots,n)$, thresholds $f_t(x)=\mathbf{1}\{x\le t\}$, monotone $\mathcal{M}$, intervals $\mathcal{I},\mathcal{I}_k$.}
+
+\subsection*{(a) Convex hull}
+\noindent\textbf{Q.}\enspace Prove $\hat{\mathfrak{R}}_S(\mathrm{conv}(\mathcal{F}))=\hat{\mathfrak{R}}_S(\mathcal{F})$.
+\begin{enumerate}
+\item For fixed $\sigma$, $\Phi(f)=\sum_i\sigma_i f(x_i)$ is linear on $\mathrm{conv}(\mathcal{F})$.
+\item Sup of linear functional on convex hull = max at extreme point $\in\mathcal{F}$.
+\item Take $\mathbb{E}_\sigma$, divide by $m$.
+\end{enumerate}
+\finalans{$\hat{\mathfrak{R}}_S(\mathrm{conv}(\mathcal{F}))=\hat{\mathfrak{R}}_S(\mathcal{F})$.}
+
+\subsection*{(b) Minkowski sum $\mathcal{F}+\mathcal{G}$}
+\noindent\textbf{Q.}\enspace Prove $\hat{\mathfrak{R}}_S(\mathcal{F}+\mathcal{G})=\hat{\mathfrak{R}}_S(\mathcal{F})+\hat{\mathfrak{R}}_S(\mathcal{G})$ and pass to population $\mathfrak{R}$ when expectations exist.
+\begin{enumerate}
+\item $\sum\sigma_i(f+g)(x_i)=\sum\sigma_i f(x_i)+\sum\sigma_i g(x_i)$.
+\item $\sup_{f,g}(\cdot)\le\sup_f\sum\sigma_i f+\sup_g\sum\sigma_i g$; equality at $(f^\star,g^\star)$.
+\item $\mathfrak{R}(\mathcal{F}+\mathcal{G})=\mathbb{E}_S\hat{\mathfrak{R}}_S(\mathcal{F}+\mathcal{G})$ same split.
+\end{enumerate}
+\finalans{$\hat{\mathfrak{R}}_S(\mathcal{F}+\mathcal{G})=\hat{\mathfrak{R}}_S(\mathcal{F})+\hat{\mathfrak{R}}_S(\mathcal{G})$ and the same for $\mathfrak{R}$.}
+
+\subsection*{(c) Monotone $\mathcal{M}=\mathrm{conv}(\mathcal{F})$}
+\noindent\textbf{Q.}\enspace On $[n]$, show $\mathcal{M}=\mathrm{conv}(\mathcal{F})$ for thresholds $f_t$, and $\mathfrak{R}_S(\mathcal{M})=\frac1n\mathbb{E}_\sigma[\max_{0\le t\le n}\sum_{i=1}^t\sigma_i]$.
+\begin{enumerate}
+\item Telescoping: $h(i)=\sum_{t=i}^n\alpha_t$, $\alpha_t=h(t)-h(t+1)\ge0$ $\Rightarrow h\in\mathrm{conv}\{f_t\}$.
+\item $\mathcal{M}=\mathrm{conv}(\mathcal{F})$.
+\item $\hat{\mathfrak{R}}_S(\mathcal{M})=\frac1n\mathbb{E}_\sigma\max_{t\le n}|\sum_{i=1}^t\sigma_i|$.
+\end{enumerate}
+\finalans{$\mathcal{M}=\mathrm{conv}(\mathcal{F})$ and $\mathfrak{R}_S(\mathcal{M})=\frac1n\mathbb{E}_\sigma[\max_{0\le t\le n}\sum_{i=1}^t\sigma_i]$.}
+
+\subsection*{(d) Intervals vs thresholds}
+\noindent\textbf{Q.}\enspace Prove $\hat{\mathfrak{R}}_S(\mathcal{F})\le\hat{\mathfrak{R}}_S(\mathcal{I})\le2\hat{\mathfrak{R}}_S(\mathcal{F})$.
+\begin{enumerate}
+\item $\mathcal{F}\subseteq\mathcal{I}$ $\Rightarrow$ $\hat{\mathfrak{R}}(\mathcal{F})\le\hat{\mathfrak{R}}(\mathcal{I})$.
+\item Interval $(a,b]$: indicator $=f_b-f_a$.
+\item $\hat{\mathfrak{R}}(\mathcal{I})\le\hat{\mathfrak{R}}(\mathcal{F}-\mathcal{F})\le2\hat{\mathfrak{R}}(\mathcal{F})$.
+\end{enumerate}
+\finalans{$\hat{\mathfrak{R}}_S(\mathcal{F})\le\hat{\mathfrak{R}}_S(\mathcal{I})\le2\hat{\mathfrak{R}}_S(\mathcal{F})$.}
+
+\subsection*{(e) Union of $k$ intervals $\mathcal{I}_k$}
+\noindent\textbf{Q.}\enspace Prove $\hat{\mathfrak{R}}_S(\mathcal{I}_k)\le2k\,\hat{\mathfrak{R}}_S(\mathcal{F})$.
+\begin{enumerate}
+\item $k$ disjoint intervals $I_j$: $h=\sum_j h_{I_j}$.
+\item Triangle inequality on Rademacher sums $\Rightarrow\le k\,\hat{\mathfrak{R}}(\mathcal{I})$.
+\item By (d): $\hat{\mathfrak{R}}(\mathcal{I}_k)\le2k\,\hat{\mathfrak{R}}(\mathcal{F})$.
+\end{enumerate}
+\finalans{$\hat{\mathfrak{R}}_S(\mathcal{I}_k)\le2k\,\hat{\mathfrak{R}}_S(\mathcal{F})$.}
+
+\subsection*{(f) Bonus: $\Theta(n^{-1/2})$ scale (5 pts)}
+\noindent\textbf{Q.}\enspace Show $\hat{\mathfrak{R}}_S(\mathcal{F})=\Theta(n^{-1/2})$; same for $\mathcal{M},\mathcal{I}$; conclude $\hat{\mathfrak{R}}_S(\mathcal{I}_k)\le Ck/\sqrt n$.
+\begin{enumerate}
+\item $\hat{\mathfrak{R}}_S(\mathcal{F})=\frac1n\mathbb{E}\max_{t\le n}|W_t|$, $W_t$ random walk.
+\item $\mathbb{E}\max|W_t|=\Theta(\sqrt n)$ $\Rightarrow$ $\hat{\mathfrak{R}}_S(\mathcal{F})=\Theta(n^{-1/2})$.
+\item $\mathcal{M},\mathcal{I}$ same order; $\mathcal{I}_k\le Ck/\sqrt n$.
+\end{enumerate}
+\finalans{$\hat{\mathfrak{R}}_S(\mathcal{F})=\Theta(n^{-1/2})$.}
+
+\section*{Problem 3. Boolean combinations and tree cuts (15)}\addcontentsline{toc}{section}{Problem 3. Boolean combinations and tree cuts (15)}
+{\small Finite classes $\mathcal{S}_i$ with VC dims $d_i$; Boolean operations build $\mathcal{T}$. Tree $T=(V,E)$ with root $r$, $\ge3$ leaves; classes $\mathcal{F},\mathcal{A}_k,\mathcal{B}_k$ from edge cuts.}
+
+\subsection*{(a) Growth function product}
+\noindent\textbf{Q.}\enspace Prove $\Pi_{\mathcal{T}}(m)\le\prod_{i=1}^k\Pi_{\mathcal{S}_i}(m)$.
+\begin{enumerate}
+\item Each $T=f(A_1,\ldots,A_k)$ determined by restrictions $(A_i|_S)$.
+\item At most $\prod_i\Pi_{\mathcal{S}_i}(m)$ distinct $k$-tuples on $S$.
+\item $\Rightarrow\Pi_{\mathcal{T}}(m)\le\prod_i\Pi_{\mathcal{S}_i}(m)$.
+\end{enumerate}
+\finalans{$\Pi_{\mathcal{T}}(m)\le\prod_{i=1}^k\Pi_{\mathcal{S}_i}(m)$.}
+
+\subsection*{(b) Sauer bound on $\mathrm{VCdim}(\mathcal{T})$}
+\noindent\textbf{Q.}\enspace With $s=\sum d_i$, prove $\mathrm{VCdim}(\mathcal{T})\le4s\log_2(4s)$ for $s\ge1$; if $d_i\le d$, bound $O(dk\log(dk))$; discuss $s=0$.
+\begin{enumerate}
+\item Sauer per factor: $\Pi_{\mathcal{S}_i}(m)\le(m+1)^{d_i}$. Product $\le(m+1)^s$.
+\item Need $m$ with $(m+1)^s<2^m$; $m\le4s\log_2(4s)$ blocks shattering.
+\item $s=0$: singleton classes $\Rightarrow\mathrm{VCdim}=0$. If $d_i\le d$: $O(dk\log(dk))$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{T})\le4s\log_2(4s)$.}
+
+\subsection*{(c) Single-edge cut class $\mathcal{F}$}
+\noindent\textbf{Q.}\enspace $\mathcal{F}=\{\varnothing,V\}\cup\{\text{vertex set of each component after deleting one edge}\}$. Find $\mathrm{VCdim}(\mathcal{F})$.
+\begin{enumerate}
+\item Nontrivial $h\in\mathcal{F}$ = one side of single edge cut (connected).
+\item Path $a$--$b$--$c$: label $(1,0,1)$ impossible for one cut. $\Rightarrow\mathrm{VCdim}\le2$.
+\item Any edge endpoints shatter two vertices $\Rightarrow\mathrm{VCdim}\ge2$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{F})=2$.}
+
+\subsection*{(d) Root component class $\mathcal{A}_k$}
+\noindent\textbf{Q.}\enspace $\mathcal{A}_k$: unions of components that contain $r$ after removing $\le k$ edges. Prove $\mathrm{VCdim}(\mathcal{A}_k)=O(k\log k)$.
+\begin{enumerate}
+\item $\mathcal{A}_k$ = Boolean function of $\le k$ edge-cut bits toward $r$.
+\item $s=O(k)$ sum of VC dims of elementary classes.
+\item Problem 3(b): $\mathrm{VCdim}(\mathcal{A}_k)=O(k\log k)$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{A}_k)=O(k\log k)$.}
+
+\subsection*{(e) Class $\mathcal{B}_k$ (reconnect after cut)}
+\noindent\textbf{Q.}\enspace Delete $\le k$ edges, then add back any subset of them; $\mathcal{B}_k$ collects vertex sets connected to $r$ \emph{after} re-adding but not directly connected before deletion on the witnessing move. Prove $\mathrm{VCdim}(\mathcal{B}_k)=O(k\log k)$.
+\begin{enumerate}
+\item Encode delete/re-add of $\le k$ edges ($O(k)$ binary inputs).
+\item Boolean composition of $O(k)$ classes each $O(1)$ VC on tree nodes.
+\item $\mathrm{VCdim}(\mathcal{B}_k)=O(k\log k)$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{B}_k)=O(k\log k)$.}
+
+\section*{Problem 4. Geometric VC dimensions (15)}\addcontentsline{toc}{section}{Problem 4. Geometric VC dimensions (15)}
+{\small Regions include boundary; polygons are simple unless noted. Problem~3 may be reused for Boolean bounds.}
+
+\subsection*{(a) Triangles in $\mathbb{R}^2$}
+\noindent\textbf{Q.}\enspace Find $\mathrm{VCdim}$ of all triangles in the plane.
+\begin{enumerate}
+\item Lower ($\ge 7$): same $7$-point construction as convex $\le 3$-gons in (b); every convex $3$-gon is a triangle.
+\item Upper ($\le 7$): triangle $=$ convex $3$-gon (three halfplanes, $6$ parameters); shattered $m$ forces $2^m\le m^{O(1)}$ (Warren / same bound $2d+1$ with $d=3$ as part (b)).
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\text{triangles})=7$.}
+
+\subsection*{(b) Convex $\le d$-gons}
+\noindent\textbf{Q.}\enspace For $d\ge3$, VC dimension of convex polygons with at most $d$ vertices in $\mathbb{R}^2$.
+\begin{enumerate}
+\item Upper: convex $\le d$-gon $\subseteq$ intersection of $\le d$ halfplanes $\Rightarrow\mathrm{VCdim}\le2d+1$.
+\item Lower: construction on $2d+1$ points (ellipse arc).
+\end{enumerate}
+\finalans{$\mathrm{VCdim}=2d+1$.}
+
+\subsection*{(c) Simple polygons $\mathcal{P}_d$}
+\noindent\textbf{Q.}\enspace Prove $\mathrm{VCdim}(\mathcal{P}_d)=O(d\log d)$ using triangulation and Problem~3.
+\begin{enumerate}
+\item Triangulate simple $d$-gon into $\le d-2$ triangles.
+\item Indicator $h_P=\bigvee h_{\text{triangle}}$; $T\le d-2$ factors VC $7$.
+\item Problem 3(b): $\mathrm{VCdim}(\mathcal{P}_d)=O(d\log d)$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{P}_d)=O(d\log d)$.}
+
+\subsection*{(d) Axis-aligned boxes $\mathcal{B}_n$}
+\noindent\textbf{Q.}\enspace VC dimension of $\mathcal{B}_n=\{\prod_{i=1}^n[a_i,b_i]\}$ in $\mathbb{R}^n$.
+\begin{enumerate}
+\item Lower: points $\pm e_i$ shattered independently per axis ($2n$ points).
+\item Upper: $2n$ parameters $(a_i,b_i)$ $\Rightarrow$ cannot shatter $>2n$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{B}_n)=2n$.}
+
+\subsection*{(e) Sine thresholds $\mathcal{H}_{\mathrm{sin}}$}
+\noindent\textbf{Q.}\enspace Prove $\mathcal{H}_{\mathrm{sin}}=\{x\mapsto\mathbf{1}\{\sin(\omega x)>0\}:\omega\in\mathbb{R}\}$ has infinite VC dimension.
+\begin{enumerate}
+\item Given $m$ points $x_1<\cdots<x_m$, choose $\omega$ so signs $\mathrm{sign}(\sin(\omega x_i))$ realize any labeling (IVT in $\omega$).
+\item No uniform bound on $m$ $\Rightarrow$ $\mathrm{VCdim}=\infty$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{H}_{\mathrm{sin}})=\infty$.}
+
+\section*{Problem 5. Radon and halfspace VC (15)}\addcontentsline{toc}{section}{Problem 5. Radon and halfspace VC (15)}
+{\small Affine geometry in $\mathbb{R}^n$; rotated boxes $\mathcal{B}_n^{\mathrm{rot}}$.}
+
+\subsection*{(a) Radon's theorem}
+\noindent\textbf{Q.}\enspace Any $n+2$ points in $\mathbb{R}^n$ split into disjoint $A,B$ with $\mathrm{conv}(A)\cap\mathrm{conv}(B)\neq\varnothing$.
+\begin{enumerate}
+\item Induction on $n$; base $n=1$ (3 collinear points).
+\item Affine dependence of $n+2$ points in $\mathbb{R}^n$ $\Rightarrow$ split weights $+$ / $-$ into hull intersection.
+\end{enumerate}
+\finalans{Radon: $n+2$ points, disjoint partition, intersecting convex hulls.}
+
+\subsection*{(b) VCdim of affine halfspaces $\mathcal{H}_n$}
+\noindent\textbf{Q.}\enspace Using Radon, find $\mathrm{VCdim}(\mathcal{H}_n)$ in $\mathbb{R}^n$.
+\begin{enumerate}
+\item Lower: $n+1$ affine independent points shattered by hyperplanes.
+\item Upper: Radon on any $n+2$ labeled set forbids strict linear separation of two nonempty parts.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{H}_n)=n+1$.}
+
+\subsection*{(c) Rotated boxes $\mathcal{B}_n^{\mathrm{rot}}$}
+\noindent\textbf{Q.}\enspace Prove $\mathrm{VCdim}(\mathcal{B}_n^{\mathrm{rot}})=O(n^2\log n)$.
+\begin{enumerate}
+\item Rotated box $=\bigcap_{j=1}^{2n}$ halfspace; each class VC $n+1$.
+\item $s=O(n^2)$ in Problem 3(b) $\Rightarrow$ $O(n^2\log n)$.
+\end{enumerate}
+\finalans{$\mathrm{VCdim}(\mathcal{B}_n^{\mathrm{rot}})=O(n^2\log n)$.}
+
+\section*{Problem 6. Weighted Rademacher generalization (15)}\addcontentsline{toc}{section}{Problem 6. Weighted Rademacher generalization (15)}
+{\small Recall Theorem~3.3 (Mohri-style): for $\mathcal{G}$ mapping to $[0,1]$, with weights $w_i\ge0$, $\sum w_i=1$, define $\hat{\mathfrak{R}}_{S,w}(\mathcal{G})=\mathbb{E}_\sigma\sup_{g\in\mathcal{G}}\sum_i w_i\sigma_i g(Z_i)$ and $\mathfrak{R}_{m,w}(\mathcal{G})=\mathbb{E}_S\hat{\mathfrak{R}}_{S,w}$.}
+
+\subsection*{(a) Population weighted bound}
+\noindent\textbf{Q.}\enspace With prob.\ $\ge1-\delta$, for all $g\in\mathcal{G}$: \[\mathbb{E}[g(Z)]\le\sum_i w_i g(Z_i)+2\mathfrak{R}_{m,w}(\mathcal{G})+\sqrt{\frac{\log(1/\delta)}{2}\sum_i w_i^2}.\]
+\begin{enumerate}
+\item $\Phi(S)=\sup_g(\mathbb{E}g-\sum w_i g(Z_i))$; change one $Z_j$ $\Rightarrow|\Delta\Phi|\le w_j$.
+\item McDiarmid: tail $\sqrt{\frac{\log(1/\delta)}{2}\sum w_i^2}$.
+\item Symmetrization: $\mathbb{E}\Phi\le2\mathfrak{R}_{m,w}(\mathcal{G})$.
+\end{enumerate}
+\finalans{Weighted generalization bound with tail $\sqrt{\frac{\log(1/\delta)}{2}\sum w_i^2}$ and complexity $2\mathfrak{R}_{m,w}(\mathcal{G})$.}
+
+\subsection*{(b) Empirical weighted bound}
+\noindent\textbf{Q.}\enspace With prob.\ $\ge1-\delta$: \[\mathbb{E}[g(Z)]\le\sum_i w_i g(Z_i)+2\hat{\mathfrak{R}}_{S,w}(\mathcal{G})+3\sqrt{\frac{\log(2/\delta)}{2}\sum_i w_i^2}.\]
+\begin{enumerate}
+\item Population bound (a) + concentration $\mathfrak{R}_{m,w}\le\hat{\mathfrak{R}}_{S,w}+$ slack.
+\item Union bound $\delta/2+\delta/2$ $\Rightarrow$ factor $3$ on variance term.
+\end{enumerate}
+\finalans{$\mathbb{E}g\le\sum w_i g(Z_i)+2\hat{\mathfrak{R}}_{S,w}+3\sqrt{\frac{\log(2/\delta)}{2}\sum w_i^2}$ w.h.p.}
+
+\section*{Problem 7. PAC with one training mistake (15)}\addcontentsline{toc}{section}{Problem 7. PAC with one training mistake (15)}
+{\small Binary $\mathcal{H}$; allow $\hat R_S(h)\le1/m$ (at most one mistake on $m$ samples). Ghost sample $S'\sim\mathcal{D}^m$ independent of $S$.}
+
+\subsection*{(a) Ghost sample inequality}
+\noindent\textbf{Q.}\enspace Prove \[\mathbb{P}(\exists h:\hat R_S(h)\le1/m,\ R(h)>\varepsilon)\le2\,\mathbb{P}(\exists h:\hat R_S(h)\le1/m,\ \hat R_{S'}(h)>\varepsilon/2).\]
+\begin{enumerate}
+\item Bad $h$: $\hat R_S\le1/m$, $R>\varepsilon$. Ghost $S'$: $\hat R_{S'}$ binomial mean $R$.
+\item Chebyshev: $\mathbb{P}(\hat R_{S'}>\varepsilon/2)$ large when $R>\varepsilon$, $m\varepsilon\ge2$.
+\item Swap expectations $\Rightarrow$ factor $2$ (ghost symmetrization).
+\end{enumerate}
+\finalans{Ghost-sample factor: $\mathbb{P}(\exists\text{ bad }h)\le2\,\mathbb{P}(\exists h:\hat R_S(h)\le1/m,\ \hat R_{S'}(h)>\varepsilon/2)$.}
+
+\subsection*{(b) Hypergeometric mistake split}
+\noindent\textbf{Q.}\enspace Pool $T$ of $2m$ distinct points splits into $S,S'$ of size $m$. If $h$ has exactly $\ell\ge1$ errors on $T$, show $\mathbb{P}(\hat R_S(h)\le1/m)\le\ell\cdot2^{-(\ell-1)}$.
+\begin{enumerate}
+\item $\hat R_S\le1/m$ iff $\le1$ error of $h$ on $T$ lies in $S$.
+\item Split: $0$ errors in $S$ (prob.\ $2^{-\ell}$) or unique error $j$ in $S$ (events $E_j$, disjoint).
+\item $\mathbb{P}(\hat R_S\le1/m)\le 2^{-\ell}+\ell\cdot2^{-\ell}=(\ell+1)2^{-\ell}\le\ell\cdot2^{-(\ell-1)}$ for $\ell\ge1$.
+\end{enumerate}
+\finalans{$\mathbb{P}(\hat R_S(h)\le1/m\mid \ell\text{ errors on }T)\le\ell\cdot2^{-(\ell-1)}$.}
+
+\subsection*{(c) Combinatorial PAC bound}
+\noindent\textbf{Q.}\enspace Combine (a--b) and growth function: \[\mathbb{P}(\exists h:\hat R_S(h)\le1/m,\ R(h)>\varepsilon)\le8m\,\Pi_{\mathcal{H}}(2m)\,2^{-m\varepsilon/2}.\]
+\begin{enumerate}
+\item $2m$ pool $T$; split $(S,S')$. Bad $\Rightarrow\ell>m\varepsilon/2$.
+\item (b) per labeling: $\le2m\cdot2^{-m\varepsilon/2}$.
+\item Union $\Pi_{\mathcal{H}}(2m)$ and symmetrization: $\le8m\,\Pi_{\mathcal{H}}(2m)2^{-m\varepsilon/2}$.
+\end{enumerate}
+\finalans{$\mathbb{P}(\exists h:\hat R_S(h)\le1/m,R(h)>\varepsilon)\le8m\,\Pi_{\mathcal{H}}(2m)2^{-m\varepsilon/2}$.}
+
+\subsection*{(d) Sauer rate with one mistake}
+\noindent\textbf{Q.}\enspace If $d=\mathrm{VCdim}(\mathcal{H})\le m$, with prob.\ $\ge1-\delta$ every $h$ with $\hat R_S(h)\le1/m$ has \[R(h)\le C\frac{d\log(em/d)+\log(1/\delta)}{m}.\]
+\begin{enumerate}
+\item Sauer: $\Pi_{\mathcal{H}}(2m)\le(2em/d)^d$.
+\item Set (c) $\le\delta$; solve $\varepsilon=\Theta\bigl(\frac{d\log(em/d)+\log(1/\delta)}{m}\bigr)$.
+\end{enumerate}
+\finalans{$R(h)=O\bigl(\frac{d\log(em/d)+\log(1/\delta)}{m}\bigr)$ for $\hat R_S\le1/m$.}
+
+\section*{Problem 8. No free lunch (bonus) (20 bonus)}\addcontentsline{toc}{section}{Problem 8. No free lunch (bonus) (20 bonus)}
+{\small Finite $\mathcal{X}$, learner $A(S)$, $|S|=m\le|\mathcal{X}|/2$, loss $\ell_D(h)=\mathbb{P}_{(x,y)\sim D}[h(x)\ne y]$.}
+
+\subsection*{(a) Finite NFL construction}
+\noindent\textbf{Q.}\enspace Show $\exists D$ and target $f$ with $\ell_D(f)=0$ but $\mathbb{P}_S[\ell_D(A(S))\ge1/8]\ge1/7$.
+\begin{enumerate}
+\item $\mathcal{X}_0$, $|\mathcal{X}_0|=2m$; uniform $D$; random $f$ on $\mathcal{X}_0$.
+\item Learner sees $m$ labels; expected error on unseen half $\ge1/4$ under random $f$.
+\item Exist $f$ with $\mathbb{P}_S[\ell_D(A(S))\ge1/8]\ge1/7$.
+\end{enumerate}
+\finalans{Some realizable $D$ makes every learner fail with constant probability on unseen half of $\mathcal{X}_0$.}
+
+\subsection*{(b) Infinite $\mathcal{X}$ and practice}
+\noindent\textbf{Q.}\enspace If $\mathcal{X}$ is infinite, show $\mathcal{H}=\{0,1\}^{\mathcal{X}}$ is not PAC-learnable. Discuss large modern models vs NFL.
+\begin{enumerate}
+\item Embed finite NFL on size-$2m$ subset for each $m$ $\Rightarrow$ $\{0,1\}^{\mathcal{X}}$ not PAC.
+\item Practice: structural assumptions (manifold, margin, low norm) restrict targets; not contradicting worst-case NFL.
+\end{enumerate}
+\finalans{All functions class not PAC-learnable on infinite $\mathcal{X}$; modern ML relies on assumptions NFL removes.}
+
+\end{document}
