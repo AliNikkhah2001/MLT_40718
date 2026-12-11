@@ -255,7 +255,7 @@ def emit_html() -> str:
   </div>
   <div class="meta-bar">
     <span>{html.escape(TERM)}</span>
-    <span>31 parts · full answers · no study boxes</span>
+    <span>22 parts · full answers · no study boxes</span>
   </div>
   <nav aria-label="Contents">
     <h2>Contents</h2>

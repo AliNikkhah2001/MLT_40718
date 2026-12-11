@@ -51,6 +51,8 @@ def render_body_md(part: dict) -> str:
         lines.append(f"\n\n*{step['why']}*\n" if step.get("why") else "")
     lines.append(f"**Corner case.** {part['corner']}\n")
     lines.append(f"**Putting it together.** {part['final']}\n")
+    if part.get("further"):
+        lines.append(f"**Further.** {part['further']}\n")
     return "\n".join(lines)
 
 
@@ -69,6 +71,8 @@ def render_body_tex(part: dict) -> str:
             c.append("\\why{" + tex_text(step["why"]) + "}\n")
     c.append("\\begin{cornerbox}\n" + tex_text(part["corner"]) + "\n\\end{cornerbox}\n")
     c.append("\\finalans{" + tex_text(part["final"]) + "}\n")
+    if part.get("further"):
+        c.append("\\par{\\small\\textbf{Further.}\\enspace " + tex_text(part["further"]) + "}\n")
     return "\n".join(c)
 
 
@@ -88,6 +92,8 @@ def render_body_html(part: dict) -> str:
         c.append("</div>\n")
     c.append(f'<div class="corner">{html_text(part["corner"])}</div>\n')
     c.append(f'<div class="final">{html_text(part["final"])}</div>\n')
+    if part.get("further"):
+        c.append(f'<div class="further">{html_text(part["further"])}</div>\n')
     return "".join(c)
 
 
@@ -109,7 +115,7 @@ def emit_md() -> str:
 def emit_tex() -> str:
     out = [r"\documentclass[11pt,a4paper]{article}", r"\input{student-walkthrough-preamble}",
            rf"\title{{{HW} -- theory solutions\\[0.35em]\large {tex_text(COURSE)}}}",
-           r"\author{Problems 1--7}", rf"\date{{{tex_text(TERM)}}}",
+           r"\author{Problems 1--6}", rf"\date{{{tex_text(TERM)}}}",
            r"\begin{document}", r"\maketitle", r"\noindent " + tex_text(INTRO), "", r"\tableofcontents", ""]
     for prob in PROBLEMS:
         sec = f"Problem {prob['num']}. {tex_text(prob['title'])} ({prob['points']})"
@@ -170,7 +176,6 @@ def emit_html() -> str:
     <a href="../../index.html">Course</a>
     <a href="../index.html">Homeworks</a>
     <a href="./theory/MLT-HW03.pdf">HW3 PDF</a>
-    <a href="./study/hw3-theory-guide.html">Study guide</a>
     <a href="./theory-solutions.html" aria-current="page">Theory solutions</a>
     <a href="./theory-solutions-handwrite.html">Handwriting sheet</a>
     <a href="./theory/hw3-theory-qa.pdf">Solutions PDF</a>

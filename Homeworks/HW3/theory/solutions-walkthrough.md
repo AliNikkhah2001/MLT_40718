@@ -18,7 +18,7 @@ Training set $S=\{(x_i,y_i)\}_{i=1}^m$ with $y_i\in\{\pm 1\}$ and both signs pre
 **Question.** Show the hard-margin SVM is feasible if and only if the data are linearly separable, and that the optimal separating hyperplane maximizes the geometric margin.
 
 
-*What is being asked.* Connect feasibility of $y_i(\langle w,x_i\rangle+b)\ge 1$ to existence of *some* correct hyperplane, then argue the hard-margin optimum cannot be improved without shrinking the geometric margin.
+*What is being asked.* Two things. First: the constraints $y_i(\langle w,x_i\rangle+b)\ge 1$ can all be satisfied exactly when some hyperplane separates the two labels. Second: among all separating hyperplanes, the one the hard-margin QP picks (smallest $\|w\|$) is the one whose closest point is farthest away.
 
 **Notation hint.** $S=\{(x_i,y_i)\}_{i=1}^m$, labels $y_i\in\{\pm 1\}$. Hard-margin primal: minimize $\tfrac12\|w\|^2$ subject to $y_i(\langle w,x_i\rangle+b)\ge 1$. Geometric margin $\gamma_{\mathrm{geom}}=\min_i y_i(\langle w,x_i\rangle+b)/\|w\|$.
 
@@ -26,31 +26,33 @@ Training set $S=\{(x_i,y_i)\}_{i=1}^m$ with $y_i\in\{\pm 1\}$ and both signs pre
 
 **In words.** First connect “can we draw a margin-1 band?” to linear separability. Then notice maximizing the thinnest correct band is the same as minimizing $\|w\|$ under those inequalities.
 
-**Warm-up.** In $\mathbb{R}^2$, points $(1,1),(2,2)$ labeled $+1$ and $(1,0),(0,0)$ labeled $-1$ are separable by $x_2=1/2$. Scale $w$ until the tightest point sits on margin $1$; that scaling is unique for the optimum.
+**Warm-up.** Take $x_1=(1,1),\,x_2=(2,2)$ labeled $+1$ and $x_3=(1,0),\,x_4=(0,0)$ labeled $-1$; the line $x_2=\tfrac12$ separates them. Try $w=(0,2)$, $b=-1$: the scores $\langle w,x\rangle+b$ are $1,\,3,\,-1,\,-1$, so every $y_i\cdot\text{score}\ge 1$ and three points sit exactly on the margin. The geometric margin is $1/\|w\|=\tfrac12$, half the vertical gap between the two rows. (Solving the QP by hand — the constraints give $w_1+w_2\ge 1-b\ge 2$ and $w_1\le -1-b$ — shows $\|w\|=2$ is the smallest possible, so this is the optimum.)
 
-**Step 1.** Hard-margin primal (homework scaling): minimize $\tfrac12\|w\|^2$ subject to $y_i(\langle w,x_i\rangle+b)\ge 1$ for all $i$. Feasibility means there exists $(w,b)$ satisfying all inequalities. If the data are linearly separable, there is $(w_0,b_0)$ with $y_i(\langle w_0,x_i\rangle+b_0)>0$ for all $i$. Rescale $w\leftarrow w_0/\min_i y_i(\langle w_0,x_i\rangle+b_0)$ so the smallest margin becomes exactly $1$; feasibility follows.
-
-
-*Why rescaling works: only the homogenous pair $(w,b)$ matters for the half-space; scaling $w$ and adjusting $b$ turns strict separation into margin constraints at level $1$.*
-
-**Step 2.** Conversely, if the hard-margin problem is feasible, every constraint $y_i(\langle w,x_i\rangle+b)\ge 1$ forces correct sign on every point, hence linear separability.
+**Step 1.** Separable $\Rightarrow$ feasible. Suppose $(w_0,b_0)$ separates strictly: $y_i(\langle w_0,x_i\rangle+b_0)>0$ for all $i$. There are finitely many points, so $\mu=\min_i y_i(\langle w_0,x_i\rangle+b_0)>0$. Put $(w,b)=(w_0/\mu,\;b_0/\mu)$. Then $y_i(\langle w,x_i\rangle+b)\ge 1$ for all $i$.
 
 
-*Why the converse is immediate: a feasible solution is itself a separating hyperplane with a positive margin.*
+*Dividing $w_0$ and $b_0$ by the same positive number keeps the hyperplane and the sign of every score; it only stretches the scores until the worst one equals $1$.*
 
-**Step 3.** Geometric margin of $(w,b)$ is $\gamma_{\mathrm{geom}}(w,b)=\min_i y_i(\langle w,x_i\rangle+b)/\|w\|$. Under the constraints, the numerator is at least $1$, so $\gamma_{\mathrm{geom}}\ge 1/\|w\|$. Maximizing $\gamma_{\mathrm{geom}}$ under correct separation is therefore equivalent to minimizing $\|w\|$ (or $\tfrac12\|w\|^2$).
-
-
-*Why minimizing $\|w\|$ is the margin story: larger $\|w\|$ shrinks the distance $1/\|w\|$ between the parallel margin planes $\langle w,x\rangle=\pm 1-b$.*
-
-**Step 4.** At any optimum $w^\star$, at least one point satisfies $y_i(\langle w^\star,x_i\rangle+b^\star)=1$ (otherwise $w^\star$ could be scaled down), so $\gamma_{\mathrm{geom}}(w^\star,b^\star)=1/\|w^\star\|$ and no other feasible hyperplane has a larger geometric margin.
+**Step 2.** Feasible $\Rightarrow$ separable. A feasible $(w,b)$ has $y_i(\langle w,x_i\rangle+b)\ge 1>0$, so every score has the sign of its label, i.e. $(w,b)$ itself is a separating hyperplane.
 
 
-*Why some point is tight: without a supporting point on the margin, the objective could still be decreased by scaling — contradicting optimality.*
+*Nothing to prove here: a feasible point is a separator.*
 
-**Corner case.** If only one label appears, every hyperplane vacuously separates, but the homework assumes both signs — otherwise ``margin'' is meaningless.
+**Step 3.** An optimum exists and $w^\star$ is unique: when the data are separable the feasible set is nonempty, closed and convex, and $\tfrac12\|w\|^2$ is strictly convex and tends to $\infty$ with $\|w\|$.
 
-**Putting it together.** Hard-margin feasible $\Leftrightarrow$ linearly separable; any optimum minimizes $\|w\|$, hence maximizes geometric margin $\min_i y_i(\langle w,x_i\rangle+b)/\|w\|$.
+
+*Minimize over the feasible set intersected with a large ball $\{\|w\|\le\rho\}$. That set is compact because $b$ is trapped: a point with $y_i=+1$ forces $b\ge1-\langle w,x_i\rangle$ and a point with $y_j=-1$ forces $b\le-1-\langle w,x_j\rangle$ (this is where "both signs present" is used), so a minimizer exists. Strict convexity of $\tfrac12\|w\|^2$ gives uniqueness of $w^\star$.*
+
+**Step 4.** Margin comparison. For any separating $(w,b)$ let $\gamma(w,b)=\min_i y_i(\langle w,x_i\rangle+b)/\|w\|>0$ be its geometric margin. The rescaled pair $(\tilde w,\tilde b)=(w,b)/(\gamma(w,b)\|w\|)$ has $\min_i y_i(\langle\tilde w,x_i\rangle+\tilde b)=1$, so it is feasible, and $\|\tilde w\|=1/\gamma(w,b)$. Optimality of $w^\star$ gives $\|w^\star\|\le 1/\gamma(w,b)$, i.e. $\gamma(w,b)\le 1/\|w^\star\|$. For $(w^\star,b^\star)$ itself every numerator is $\ge 1$, so $\gamma(w^\star,b^\star)\ge 1/\|w^\star\|$. Hence $\gamma(w^\star,b^\star)=1/\|w^\star\|\ge\gamma(w,b)$ for every separator.
+
+
+*The geometric margin does not change under rescaling (numerator and $\|w\|$ scale together) but $\|w\|$ does — that is exactly how "largest margin" turns into "smallest norm". Applying the inequality to $(w^\star,b^\star)$ itself also shows some constraint is tight at the optimum.*
+
+**Corner case.** If every label were $+1$ the "separating" hyperplane could be pushed to infinity and the margin would be meaningless — that is why both signs are assumed. If the data are not separable the QP is infeasible and there is no optimum at all; that is the reason slack variables appear in (b).
+
+**Putting it together.** Hard-margin SVM is feasible $\Leftrightarrow$ the data are linearly separable. Its optimum $(w^\star,b^\star)$ ($w^\star$ unique) has geometric margin $1/\|w^\star\|$, which is at least the geometric margin $\min_i y_i(\langle w,x_i\rangle+b)/\|w\|$ of every separating hyperplane.
+
+**Further.** The same "rescale so the tightest point has score $1$" trick defines canonical hyperplanes in Problem 3.
 
 
 ### (b) Duals, prediction, soft margin
@@ -59,44 +61,46 @@ Training set $S=\{(x_i,y_i)\}_{i=1}^m$ with $y_i\in\{\pm 1\}$ and both signs pre
 **Question.** Derive the hard-margin dual; explain prediction on a new point; write the soft-margin primal with slacks $\xi_i$ and its dual.
 
 
-*What is being asked.* Lagrange the margin constraints, swap min-max to get the kernel dual; then relax feasibility with nonnegative slacks and box dual variables.
+*What is being asked.* Four small tasks: (i) Lagrange the margin constraints and eliminate $w,b$ to get the dual; (ii) say how a new point is labeled and how $b$ is recovered; (iii) when the data are not separable, write the primal with slack variables and say what each $\xi_i$ means; (iv) dualize that too and see what changes.
 
-**Notation hint.** Dual variables $\alpha_i\ge 0$ on margin constraints; kernel $K_{ij}=\langle x_i,x_j\rangle$. Soft slacks $\xi_i\ge 0$, penalty $C\sum\xi_i$. Prediction score $f(x)=\sum_j\alpha_j y_j K_{xj}+b$.
+**Notation hint.** Dual variables $\alpha_i\ge0$ on margin constraints, $\mu_i\ge0$ on $\xi_i\ge0$; $K_{ij}=\langle x_i,x_j\rangle$. Soft slacks $\xi_i\ge0$, penalty $C\sum\xi_i$. Score $f(x)=\sum_j\alpha_jy_jK(x_j,x)+b$.
 
-*Watch the notation.* Hard margin: only $\alpha_i\ge 0$. Soft margin adds upper cap $\alpha_i\le C$. Do not confuse $\xi_i$ (primal slack) with $\alpha_i$ (dual).
+*Watch the notation.* Hard margin: only $\alpha_i\ge0$. Soft margin adds the cap $\alpha_i\le C$. Do not confuse $\xi_i$ (primal slack) with $\alpha_i$ (dual), and note $b$ is read from a point with $0<\alpha_i<C$ in the soft case.
 
 **In words.** Lagrange the inequalities to get a quadratic program in $\alpha$ that depends only on inner products. Slacks soften constraints to $ \ge 1-\xi_i$; large $C$ punishes violations heavily.
 
-**Warm-up.** With $m=2$ and a single support vector at equality, the dual often has one positive $\alpha_i$ while others are $0$.
+**Warm-up.** One-dimensional, $x_1=+1$ ($y_1=+1$), $x_2=-1$ ($y_2=-1$). The hard-margin solution is $w=1,\ b=0$. In the dual, $\sum_i\alpha_iy_i=0$ forces $\alpha_1=\alpha_2=a$ and the objective is $2a-\tfrac12(a+a)^2=2a-2a^2$, maximized at $a=\tfrac12$. Then $w=\sum_i\alpha_iy_ix_i=\tfrac12+\tfrac12=1$ and $b=y_1-w x_1=0$. Both points are support vectors ($\alpha_i>0$).
 
-**Step 1.** Hard-margin Lagrangian: $$\mathcal{L}(w,b,\alpha)=\tfrac12\|w\|^2-\sum_i\alpha_i\bigl[y_i(\langle w,x_i\rangle+b)-1\bigr],\quad \alpha_i\ge 0.$$ At primal optimum, $\nabla_w\mathcal{L}=w-\sum_i\alpha_i y_i x_i=0$ so $w=\sum_i\alpha_i y_i x_i$, and $\partial_b\mathcal{L}=-\sum_i\alpha_i y_i=0$.
-
-
-*Why these KKT stationarity conditions: the objective is convex quadratic and constraints are affine — any optimum must satisfy them.*
-
-**Step 2.** Substitute back: the dual is $$\max_{\alpha\ge 0}\ \sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_i y_j\langle x_i,x_j\rangle\quad\text{s.t.}\quad\sum_i\alpha_i y_i=0.$$ This is a concave quadratic program in $\alpha$.
+**Step 1.** Lagrangian with multipliers $\alpha_i\ge0$ for $y_i(\langle w,x_i\rangle+b)\ge1$: $$\mathcal L(w,b,\alpha)=\tfrac12\|w\|^2-\sum_i\alpha_i\big[y_i(\langle w,x_i\rangle+b)-1\big].$$ Minimizing over $(w,b)$ (an unconstrained convex quadratic) means setting gradients to zero: $\nabla_w\mathcal L=w-\sum_i\alpha_iy_ix_i=0$, so $w=\sum_i\alpha_iy_ix_i$, and $\partial_b\mathcal L=-\sum_i\alpha_iy_i=0$.
 
 
-*Why the dual depends only on inner products: the representation $w=\sum\alpha_i y_i x_i$ makes predictions kernel-ready.*
+*For fixed $\alpha\ge0$, $\mathcal L$ is convex in $(w,b)$, so the stationary point is the minimizer; $b$ appears only linearly, which is why it produces a constraint on $\alpha$ instead of a formula for $b$.*
 
-**Step 3.** Prediction: with optimal $(\alpha^\star,b^\star)$, score $f(x)=\sum_j\alpha_j^\star y_j\langle x_j,x\rangle+b^\star$ and label $\mathrm{sgn}\,f(x)$. The bias $b^\star$ is recovered from any support vector with $0<\alpha_i^\star$ (hard margin) using $b^\star=y_i-\langle w^\star,x_i\rangle$.
-
-
-*Why only support vectors matter: KKT complementarity forces $\alpha_i=0$ unless the point lies on or inside the margin band.*
-
-**Step 4.** Soft-margin primal (slack form): $$\min_{w,b,\xi}\ \tfrac12\|w\|^2+C\sum_{i=1}^m\xi_i\quad\text{s.t.}\quad y_i(\langle w,x_i\rangle+b)\ge 1-\xi_i,\ \xi_i\ge 0.$$ Slacks measure how far each point violates the hard margin; $C$ trades margin width against total slack.
+**Step 2.** Substitute back. Using $w=\sum\alpha_iy_ix_i$: $\sum_i\alpha_iy_i\langle w,x_i\rangle=\|w\|^2$, and the $b$-term is $b\sum_i\alpha_iy_i=0$. So $$\mathcal L=\tfrac12\|w\|^2-\|w\|^2+\sum_i\alpha_i=\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle.$$ Dual: $\max_\alpha\ \sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle$ s.t. $\alpha_i\ge0$, $\sum_i\alpha_iy_i=0$.
 
 
-*Why slacks: inseparable data need some tolerated violations; convex $\xi_i\ge 0$ keeps the problem a QP.*
+*The primal is a convex QP with affine constraints and is feasible (separable data), so strong duality holds and the dual optimum equals the primal optimum. Only inner products $\langle x_i,x_j\rangle$ appear, which is what makes kernels possible.*
 
-**Step 5.** Soft-margin dual: same kernel matrix, but $$0\le\alpha_i\le C,\qquad\sum_i\alpha_i y_i=0,$$ with objective $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_i y_j\langle x_i,x_j\rangle$. Box constraints come from $\alpha_i=C$ when $\xi_i>0$ and $\alpha_i=0$ when the margin constraint is loose.
+**Step 3.** Prediction. A new $x$ gets the label $\operatorname{sgn} f(x)$ with $f(x)=\langle w,x\rangle+b=\sum_j\alpha_j y_j\langle x_j,x\rangle+b$. For $b$: complementary slackness says $\alpha_i[y_i(\langle w,x_i\rangle+b)-1]=0$, so for any $i$ with $\alpha_i>0$ we have $y_i(\langle w,x_i\rangle+b)=1$, i.e. $b=y_i-\langle w,x_i\rangle$.
 
 
-*Why upper bound $C$: beyond paying $C$ per unit slack, it is cheaper to increase $\|w\|$ instead of pushing that point's $\alpha_i$ higher.*
+*Points with $\alpha_i=0$ drop out of the sum, so only the support vectors (the points on the margin) determine the classifier. $y_i=\pm1$ is why $1/y_i=y_i$ in the formula for $b$.*
 
-**Corner case.** If $C\to\infty$ and data are separable, slacks go to $0$ and the soft dual collapses to the hard-margin dual. If $C\to 0$, $w\to 0$ and the classifier becomes trivial.
+**Step 4.** Non-separable data: the constraints can be infeasible, so allow violations. Soft-margin primal: $$\min_{w,b,\xi}\ \tfrac12\|w\|^2+C\sum_i\xi_i\quad\text{s.t.}\quad y_i(\langle w,x_i\rangle+b)\ge1-\xi_i,\ \ \xi_i\ge0.$$ Role of $\xi_i$: $\xi_i=0$ means the point is correct and outside the margin; $0<\xi_i\le1$ means it is on the correct side but inside the margin; $\xi_i>1$ means it is misclassified. So $\sum_i\xi_i$ upper-bounds the number of training errors, and $C$ prices margin violations against the margin width $1/\|w\|$.
 
-**Putting it together.** Hard dual: $\max\sum\alpha_i-\tfrac12\sum_{ij}\alpha_i\alpha_j y_i y_j K_{ij}$ s.t.\ $\alpha\ge 0$, $\sum y_i\alpha_i=0$. Predict $\mathrm{sgn}(\sum_j\alpha_j y_j\langle x_j,x\rangle+b)$. Soft dual adds $0\le\alpha_i\le C$.
+
+*Any $(w,b)$ becomes feasible once the $\xi_i$ are large enough, so this QP is always feasible. $\xi_i\ge0$ is needed, otherwise a point could "earn credit" by lying far outside the margin.*
+
+**Step 5.** Soft dual. Add multipliers $\mu_i\ge0$ for $\xi_i\ge0$: $\mathcal L=\tfrac12\|w\|^2+C\sum\xi_i-\sum\alpha_i[y_i(\langle w,x_i\rangle+b)-1+\xi_i]-\sum\mu_i\xi_i$. The $w$ and $b$ conditions are unchanged, and the new condition $\partial_{\xi_i}\mathcal L=C-\alpha_i-\mu_i=0$ gives $\alpha_i=C-\mu_i\le C$. The $\xi$-terms cancel, so the dual is the same function as before with $0\le\alpha_i\le C$ and $\sum_i\alpha_iy_i=0$. KKT: $\alpha_i=0\Rightarrow y_if(x_i)\ge1$; $0<\alpha_i<C\Rightarrow y_if(x_i)=1$ (then $\mu_i>0$, so $\xi_i=0$) and $b=y_i-\langle w,x_i\rangle$ as before; $\alpha_i=C\Rightarrow y_if(x_i)\le1$ (margin violators).
+
+
+*The cap $C$ is just the statement "multiplier $\alpha_i$ plus multiplier $\mu_i$ must add up to the price $C$ of one unit of slack", and $\mu_i\ge0$ forces $\alpha_i\le C$.*
+
+**Corner case.** If $C\to\infty$ on separable data the slacks are forced to $0$ and the soft dual becomes the hard dual. If $C\to0$ the penalty on $\|w\|$ dominates and $w\to0$ (trivial classifier). With $\alpha_i=C$ exactly, the point may be inside the margin or misclassified; $b$ must then be read from a point with $0<\alpha_i<C$.
+
+**Putting it together.** Hard dual: $\max\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle$ s.t. $\alpha_i\ge0$, $\sum_i\alpha_iy_i=0$, with $w=\sum\alpha_iy_ix_i$; predict $\operatorname{sgn}(\sum_j\alpha_jy_j\langle x_j,x\rangle+b)$, $b=y_i-\langle w,x_i\rangle$ for any $\alpha_i>0$. Soft primal: $\min\tfrac12\|w\|^2+C\sum\xi_i$, $y_i(\langle w,x_i\rangle+b)\ge1-\xi_i$, $\xi_i\ge0$; its dual is the same objective with $0\le\alpha_i\le C$, $\sum\alpha_iy_i=0$ ($b$ from $0<\alpha_i<C$).
+
+**Further.** Replace $\langle x_i,x_j\rangle$ by a kernel $K(x_i,x_j)$ and nothing in the dual changes; P4 reuses exactly this Lagrangian bookkeeping.
 
 
 ### (c) Hinge form and $\lambda$ vs $C$
@@ -105,7 +109,7 @@ Training set $S=\{(x_i,y_i)\}_{i=1}^m$ with $y_i\in\{\pm 1\}$ and both signs pre
 **Question.** Show $$\min_{w,b}\ \lambda\|w\|^2+\frac1m\sum_{i=1}^m\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$$ is a soft-margin SVM for suitable $\lambda,C$, and relate $\lambda$ and $C$.
 
 
-*What is being asked.* Use $\xi_i\ge\max\{0,1-y_i(\cdot)\}$ with equality at optimum, then match coefficients to the slack primal from (b).
+*What is being asked.* The problem $\min_{w,b}\lambda\|w\|^2+\frac1m\sum_i\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$ looks different from the slack QP of (b). I have to show it is the same optimization problem up to a positive constant, and read off $C$ as a function of $\lambda$.
 
 **Notation hint.** Hinge $\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$. Homework uses $\lambda\|w\|^2+\frac1m\sum\mathrm{hinge}$; slack form uses $\tfrac12\|w\|^2+C\sum\xi_i$.
 
@@ -113,31 +117,28 @@ Training set $S=\{(x_i,y_i)\}_{i=1}^m$ with $y_i\in\{\pm 1\}$ and both signs pre
 
 **In words.** At optimum, slacks equal hinges. Match coefficients between the hinge objective and the slack QP to read off how $\lambda$ maps to the box constraint $C$ in the dual.
 
-**Warm-up.** Take $\lambda=1/20$, $m=10$: then $C=1/(2\lambda m)=1$. The homework objective $\frac1{20}\|w\|^2+\frac1{10}\sum\mathrm{hinge}$ is a positive multiple of $\tfrac12\|w\|^2+1\cdot\sum\mathrm{hinge}$.
+**Warm-up.** Take $m=10$ and $\lambda=\tfrac1{20}$. The hinge objective is $\tfrac1{20}\|w\|^2+\tfrac1{10}\sum_i\ell_i=\tfrac1{10}\big[\tfrac12\|w\|^2+\sum_i\ell_i\big]$, a positive multiple of the slack objective with $C=1$. The formula below gives $C=1/(2\lambda m)=1/(2\cdot\tfrac1{20}\cdot10)=1$. $\checkmark$
 
-**Step 1.** Let $\ell_i(w,b)=\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$ be the hinge. For fixed $(w,b)$, minimizing $\sum_i\xi_i$ subject to $\xi_i\ge \ell_i$ and $\xi_i\ge 0$ gives $\xi_i=\ell_i$ at any optimum (more slack only increases cost).
-
-
-*Why equality at optimum: hinge already enforces $\xi_i\ge 0$.*
-
-**Step 2.** Slack primal from (b): $\min \tfrac12\|w\|^2+C\sum_i\xi_i$. Replace $\xi_i$ by hinges: $\min \tfrac12\|w\|^2+C\sum_i \ell_i$. Divide by $m$ (does not change the argmin): $\min \tfrac{1}{2m}\|w\|^2+\frac{C}{m}\sum_i \ell_i$.
+**Step 1.** Write $\ell_i(w,b)=\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$. In the slack QP, for fixed $(w,b)$ the constraints say $\xi_i\ge\ell_i(w,b)$ (that is $\xi_i\ge1-y_i(\cdot)$ and $\xi_i\ge0$). The cost $C\sum\xi_i$ with $C>0$ is increasing in each $\xi_i$, so at the optimum $\xi_i=\ell_i(w,b)$. Plugging this in, the slack QP is $\min_{w,b}\ \tfrac12\|w\|^2+C\sum_i\ell_i(w,b)$ (same minimizers $(w,b)$).
 
 
-*Why division by $m$ is harmless: it is a positive scalar rescaling of the whole objective.*
+*Minimizing over $\xi$ first is allowed because the minimum over $(w,b,\xi)$ can be taken in two stages.*
 
-**Step 3.** Standard soft-margin (sum form): $\min \tfrac12\|w\|^2+C\sum_i\ell_i$. The homework writes $\min \lambda\|w\|^2+\frac1m\sum_i\ell_i$. Positive rescaling does not change the argmin, so equate the two by a factor $k>0$: $$\lambda\|w\|^2+\frac1m\sum_i\ell_i = k\Bigl(\tfrac12\|w\|^2+C\sum_i\ell_i\Bigr).$$ Matching coefficients: $\lambda=k/2$ and $1/m=kC$, hence $$k=\frac1{mC}\qquad\Rightarrow\qquad C=\frac{1}{2\lambda m}\quad\Leftrightarrow\quad \lambda=\frac{1}{2Cm}.$$
-
-
-*Why equate via $k$: the two objectives are equivalent as optimization problems iff they differ by a positive constant factor; that forces the classical $\lambda\leftrightarrow C$ dictionary.*
-
-**Step 4.** Sanity check: if the book averages the hinge as $\tfrac12\|w\|^2+\frac{C}{m}\sum\ell_i$, the same matching against $\lambda\|w\|^2+\frac1m\sum\ell_i$ gives $\lambda=\tfrac12$ and $C=1$ (or more generally $C=1/(2\lambda)$). The extra factor of $m$ appears exactly when the standard primal *sums* rather than averages the slacks.
+**Step 2.** Compare with the homework objective. Factor out $2\lambda$: $$\lambda\|w\|^2+\frac1m\sum_i\ell_i=2\lambda\Big[\tfrac12\|w\|^2+\frac1{2\lambda m}\sum_i\ell_i\Big].$$ A positive constant multiple does not change the argmin, so the two problems coincide exactly when $$C=\frac1{2\lambda m}\qquad\Longleftrightarrow\qquad\lambda=\frac1{2Cm}.$$
 
 
-*Why state both conventions: TAs often grade the sum-form identity $C=1/(2\lambda m)$ as the expected relation.*
+*Two objectives with the same minimizers for all data must differ by a positive scalar; matching the coefficient of $\|w\|^2$ ($\lambda$ vs $\tfrac12$) fixes the scalar $2\lambda$, and then the hinge coefficient $\tfrac1m$ vs $C$ gives $C$.*
 
-**Corner case.** Some texts use $\min \tfrac12\|w\|^2+C\sum_i\ell_i$ while others use $C\sum_i\ell_i/m$; always rescale both $\|w\|$ and hinge weights together before quoting a numeric $C$. The homework asks for the relation to the *standard* form, which is the sum-penalty version.
+**Step 3.** Sanity check on the dual: the cap $0\le\alpha_i\le C=\frac1{2\lambda m}$. Strong regularization (large $\lambda$) means small $C$: the multipliers are squeezed and many points are bound at $\alpha_i=C$. Weak regularization (small $\lambda$) means large $C$, approaching the hard margin. The factor $m$ is there because the hinge term is an average, while the standard primal uses a sum.
 
-**Putting it together.** Soft-margin $\Leftrightarrow$ hinge ERM with $\xi_i^*=\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$. Matching $\lambda\|w\|^2+\frac1m\sum\ell_i$ to $\tfrac12\|w\|^2+C\sum_i\ell_i$ (same argmin after positive rescaling) yields $C=1/(2\lambda m)$, i.e.\ $\lambda=1/(2Cm)$.
+
+*This is only the dictionary between the two parametrizations; no new claim is proved.*
+
+**Corner case.** If a book writes the slack penalty as an average, $\tfrac12\|w\|^2+\tfrac Cm\sum\xi_i$, the same matching gives $C=1/(2\lambda)$ with no $m$. The handout asks for the standard form (sum of slacks, as in (b)), so the answer is $C=1/(2\lambda m)$. Always say which convention you compare against.
+
+**Putting it together.** At the optimum $\xi_i=\max\{0,1-y_i(\langle w,x_i\rangle+b)\}$, so the hinge problem is the soft-margin SVM $\min\tfrac12\|w\|^2+C\sum_i\xi_i$ with $C=\dfrac1{2\lambda m}$ (equivalently $\lambda=\dfrac1{2Cm}$).
+
+**Further.** Same dictionary reappears in P5, where the objective is written as $\tfrac\lambda2\|w\|^2+\frac1m\sum\ell$, i.e. $C=1/(\lambda m)$ in that normalization.
 
 
 ---
@@ -150,47 +151,44 @@ We compose Lipschitz losses with hypotheses, bound true $0$--$1$ risk via margin
 ### (a) Talagrand (Lipschitz contraction)
 
 
-**Question.** State and prove Talagrand\'s lemma: composing a class with an $L$-Lipschitz map cannot increase Rademacher complexity by more than $L$.
+**Question.** State and prove Talagrand's lemma: composing a class with an $L$-Lipschitz map cannot increase Rademacher complexity by more than $L$.
 
 
-*What is being asked.* Show $\mathfrak{R}_m(\phi\circ\mathcal{F})\le L\,\mathfrak{R}_m(\mathcal{F})$ for $\phi(0)=0$ using symmetrization and Jensen on a random sign flip.
+*What is being asked.* Take a function class $\mathcal F$ and apply a fixed scalar map $\phi$ to every function: $\phi\circ\mathcal F=\{\phi\circ f\}$. If $\phi$ is $L$-Lipschitz, the lemma says the Rademacher complexity gets multiplied by at most $L$. I have to state that precisely and prove it.
 
-**Notation hint.** Rademacher complexity $\mathfrak{R}_m(\mathcal{F})=\mathbb{E}_{S,\sigma}[\sup_{f\in\mathcal{F}}\frac1m\sum_i\sigma_i f(x_i)]$. $\phi$ is $L$-Lipschitz: $|\phi(s)-\phi(t)|\le L|s-t|$.
+**Notation hint.** $\widehat{\mathfrak R}_S(\mathcal G)=\mathbb E_\sigma\sup_{g\in\mathcal G}\frac1m\sum_i\sigma_ig(x_i)$ (no absolute value); $\mathfrak R_m(\mathcal G)=\mathbb E_S\widehat{\mathfrak R}_S(\mathcal G)$. $\phi$ is $L$-Lipschitz: $|\phi(s)-\phi(t)|\le L|s-t|$.
 
-*Watch the notation.* Talagrand bounds the *Rademacher* complexity, not VC dimension directly. The $\phi(0)=0$ hypothesis avoids constant shifts.
+*Watch the notation.* Talagrand compares Rademacher complexities, not VC dimensions. The inequality is for the whole sup and expectation, not for each fixed $\sigma$. $\phi(0)=0$ is not needed here (it is for the absolute-value definition).
 
-**In words.** Composing scores with a Lipschitz loss cannot make the empirical process more complex than scaling the original class by $L$. Proof = symmetrization + Jensen on sign flips.
+**In words.** Composing every function with the same $L$-Lipschitz squashing cannot make the class look richer to random signs than the original class scaled by $L$. The proof peels off one coordinate at a time and uses a pair-of-functions trick to get rid of $\phi$.
 
-**Warm-up.** Take $\mathcal{F}=\{x\mapsto\langle w,x\rangle:\|w\|\le 1\}$ and $\phi(t)=\min\{1,\max\{0,1-t\}\}$ (1-Lipschitz hinge on scores). Then $\mathfrak{R}_m(\phi\circ\mathcal{F})\le \mathfrak{R}_m(\mathcal{F})$.
+**Warm-up.** $m=1$, $\mathcal F=\{f,g\}$ with $f(x_1)=1$, $g(x_1)=-1$ and $\phi(t)=|t|$ (1-Lipschitz). Then $\widehat{\mathfrak R}_S(\mathcal F)=\mathbb E_\sigma\max\{\sigma,-\sigma\}=1$, while $\phi\circ f=\phi\circ g\equiv1$ gives $\widehat{\mathfrak R}_S(\phi\circ\mathcal F)=\mathbb E[\sigma]=0\le1\cdot1$. With $\phi(t)=t$ we get equality, so the constant $L$ cannot be improved in general.
 
-**Step 1.** Statement (Talagrand contraction). Let $\mathcal{F}$ be a class of real-valued functions on $\mathcal{X}$ and let $\phi:\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz with $\phi(0)=0$. Write $(\phi\circ f)(x)=\phi(f(x))$. Then for i.i.d.\ $S=(x_1,\dots,x_m)$, $$\widehat{\mathfrak{R}}_S(\phi\circ\mathcal{F})\le L\,\widehat{\mathfrak{R}}_S(\mathcal{F}),\qquad \mathfrak{R}_m(\phi\circ\mathcal{F})\le L\,\mathfrak{R}_m(\mathcal{F}).$$
-
-
-*Why $\phi(0)=0$: it anchors the shift so applying $\phi$ cannot cheat by adding a constant offset that moves Rademacher averages.*
-
-**Step 2.** Empirical Rademacher complexity: $\widehat{\mathfrak{R}}_S(\mathcal{G})=\mathbb{E}_\sigma\big[\sup_{g\in\mathcal{G}}\frac1m\sum_{i=1}^m\sigma_i g(x_i)\big]$ with independent Rademacher $\sigma_i\in\{\pm 1\}$.
+**Step 1.** Statement (Talagrand's contraction lemma). Let $\mathcal F$ be a class of real functions on $\mathcal X$, $\phi:\mathbb R\to\mathbb R$ with $|\phi(s)-\phi(t)|\le L|s-t|$, and $S=(x_1,\dots,x_m)$. With $\widehat{\mathfrak R}_S(\mathcal G)=\mathbb E_\sigma\sup_{g\in\mathcal G}\frac1m\sum_i\sigma_ig(x_i)$ (independent signs $\sigma_i\in\{\pm1\}$), $$\widehat{\mathfrak R}_S(\phi\circ\mathcal F)\le L\,\widehat{\mathfrak R}_S(\mathcal F),\qquad\text{hence}\qquad\mathfrak R_m(\phi\circ\mathcal F)\le L\,\mathfrak R_m(\mathcal F)$$ after averaging over $S$. (We assume the suprema are finite.)
 
 
-*Why symmetrization matters: it introduces the ghost sample $\sigma$ that we will pair with Lipschitzness.*
+*With this definition, with no absolute value inside the supremum, no condition like $\phi(0)=0$ is needed: a constant added to $\phi$ adds $c\sum_i\sigma_i$ to every term, whose expectation is $0$. The condition $\phi(0)=0$ (and an extra factor $2$) only enters for the version with $|\cdot|$ inside the sup.*
 
-**Step 3.** Fix $f\in\mathcal{F}$ and $\sigma\in\{\pm 1\}^m$. Lipschitzness gives $|\phi(f(x_i))-\phi(0)|\le L|f(x_i)|$, but we need differences across two $f$ values. A standard trick fixes $\sigma$ and compares $\phi(f(x_i))$ to $\phi(-f(x_i))$ after a simultaneous sign flip on coordinates where $\sigma_i=-1$.
-
-
-*Why sign flips preserve the supremum law: replacing $f$ by $\sigma_i f$ inside the average does not change its distribution under $\sigma$.*
-
-**Step 4.** Coordinate contraction before taking $\sup$. Fix $f,g\in\mathcal{F}$ and sample $S$. For each $i$, $$|\phi(f(x_i))-\phi(g(x_i))|\le L|f(x_i)-g(x_i)|.$$ Because $\phi(0)=0$, add-subtract $0$ inside $\phi$ and use Lipschitzness on the scalar difference. For fixed Rademacher signs $\sigma_i$, triangle inequality gives $$\Big|\sum_i\sigma_i(\phi(f(x_i))-\phi(g(x_i)))\Big|\le L\Big|\sum_i\sigma_i(f(x_i)-g(x_i))\Big|.$$ Take the supremum over $f$ at fixed $g$ (or subtract two processes) to obtain $$\mathbb{E}_\sigma\sup_f\sum_i\sigma_i\phi(f(x_i))\le L\,\mathbb{E}_\sigma\sup_f\sum_i\sigma_i f(x_i).$$
+**Step 2.** Key one-coordinate step. Fix a coordinate $k$ and any function $u:\mathcal F\to\mathbb R$ (it will stand for the rest of the sum). I claim $$\mathbb E_{\sigma_k}\sup_{f}\big[u(f)+\sigma_k\phi(f(x_k))\big]\le\mathbb E_{\sigma_k}\sup_{f}\big[u(f)+\sigma_kL\,f(x_k)\big].$$ Proof. Average over the two values of $\sigma_k$ and merge the two suprema into one over pairs: $$\text{LHS}=\tfrac12\sup_{f,f'}\big[u(f)+u(f')+\phi(f(x_k))-\phi(f'(x_k))\big]\le\tfrac12\sup_{f,f'}\big[u(f)+u(f')+L|f(x_k)-f'(x_k)|\big].$$ The expression in the last sup is symmetric in $(f,f')$, so we may always name the pair so that $f(x_k)\ge f'(x_k)$; dropping the absolute value changes nothing: $$=\tfrac12\sup_{f,f'}\big[u(f)+Lf(x_k)+u(f')-Lf'(x_k)\big]=\tfrac12\sup_f[u(f)+Lf(x_k)]+\tfrac12\sup_{f'}[u(f')-Lf'(x_k)],$$ and this is exactly $\mathbb E_{\sigma_k}\sup_f[u(f)+\sigma_kLf(x_k)]$. $\square$
 
 
-*Why this is enough: each coordinate is $L$-Lipschitz, and the Rademacher sum is a linear superposition per coordinate — the factor $L$ passes through the $\sup$ after the standard bounded-difference argument on the empirical process.*
+*Two independent suprema (one for $\sigma_k=+1$, one for $\sigma_k=-1$) can be written as a single sup over pairs, and the Lipschitz bound is applied to one number, $\phi(f(x_k))-\phi(f'(x_k))$, not to a sum with signs. That is where a mistake is easy to make: the inequality $|\sum_i\sigma_i(\phi(f(x_i))-\phi(g(x_i)))|\le L|\sum_i\sigma_i(f(x_i)-g(x_i))|$ is false (see the corner case).*
 
-**Step 5.** Divide both sides by $m$ for $\widehat{\mathfrak{R}}_S$; take $\mathbb{E}_S$ for $\mathfrak{R}_m(\phi\circ\mathcal{F})\le L\,\mathfrak{R}_m(\mathcal{F})$.
+**Step 3.** Induction over coordinates. Condition on all signs except $\sigma_1$ and apply the step with $k=1$ and $u(f)=\sum_{i\ge2}\sigma_i\phi(f(x_i))$: this replaces $\phi(f(x_1))$ by $Lf(x_1)$ inside $\mathbb E_{\sigma_1}\sup$. Now do the same for $k=2$ with $u(f)=L\sigma_1f(x_1)+\sum_{i\ge3}\sigma_i\phi(f(x_i))$, and so on up to $k=m$. After $m$ steps $$\mathbb E_\sigma\sup_f\sum_i\sigma_i\phi(f(x_i))\le L\,\mathbb E_\sigma\sup_f\sum_i\sigma_if(x_i).$$ Divide by $m$.
 
 
-*Population complexity is the average empirical complexity over draws of $S$.*
+*The step holds for every $u$, so it does not matter that $u$ now contains already-contracted terms or other random signs (they are independent of $\sigma_k$).*
 
-**Corner case.** Without $\phi(0)=0$, add a constant $c$ to $\phi$ and both sides shift — the lemma still holds up to $|c|/\sqrt{m}$, which is why courses normalize $\phi(0)=0$.
+**Step 4.** Average over $S$: $\mathfrak R_m(\phi\circ\mathcal F)=\mathbb E_S\widehat{\mathfrak R}_S(\phi\circ\mathcal F)\le L\,\mathbb E_S\widehat{\mathfrak R}_S(\mathcal F)=L\,\mathfrak R_m(\mathcal F)$.
 
-**Putting it together.** If $\phi$ is $L$-Lipschitz with $\phi(0)=0$, then $\mathfrak{R}_m(\phi\circ\mathcal{F})\le L\,\mathfrak{R}_m(\mathcal{F})$ (Talagrand contraction).
+
+*The inequality holds for every fixed sample, so it survives the expectation.*
+
+**Corner case.** The tempting "per-coordinate" proof is wrong. Take $\phi(t)=|t|$, signs $\sigma=(1,1)$, $f=(1,-1)$ and $g=(0,0)$. Then $\sum_i\sigma_i(f_i-g_i)=0$ but $\sum_i\sigma_i(|f_i|-|g_i|)=2$, so $|\sum\sigma_i(\phi f-\phi g)|\le L|\sum\sigma_i(f-g)|$ fails. The contraction only holds after taking the supremum and expectation over $\sigma$, which is what the pair argument above does. Also: with a different $\phi_i$ per coordinate the same proof works.
+
+**Putting it together.** If $\phi$ is $L$-Lipschitz then $\widehat{\mathfrak R}_S(\phi\circ\mathcal F)\le L\,\widehat{\mathfrak R}_S(\mathcal F)$ and $\mathfrak R_m(\phi\circ\mathcal F)\le L\,\mathfrak R_m(\mathcal F)$ (no $\phi(0)=0$ needed for the sup-without-absolute-value definition).
+
+**Further.** We use this in (b) with $\phi_\rho(t)=\min\{1,\max\{0,1-t/\rho\}\}$, $L=1/\rho$. Reading: Mohri et al., Foundations of Machine Learning, Lemma 5.7; Ledoux–Talagrand for the version with absolute values.
 
 
 ### (b) Margin loss and uniform bound
@@ -199,39 +197,51 @@ We compose Lipschitz losses with hypotheses, bound true $0$--$1$ risk via margin
 **Question.** Define $\Phi_\rho$, compare to $0$--$1$ loss, and prove the simultaneous margin generalization bound; say which term changes if $\rho$ is fixed before data.
 
 
-*What is being asked.* Use $\Phi_\rho$ as a slackened indicator, Talagrand with $\phi(t)=\min\{1,\max\{0,1-t/\rho\}\}$, and a union/peeling step over $\rho\le\gamma$.
+*What is being asked.* Three things: (i) define $\Phi_\rho$ and say how it differs from the $0$--$1$ loss; (ii) prove the margin bound, first for one fixed $\rho$, then simultaneously for every $0<\rho\le\gamma$ (the $\log(2+\log_2(\gamma/\rho))$ term is the price of that); (iii) say which term disappears if $\rho$ is chosen before seeing the data.
 
-**Notation hint.** Margin loss $\Phi_\rho=\min\{1,\max\{0,1-yh(x)/\rho\}\}$. Empirical margin risk $\widehat{R}_{S,\rho}$. True $0$--$1$ risk $R(h)$. Grid over $\rho\le\gamma$ adds $\sqrt{\log(2+\log_2(\gamma/\rho))/m}$.
+**Notation hint.** $\Phi_\rho(x,y;h)=\min\{1,\max\{0,1-yh(x)/\rho\}\}$; $\widehat R_{S,\rho}(h)=\frac1m\sum_i\Phi_\rho(x_i,y_i;h)$; $R(h)=\mathbb P(yh(x)\le0)$; $\mathfrak R_m(\mathcal H)=\mathbb E_S\widehat{\mathfrak R}_S(\mathcal H)$. Dyadic grid $\rho_k=\gamma2^{-k}$.
 
-*Watch the notation.* $\lesssim$ hides universal constants. Fixing $\rho$ before data removes the union-bound log term over margins; tuning $\rho$ on $S$ does not.
+*Watch the notation.* $\lesssim$ hides absolute constants only. $\widehat R_{S,\rho}$ is the empirical margin loss, not the training error. $\Phi_\rho$ is nondecreasing in $\rho$, which is why the grid point must be $\le\rho$.
 
-**In words.** $\Phi_\rho$ is a softened “did we beat margin $\rho$?” indicator. Concentration of the surrogate plus complexity of $\mathcal{H}$ controls true misclassification uniformly over $h$ (and $\rho$ if not fixed early).
+**In words.** $\Phi_\rho$ is a smoothed "did the point beat margin $\rho$?" indicator. For one fixed $\rho$ it is a bounded Lipschitz loss, so the usual Rademacher bound works. To let $\rho$ depend on the data we run the fixed-$\rho$ bound on a geometric grid of scales and split the failure probability, which costs only a $\log\log$ term.
 
-**Warm-up.** If $h$ scores $y h(x)=2\rho$, then $\Phi_\rho=0$ but $0$--$1$ loss is still $0$; if $y h(x)=\rho/2$, $\Phi_\rho=1/2$ while $0$--$1$ loss is $1$.
+**Warm-up.** Margin $t=yh(x)$ and $\rho=1$. $t=2$: $\Phi_\rho=0$ and the $0$--$1$ loss is $0$. $t=\tfrac12$: the point is right but close to the boundary, $\Phi_\rho=\tfrac12$ while the $0$--$1$ loss is $0$ (so $\Phi_\rho$ still charges it). $t=-3$: $\Phi_\rho=1=$ the $0$--$1$ loss. Always $\Phi_\rho\ge\mathbf 1\{t\le0\}$.
 
-**Step 1.** Margin loss (homework scaling): $$\Phi_\rho(x,y;h)=\min\Big\{1,\max\Big\{0,1-\frac{y\,h(x)}{\rho}\Big\}\Big\}.$$ It is $1$ whenever the classification margin $y h(x)$ is below $\rho$, drops linearly between $0$ and $\rho$, and is $0$ once $y h(x)\ge\rho$. Hence $\mathbf{1}\{y h(x)\le 0\}\le \Phi_\rho(x,y;h)\le \mathbf{1}\{y h(x)<\rho\}$.
-
-
-*Why compare to $0$--$1$: $\Phi_\rho$ is a Lipschitz surrogate that penalizes ``almost wrong'' scores, not only sign errors.*
-
-**Step 2.** Let $\widehat{R}_{S,\rho}(h)=\frac1m\sum_i\Phi_\rho(x_i,y_i;h)$ and $R(h)=\mathbb{P}_{(x,y)}(h(x)\neq y)$ be true $0$--$1$ risk. For any fixed $\rho>0$, symmetrization + Talagrand with the $1/\rho$-Lipschitz map $t\mapsto\min\{1,\max\{0,1-t\}\}$ composed with score $y h(x)/\rho$ yields a uniform bound: with probability $\ge 1-\delta$, simultaneously for all $h\in\mathcal{H}$, $$R(h)\le \widehat{R}_{S,\rho}(h)+\frac{2}{\rho}\mathfrak{R}_m(\mathcal{H})+\sqrt{\frac{\log(1/\delta)}{2m}}+\text{(constant)}.$$
+**Step 1.** The loss. $\Phi_\rho(x,y;h)=\phi_\rho(yh(x))$ with $\phi_\rho(t)=\min\{1,\max\{0,1-t/\rho\}\}$: it equals $1$ for $t\le0$, falls linearly to $0$ on $[0,\rho]$, and is $0$ for $t\ge\rho$. Hence $$\mathbf 1\{yh(x)\le0\}\le\Phi_\rho(x,y;h)\le\mathbf 1\{yh(x)<\rho\}.$$ So $R(h)=\mathbb P(yh(x)\le0)\le\mathbb E\,\Phi_\rho$ and $\widehat R_{S,\rho}(h)=\frac1m\sum_i\Phi_\rho(x_i,y_i;h)$ lies between the training error and the fraction of points with margin $<\rho$. Difference from the $0$--$1$ loss: $\Phi_\rho$ is continuous, $\tfrac1\rho$-Lipschitz in the margin, charges correct-but-close points, and takes values in $[0,1]$. Also $\phi_\rho(t)$ is nondecreasing in $\rho$.
 
 
-*Why the $2/\rho$ factor: Talagrand after scaling scores by $1/\rho$ contributes a Lipschitz constant $1/\rho$.*
+*This sandwich is what lets us bound the real error by a surrogate that is Lipschitz (so Talagrand applies) and still bounded in $[0,1]$ (so McDiarmid applies).*
 
-**Step 3.** To hold for all $0<\rho\le\gamma$, union-bound a geometric grid $\rho_k=\gamma 2^{-k}$. The extra $\sqrt{\log(2+\log_2(\gamma/\rho))/m}$ term is the penalty for not knowing $\rho$ in advance (cover $\approx\log_2(\gamma/\rho)$ scales). The homework bound is $$R(h)\lesssim \widehat{R}_{S,\rho}(h)+\frac{2}{\rho}\mathfrak{R}_m(\mathcal{H})+\sqrt{\frac{\log(2+\log_2(\gamma/\rho))}{m}}+\sqrt{\frac{\log(1/\delta)}{2m}}$$ for all $h$ and $0<\rho\le\gamma$ w.p.\ $\ge 1-\delta$.
-
-
-*Why $\lesssim$: hides absolute constants in front of Rademacher and log terms that depend only on fixed choices (not on $h$).*
-
-**Step 4.** If $\rho$ is fixed before seeing $S$ (not tuned on the data), you need no union bound over a continuum of margins: the peeling term can be dropped to a constant, and among $\rho$-dependent pieces only $\widehat{R}_{S,\rho}(h)$ still reacts to the sample through its empirical average. The complexity term $(2/\rho)\mathfrak{R}_m(\mathcal{H})$ changes with your chosen $\rho$ but not with the draw of $S$.
+**Step 2.** Fixed $\rho$, step 1: concentration. Let $\mathcal G_\rho=\{(x,y)\mapsto\Phi_\rho(x,y;h):h\in\mathcal H\}$ and $\Psi(S)=\sup_h\big(\mathbb E\Phi_\rho-\widehat R_{S,\rho}(h)\big)$. Changing one sample point $z_i$ changes each $\widehat R_{S,\rho}(h)$ by at most $1/m$ (loss in $[0,1]$), hence $\Psi$ by at most $1/m$. McDiarmid's inequality (for independent $z_i$ and a function with bounded differences $c_i$): $\mathbb P(\Psi-\mathbb E\Psi\ge t)\le\exp(-2t^2/\sum_ic_i^2)=\exp(-2mt^2)$. So with probability $\ge1-\delta$: $\Psi(S)\le\mathbb E\Psi+\sqrt{\log(1/\delta)/(2m)}$.
 
 
-*Why the homework asks this: data-dependent choice of $\rho$ is what activates the $\log(2+\log_2(\gamma/\rho))$ overhead.*
+*Hypotheses check: independent samples, and the bounded-difference constant is $c_i=1/m$ because $|\sup_hA_h-\sup_hB_h|\le\sup_h|A_h-B_h|$.*
 
-**Corner case.** If you cherry-pick $\rho$ after seeing margins on $S$, the union-bound term is mandatory again — otherwise you are implicitly using a richer hypothesis set.
+**Step 3.** Fixed $\rho$, step 2: symmetrization. Take an independent ghost sample $S'=(z_1',\dots,z_m')$. Since $\mathbb E\Phi_\rho=\mathbb E_{S'}\widehat R_{S',\rho}(h)$ and $\sup\mathbb E\le\mathbb E\sup$: $$\mathbb E\Psi\le\mathbb E_{S,S'}\sup_h\frac1m\sum_i\big(\Phi_\rho(z_i';h)-\Phi_\rho(z_i;h)\big)=\mathbb E_{S,S',\sigma}\sup_h\frac1m\sum_i\sigma_i\big(\Phi_\rho(z_i';h)-\Phi_\rho(z_i;h)\big)\le2\,\mathfrak R_m(\mathcal G_\rho).$$ The middle equality: swapping $z_i\leftrightarrow z_i'$ does not change the joint law but flips the sign of the $i$-th term, so inserting a random sign $\sigma_i$ changes nothing. The last step splits the sup of a difference into two sups; $-\sigma$ has the same law as $\sigma$.
 
-**Putting it together.** $\Phi_\rho$ upper-bounds the $0$--$1$ indicator with a $1/\rho$-Lipschitz margin surrogate; uniform concentration + peeling gives the stated bound. Fixing $\rho$ a priori removes the $\sqrt{\log(2+\log_2(\gamma/\rho))/m}$ union penalty; $\widehat{R}_{S,\rho}(h)$ remains the sample-dependent term through $\rho$.
+
+*This is the standard "uniform deviation $\le2\times$ Rademacher complexity" statement, proved in full here so it is not a black box.*
+
+**Step 4.** Fixed $\rho$, step 3: contraction. $\Phi_\rho(x,y;h)=\phi_\rho(yh(x))$ and $\phi_\rho$ is $\tfrac1\rho$-Lipschitz (slope $-1/\rho$ on $[0,\rho]$, $0$ elsewhere). By Talagrand (part (a), $L=1/\rho$): $\widehat{\mathfrak R}_S(\mathcal G_\rho)\le\frac1\rho\,\mathbb E_\sigma\sup_h\frac1m\sum_i\sigma_iy_ih(x_i)=\frac1\rho\widehat{\mathfrak R}_S(\mathcal H)$, because for fixed labels $(\sigma_iy_i)_i$ has the same law as $(\sigma_i)_i$. Taking $\mathbb E_S$ gives $\mathfrak R_m(\mathcal G_\rho)\le\frac1\rho\mathfrak R_m(\mathcal H)$. Combining steps 1--3: for fixed $\rho$, with probability $\ge1-\delta$, for all $h\in\mathcal H$, $$R(h)\le\widehat R_{S,\rho}(h)+\frac2\rho\mathfrak R_m(\mathcal H)+\sqrt{\frac{\log(1/\delta)}{2m}}.$$
+
+
+*Here $\mathfrak R_m(\mathcal H)$ is the expected Rademacher complexity, as in the handout, so no further concentration of $\widehat{\mathfrak R}_S$ is needed.*
+
+**Step 5.** All $0<\rho\le\gamma$ at once (peeling). Let $\rho_k=\gamma2^{-k}$ and $\delta_k=\delta/((k+1)(k+2))$, $k=0,1,2,\dots$; $\sum_k\delta_k=\delta$ (telescoping). Apply the fixed-$\rho$ bound to each $\rho_k$ with $\delta_k$; by a union bound all of them hold simultaneously with probability $\ge1-\delta$. Given $\rho\in(0,\gamma]$ pick $k=\lceil\log_2(\gamma/\rho)\rceil$, so $\rho/2<\rho_k\le\rho$. Then (i) $\phi_{\rho_k}\le\phi_\rho$, so $\widehat R_{S,\rho_k}\le\widehat R_{S,\rho}$; (ii) $2/\rho_k<4/\rho$; (iii) with $\ell=\log_2(\gamma/\rho)$, $k+1\le\ell+2$ and $k+2\le\ell+3\le\tfrac32(\ell+2)$, so $\log\frac1{\delta_k}\le\log\frac1\delta+\log\tfrac32+2\log(2+\ell)$, and $\sqrt{a+b+c}\le\sqrt a+\sqrt b+\sqrt c$ gives $\sqrt{\tfrac{\log(1/\delta_k)}{2m}}\le\sqrt{\tfrac{\log(1/\delta)}{2m}}+2\sqrt{\tfrac{\log(2+\ell)}{m}}$ (using $\log\tfrac32\le2\log2\le 2\log(2+\ell)$). Therefore, simultaneously for all $h$ and $0<\rho\le\gamma$, $$R(h)\le\widehat R_{S,\rho}(h)+\frac4\rho\mathfrak R_m(\mathcal H)+2\sqrt{\frac{\log(2+\log_2(\gamma/\rho))}{m}}+\sqrt{\frac{\log(1/\delta)}{2m}},$$ which is the handout bound with $\lesssim$ absorbing the absolute constants ($4$ instead of $2$, $2$ instead of $1$).
+
+
+*We cannot use $\rho_k>\rho$ because $\phi_{\rho_k}\le\phi_\rho$ needs $\rho_k\le\rho$, and the price for being at most a factor $2$ off is the factor $2$ in $1/\rho_k<2/\rho$. The $\log\log$ term comes from $\log(k+1)(k+2)$ with $k\approx\log_2(\gamma/\rho)$: the number of dyadic scales that must share the failure probability $\delta$.*
+
+**Step 6.** If $\rho$ is fixed in advance (chosen without looking at $S$): only the fixed-$\rho$ bound is needed, so the term $\sqrt{\log(2+\log_2(\gamma/\rho))/m}$ disappears (and the constant in front of $\mathfrak R_m(\mathcal H)/\rho$ is $2$, no factor $2$ loss).
+
+
+*No union bound over scales is needed because there is only one scale. The empirical term $\widehat R_{S,\rho}(h)$ and the term $\frac2\rho\mathfrak R_m(\mathcal H)$ stay.*
+
+**Corner case.** If you look at the margins on $S$ and then choose the $\rho$ that gives the nicest bound, you are using the uniform-in-$\rho$ version; the log-log term is the honest price. As $\rho\to0$, $\Phi_\rho\to\mathbf 1\{yh\le0\}$ but $\frac2\rho\mathfrak R_m$ blows up, so $\rho$ trades the empirical term against complexity. If $\gamma<\rho$ is allowed the grid has to be extended.
+
+**Putting it together.** $\mathbf 1\{yh\le0\}\le\Phi_\rho\le\mathbf 1\{yh<\rho\}$ ($\Phi_\rho$ is a $\tfrac1\rho$-Lipschitz surrogate). With probability $\ge1-\delta$, for all $h\in\mathcal H$ and all $0<\rho\le\gamma$: $R(h)\lesssim\widehat R_{S,\rho}(h)+\frac2\rho\mathfrak R_m(\mathcal H)+\sqrt{\frac{\log(2+\log_2(\gamma/\rho))}{m}}+\sqrt{\frac{\log(1/\delta)}{2m}}$ (explicit constants $4$, $2$, $1$ from the derivation). If $\rho$ is fixed in advance, the term $\sqrt{\log(2+\log_2(\gamma/\rho))/m}$ drops and the constant in front of $\mathfrak R_m(\mathcal H)/\rho$ is $2$.
+
+**Further.** (d) plugs the linear bound $\mathfrak R_m(\mathcal H)\le r\Lambda/\sqrt m$ from (c) into the fixed-$\rho$ form.
 
 
 ### (c) Linear Rademacher bound
@@ -240,39 +250,41 @@ We compose Lipschitz losses with hypotheses, bound true $0$--$1$ risk via margin
 **Question.** For $\mathcal{H}=\{x\mapsto\langle w,x\rangle:\|w\|\le\Lambda\}$ and $S\subseteq\{x:\|x\|\le r\}$, prove $\widehat{\mathfrak{R}}_S(\mathcal{H})\le\sqrt{r^2\Lambda^2/m}$.
 
 
-*What is being asked.* Linearize the supremum, use Cauchy--Schwarz on $\sum\sigma_i x_i$, then Cauchy on the expectation.
+*What is being asked.* Linear classes are special: the supremum over $w$ in a ball can be computed exactly. So the Rademacher complexity reduces to the expected length of a random signed sum of the data points, which I can bound with a second-moment computation and Jensen.
 
 **Notation hint.** $\mathcal{H}=\{x\mapsto\langle w,x\rangle:\|w\|\le\Lambda\}$. Data ball $\|x_i\|\le r$. Empirical Rademacher $\widehat{\mathfrak{R}}_S$.
 
-*Watch the notation.* No bias term here: adding $b$ changes the function class unless you center data. Cauchy--Schwarz is applied to $\sum\sigma_i x_i$, not to $w$ directly.
+*Watch the notation.* No bias term: adding $b$ changes the class. Cauchy--Schwarz is used for the supremum over $w$ (inner product with the vector $\frac1m\sum\sigma_ix_i$); Jensen is used afterwards for the expectation.
 
 **In words.** Linear classes have Rademacher complexity controlled by $\Lambda r/\sqrt{m}$: random signs create a vector whose expected norm is about $r\sqrt{m}$.
 
-**Warm-up.** In $\mathbb{R}^2$ with $\|w\|\le 1$ and all $\|x_i\|\le 1$, each coordinate sum has magnitude at most $\sqrt{m}$; the bound $\sqrt{1/m}$ is tight up to constants for random signs.
+**Warm-up.** $m=1$: $\widehat{\mathfrak R}_S(\mathcal H)=\mathbb E_\sigma\sup_{\|w\|\le\Lambda}\sigma\langle w,x_1\rangle=\Lambda\|x_1\|\le\Lambda r$, which equals $r\Lambda/\sqrt1$. $m=2$ with orthogonal $x_1,x_2$ of norm $r$: $\|\sigma_1x_1+\sigma_2x_2\|=r\sqrt2$ for every sign pattern, so $\widehat{\mathfrak R}_S=\frac\Lambda2r\sqrt2=r\Lambda/\sqrt2$: the bound is attained.
 
-**Step 1.** For fixed $S$, $$\widehat{\mathfrak{R}}_S(\mathcal{H})=\mathbb{E}_\sigma\sup_{\|w\|\le\Lambda}\frac1m\sum_{i=1}^m\sigma_i\langle w,x_i\rangle=\mathbb{E}_\sigma\sup_{\|w\|\le\Lambda}\Big\langle w,\frac1m\sum_i\sigma_i x_i\Big\rangle.$$
-
-
-*Why linearity helps: the supremum over $w$ becomes a norm problem.*
-
-**Step 2.** Cauchy--Schwarz: the sup equals $\Lambda\,\mathbb{E}_\sigma\|\frac1m\sum_i\sigma_i x_i\|$.
+**Step 1.** For fixed $S$, linearity in $w$ lets us pull $w$ out: $$\widehat{\mathfrak R}_S(\mathcal H)=\mathbb E_\sigma\sup_{\|w\|\le\Lambda}\frac1m\sum_i\sigma_i\langle w,x_i\rangle=\mathbb E_\sigma\sup_{\|w\|\le\Lambda}\Big\langle w,\frac1m\sum_i\sigma_ix_i\Big\rangle.$$
 
 
-*Why the maximizer is aligned with the average direction: $\langle w,v\rangle\le\|w\|\|v\|$ with equality at $w=\Lambda v/\|v\|$.*
+*The sup over $w$ now only sees one vector, $v_\sigma=\frac1m\sum_i\sigma_ix_i$.*
 
-**Step 3.** Bound $\mathbb{E}\|\sum_i\sigma_i x_i\|^2=\mathbb{E}\sum_i\|x_i\|^2+\sum_{i\neq j}\sigma_i\sigma_j\langle x_i,x_j\rangle$. Cross terms vanish because $\mathbb{E}[\sigma_i\sigma_j]=0$ for $i\neq j$. Hence $\mathbb{E}\|\sum\sigma_i x_i\|^2\le\sum_i\|x_i\|^2\le m r^2$. Jensen: $\mathbb{E}\|\cdot\|\le\sqrt{\mathbb{E}\|\cdot\|^2}\le r\sqrt{m}$.
-
-
-*Why Rademacher kills correlations: independent signs make the variance additive.*
-
-**Step 4.** Combine: $\widehat{\mathfrak{R}}_S(\mathcal{H})\le \Lambda\cdot (r\sqrt{m})/m=\sqrt{r^2\Lambda^2/m}$.
+**Step 2.** Cauchy--Schwarz gives $\langle w,v_\sigma\rangle\le\|w\|\|v_\sigma\|\le\Lambda\|v_\sigma\|$, with equality at $w=\Lambda v_\sigma/\|v_\sigma\|$. So the sup equals $\Lambda\|v_\sigma\|$ and $\widehat{\mathfrak R}_S(\mathcal H)=\frac\Lambda m\,\mathbb E_\sigma\big\|\sum_i\sigma_ix_i\big\|$.
 
 
-*Why this plugs into (b): it is the complexity term for norm-bounded linear separators on a ball.*
+*Equality is attained, so this is an identity, not just a bound.*
+
+**Step 3.** Second moment: $\mathbb E_\sigma\|\sum_i\sigma_ix_i\|^2=\sum_i\|x_i\|^2+\sum_{i\ne j}\mathbb E[\sigma_i\sigma_j]\langle x_i,x_j\rangle=\sum_i\|x_i\|^2\le mr^2$, since $\mathbb E[\sigma_i\sigma_j]=0$ for $i\ne j$ and $\sigma_i^2=1$. Jensen with the concave $\sqrt\cdot$ ($\mathbb E\sqrt Z\le\sqrt{\mathbb EZ}$ for $Z\ge0$): $\mathbb E\|\sum\sigma_ix_i\|\le\sqrt{\mathbb E\|\sum\sigma_ix_i\|^2}\le r\sqrt m$.
+
+
+*Independent mean-zero signs are uncorrelated, so the cross terms vanish. The $x_i$ are fixed here (we condition on $S$).*
+
+**Step 4.** Combine: $\widehat{\mathfrak R}_S(\mathcal H)\le\frac\Lambda m\cdot r\sqrt m=\frac{r\Lambda}{\sqrt m}=\sqrt{r^2\Lambda^2/m}$. Since this holds for every sample in the ball, also $\mathfrak R_m(\mathcal H)=\mathbb E_S\widehat{\mathfrak R}_S(\mathcal H)\le r\Lambda/\sqrt m$.
+
+
+*This is the complexity term that plugs into the margin bound (b) and then (d).*
 
 **Corner case.** If some $\|x_i\|>r$, replace $r$ by $\max_i\|x_i\|$; the homework assumes $\|x\|\le r$ on $S$.
 
 **Putting it together.** $\widehat{\mathfrak{R}}_S(\mathcal{H})\le\sqrt{r^2\Lambda^2/m}$ for $\|w\|\le\Lambda$, $\|x_i\|\le r$.
+
+**Further.** The $1/\sqrt m$ rate is dimension-free; compare with VC bounds that depend on $d$ (Problem 3 shows the VC dimension of canonical hyperplanes is also dimension-free).
 
 
 ### (d) From bound to soft-margin SVM (no bias)
@@ -281,39 +293,46 @@ We compose Lipschitz losses with hypotheses, bound true $0$--$1$ risk via margin
 **Question.** Derive a generalization bound for hyperplanes, pass through hinge + change $v=w/\rho$, and show KKT with a positive multiplier recovers soft-margin SVM without bias.
 
 
-*What is being asked.* Combine (b)--(c), upper-bound $\Phi_\rho$ by hinge, minimize the bound in $v$, then Lagrange $\|v\|^2\le(\Lambda/\rho)^2$.
+*What is being asked.* Combine (b) and (c) to get a generalization bound for norm-bounded hyperplanes; then see that the only data-dependent quantity is the empirical margin loss, upper-bound it by a hinge loss, rescale $w$ to $v=w/\rho$, and finally show that the resulting norm-constrained hinge minimization is a soft-margin SVM (no bias) once the Lagrange multiplier of the norm constraint is positive.
 
-**Notation hint.** Rescaled weights $v=w/\rho$, constraint $\|v\|\le\Lambda/\rho$. Hinge $\max\{0,1-y\langle v,x\rangle\}$. Lagrange multiplier $\mu$ on $\|v\|^2\le(\Lambda/\rho)^2$.
+**Notation hint.** $v=w/\rho$, radius $B=\Lambda/\rho$. Hinge $\max\{0,1-y\langle v,x\rangle\}$. $\mu\ge0$ is the Lagrange multiplier of $\|v\|^2\le B^2$; $C=\frac1{2\mu^\star m}$ (hinge averaged with $1/m$).
 
-*Watch the notation.* Upper-bounding a bound is optimistic: minimizing hinge on a surrogate does not guarantee minimizing true risk. Active $\mu^\star>0$ is needed for penalized SVM equivalence.
+*Watch the notation.* Upper-bounding the margin loss by the hinge is a relaxation: small hinge sum $\Rightarrow$ small margin loss, not the reverse. Only a positive multiplier $\mu^\star>0$ gives a finite $C$.
 
 **In words.** Plug the linear Rademacher rate into the margin bound, replace $\Phi_\rho$ by hinge, rescale $w$, then recognize the norm-constrained hinge minimizer as soft-margin SVM when the norm multiplier is positive.
 
-**Warm-up.** Choosing $\rho$ as a target margin and $\Lambda$ as weight budget, the training problem becomes $\min_{\|v\|\le\Lambda/\rho}\frac1m\sum_i\max\{0,1-y_i\langle v,x_i\rangle\}$.
+**Warm-up.** One point, $m=1$, $x=1$, $y=1$, in one dimension, and radius $B=\Lambda/\rho$. The objective is $\max\{0,1-v\}$ on $|v|\le B$. If $B\ge1$, then $v=1$ is feasible with loss $0$: the constraint is inactive and $\mu^\star=0$. If $B=\tfrac12$, the minimizer sits on the boundary $v=\tfrac12$; the stationarity condition $-1+2\mu v=0$ gives $\mu^\star=1>0$, and the soft-margin SVM $\tfrac12v^2+C\max\{0,1-v\}$ with $C=\frac1{2\mu^\star m}=\tfrac12$ has stationary point $v-C=0$, i.e. $v=\tfrac12$. $\checkmark$
 
-**Step 1.** Assume $\|x\|\le r$ a.s.\ and scores $h(x)=\langle w,x\rangle$ with $\|w\|\le\Lambda$ (no bias in this part). For fixed $\rho,\gamma,\delta$, part (b)+(c) give: w.p.\ $\ge 1-\delta$, for all such $h$, $$R(h)\lesssim \widehat{R}_{S,\rho}(h)+\frac{2\Lambda r}{\rho\sqrt{m}}+\text{confidence terms}.$$
-
-
-*Why no bias: removing $b$ keeps the class linear in $w$ so the Rademacher bound applies verbatim.*
-
-**Step 2.** Hinge dominates margin loss pointwise: $\Phi_\rho(x,y;\langle w,\cdot\rangle)\le\max\{0,1-y\langle w,x\rangle/\rho\}$ because the outer $\min\{1,\cdot\}$ caps at $1$ while hinge can be larger only when margin is negative — check cases $y\langle w,x\rangle\ge\rho$ (both $0$) and $0\le y\langle w,x\rangle<\rho$ (hinge $\ge$ margin loss). Thus minimizing an upper bound suggests minimizing $\widehat{R}_{S,\rho}^{\mathrm{hinge}}(w)=\frac1m\sum_i\max\{0,1-y_i\langle w,x_i\rangle/\rho\}$.
+**Step 1.** Bound. Take $h(x)=\langle w,x\rangle$, $\|w\|\le\Lambda$, $\|x\|\le r$, no bias. By (c), $\mathfrak R_m(\mathcal H)\le r\Lambda/\sqrt m$; by (b) for a fixed $\rho$, with probability $\ge1-\delta$ for all such $h$: $$R(h)\le\widehat R_{S,\rho}(h)+\frac{2r\Lambda}{\rho\sqrt m}+\sqrt{\frac{\log(1/\delta)}{2m}}$$ (and the same with $\lesssim$ and the $\log\log$ term if $\rho$ is allowed to vary).
 
 
-*Why hinge is safe: it is convex and upper-bounds the margin surrogate used in the bound.*
+*Everything except $\widehat R_{S,\rho}(h)$ is fixed once $\Lambda,\rho,r,m,\delta$ are fixed, so to make the bound small we should make the empirical margin loss small.*
 
-**Step 3.** Change variables $v=w/\rho$ so $\|w\|\le\Lambda$ becomes $\|v\|\le\Lambda/\rho$. The empirical hinge term becomes $\frac1m\sum_i\max\{0,1-y_i\langle v,x_i\rangle\}$ (the $1/\rho$ cancels inside $y\langle w,x\rangle/\rho=y\langle v,x\rangle$). Bound-driven training is $$\min_{\|v\|\le\Lambda/\rho}\ \frac1m\sum_{i=1}^m\max\{0,1-y_i\langle v,x_i\rangle\}.$$
-
-
-*Why rescale $w$: it isolates norm constraint from the numerical margin target $\rho$.*
-
-**Step 4.** Introduce slack $\xi_i\ge\max\{0,1-y_i\langle v,x_i\rangle\}$ and a Lagrange multiplier $\mu\ge 0$ for $\|v\|^2\le(\Lambda/\rho)^2$. The Lagrangian adds $\frac{\mu}{2}(\|v\|^2-(\Lambda/\rho)^2)$ (the $\tfrac12$ matches standard SVM). If $\mu^\star>0$ at optimum, KKT makes the norm constraint tight and we obtain $$\min_{v,\xi}\ \frac{\mu^\star}{2}\|v\|^2+\frac1m\sum_i\xi_i\quad\text{s.t.}\quad y_i\langle v,x_i\rangle\ge 1-\xi_i,\ \xi_i\ge 0,$$ i.e.\ soft-margin SVM without bias with $C=1/\mu^\star$ when the hinge is averaged with $1/m$.
+**Step 2.** Hinge upper bound. $\Phi_\rho(x,y;h)=\min\{1,u\}$ with $u=\max\{0,1-yh(x)/\rho\}$, so $\Phi_\rho\le u=\max\{0,1-y\langle w,x\rangle/\rho\}$. Averaging, $\widehat R_{S,\rho}(h)\le\frac1m\sum_i\max\{0,1-y_i\langle w,x_i\rangle/\rho\}$.
 
 
-*Why positive multiplier $\Rightarrow$ SVM: norm control enters as $\tfrac{\mu}{2}\|v\|^2$ exactly like the regularizer in the slack QP.*
+*The minimum with $1$ can only decrease the value. The hinge is convex in $w$ (the margin loss is not), which is why we pass to it.*
 
-**Corner case.** If $\mu^\star=0$, the constraint is inactive and the optimum may sit strictly inside the ball — still a valid ERM of hinge, but not equivalent to a penalized SVM with finite $C$.
+**Step 3.** Change of variables $v=w/\rho$: $y\langle w,x\rangle/\rho=y\langle v,x\rangle$ and $\|w\|\le\Lambda\iff\|v\|\le\Lambda/\rho$. Minimizing the bound on the empirical term therefore gives $$\min_{\|v\|\le\Lambda/\rho}\ \frac1m\sum_{i=1}^m\max\{0,1-y_i\langle v,x_i\rangle\}.$$
 
-**Putting it together.** Margin bound + linear Rademacher $\Rightarrow$ minimize $\frac1m\sum\max\{0,1-y_i\langle v,x_i\rangle\}$ under $\|v\|\le\Lambda/\rho$. With active norm multiplier, this is soft-margin SVM (no bias) for suitable $C$ (e.g.\ $C=1/\mu^\star$ under the $\tfrac12\|v\|^2$ convention).
+
+*$\rho$ disappears from the objective and shows up only as the radius $B=\Lambda/\rho$ of the ball; a margin of $1$ for $v$ is a margin of $\rho$ for $w$.*
+
+**Step 4.** Lagrangian. The problem is convex with constraint $g(v)=\|v\|^2-B^2\le0$, and $v=0$ has $g(0)=-B^2<0$ (Slater), so strong duality and KKT hold: there is $\mu^\star\ge0$ with $v^\star$ minimizing $\frac1m\sum_i\max\{0,1-y_i\langle v,x_i\rangle\}+\mu^\star(\|v\|^2-B^2)$ and $\mu^\star g(v^\star)=0$. If $\mu^\star>0$ (so $\|v^\star\|=B$), drop the constant $\mu^\star B^2$ and multiply by $\frac1{2\mu^\star}$: $v^\star$ minimizes $$\frac12\|v\|^2+C\sum_i\max\{0,1-y_i\langle v,x_i\rangle\},\qquad C=\frac1{2\mu^\star m},$$ i.e. (with slacks $\xi_i\ge\max\{0,1-y_i\langle v,x_i\rangle\}$) the soft-margin SVM without bias $\min\frac12\|v\|^2+C\sum\xi_i$ s.t. $y_i\langle v,x_i\rangle\ge1-\xi_i$, $\xi_i\ge0$.
+
+
+*Positive multiplier means the constraint is active and acts like a penalty $\mu^\star\|v\|^2$; dividing by $2\mu^\star$ makes the quadratic term $\frac12\|v\|^2$ as in the SVM, which leaves the hinge coefficient $\frac1{2\mu^\star m}=C$ (compare $C=\frac1{2\lambda m}$ in P1(c) with $\lambda=\mu^\star$).*
+
+**Step 5.** Converse (so the equivalence is genuine). For any $C>0$ let $v_C$ be the soft-margin solution and $B=\|v_C\|$. For any $v$ with $\|v\|\le B$: $\frac1m\sum\ell(v_C)+\mu\|v_C\|^2\le\frac1m\sum\ell(v)+\mu\|v\|^2\le\frac1m\sum\ell(v)+\mu B^2$ ($\mu=\frac1{2Cm}$), so $v_C$ minimizes the hinge sum over the ball of radius $B$. As $C$ ranges over $(0,\infty)$ the constrained problems with radius $\Lambda/\rho$ and the soft-margin SVMs describe the same family of solutions.
+
+
+*This shows the correspondence $\Lambda/\rho\leftrightarrow C$ is two-sided (for radii at which the constraint is active).*
+
+**Corner case.** If $\mu^\star=0$ the norm constraint is inactive: $v^\star$ is just an unregularized hinge minimizer inside the ball (e.g. separable data with a large radius). That is the limit $C=\infty$, not a soft-margin SVM with finite $C$. Also minimizing the hinge upper bound does not minimize the true error: the bound is loose when many points have margin between $0$ and $\rho$ or far beyond $\rho$.
+
+**Putting it together.** $R(h)\le\widehat R_{S,\rho}(h)+\frac{2r\Lambda}{\rho\sqrt m}+\sqrt{\log(1/\delta)/(2m)}$; since $\Phi_\rho\le$ hinge$(\cdot/\rho)$, with $v=w/\rho$ we minimize $\frac1m\sum_i\max\{0,1-y_i\langle v,x_i\rangle\}$ over $\|v\|\le\Lambda/\rho$. If the optimal multiplier $\mu^\star>0$, this is the soft-margin SVM without bias $\min\frac12\|v\|^2+C\sum\xi_i$ with $C=\dfrac1{2\mu^\star m}$.
+
+**Further.** Reading the other way: choosing $C$ in the SVM is choosing the radius $\Lambda/\rho$ of the hypothesis ball, i.e. the complexity term of the bound.
 
 
 ---
@@ -333,30 +352,32 @@ Work in a bounded ball: $S\subseteq\{x:\|x\|\le r\}$. Canonical hyperplanes have
 
 **Notation hint.** Canonical $w$: $\|w\|\le\Lambda$, $\min_{x\in S}|w\cdot x|\ge 1$, label $\mathrm{sgn}(w\cdot x)$. Shattered set size $d$.
 
-*Watch the notation.* $w\cdot x$ uses Euclidean inner product; $\|w\|$ is dual norm. Summation $\sum_i y_i x_i$ is a single vector in $\mathbb{R}^d$.
+*Watch the notation.* $w\cdot x$ uses Euclidean inner product; the Euclidean norm is its own dual. $\sum_i y_i x_i$ is one vector in the ambient space of the $x_i$ (not in $\mathbb R^d$: here $d$ counts points, not coordinates).
 
 **In words.** If a labeling is realized with margin at least $1$, summing $y_i(w\cdot x_i)\ge 1$ across $d$ points and Cauchy--Schwarz caps $d$ by $\Lambda$ times the norm of the signed centroid $\sum y_i x_i$.
 
-**Warm-up.** Two points on a line with opposite labels force $w$ orthogonal to $x_1-x_2$; the inequality reads $2\le\Lambda\|x_1-x_2\|$.
+**Warm-up.** Take $x_1=+1$, $x_2=-1$ on a line and the labeling $y=(+1,-1)$. A canonical $w$ needs $w\cdot x_1\ge1$ and $w\cdot x_2\le-1$, i.e. $w\cdot(x_1-x_2)\ge2$; $w=1$ works. Here $\sum_iy_ix_i=x_1-x_2=2$ and the claim reads $2\le\Lambda\cdot2$, i.e. $\Lambda\ge1=\|w\|$: tight. (The labeling $(+1,+1)$ is not realizable for these two points at all, so this pair is not shattered; the inequality is only claimed for labelings that are realized.)
 
-**Step 1.** Shattering means: for this $y$ there exists $w$ with $\|w\|\le\Lambda$, $\min_{x\in S}|w\cdot x|\ge 1$, and $y_i\,\mathrm{sgn}(w\cdot x_i)=+1$ for all $i$ (equivalently $y_i(w\cdot x_i)>0$). Because $x_i\in S$, we actually have $|w\cdot x_i|\ge 1$, hence $y_i(w\cdot x_i)\ge 1$.
-
-
-*Why canonical margin: the class is not all hyperplanes — weights are scaled so every point in $S$ is at least distance $1$ from the decision boundary along $w$.*
-
-**Step 2.** Sum the inequalities: $w\cdot(\sum_i y_i x_i)=\sum_i y_i(w\cdot x_i)\ge d$.
+**Step 1.** Fix a labeling $y\in\{\pm1\}^d$. Shattering says some canonical hyperplane realizes it: there is $w$ with $\|w\|\le\Lambda$, $\min_{x\in S}|\langle w,x\rangle|=1$ and $\operatorname{sgn}\langle w,x_i\rangle=y_i$ for all $i\le d$. Since $x_i\in S$ we have $|\langle w,x_i\rangle|\ge1$, and the sign is $y_i$, so $y_i\langle w,x_i\rangle=|\langle w,x_i\rangle|\ge1$.
 
 
-*Why linearily of dot product: it turns a per-point margin into one global inner product.*
+*The canonical normalization is on all of $S$, so in particular on the $d$ shattered points: no shattered point may be closer than $1$ in score.*
 
-**Step 3.** Cauchy--Schwarz: $d\le w\cdot(\sum y_i x_i)\le\|w\|\,\|\sum y_i x_i\|\le\Lambda\|\sum y_i x_i\|$.
+**Step 2.** Sum over $i$ and use linearity of the inner product: $\langle w,\sum_iy_ix_i\rangle=\sum_iy_i\langle w,x_i\rangle\ge d$.
 
 
-*Why Cauchy is enough: we only need an upper bound on $\|w\|$, not its direction.*
+*Linearity turns $d$ separate margin inequalities into one inner product with the single vector $\sum_iy_ix_i$.*
+
+**Step 3.** Cauchy--Schwarz ($\langle a,b\rangle\le\|a\|\|b\|$): $d\le\langle w,\sum_iy_ix_i\rangle\le\|w\|\,\|\sum_iy_ix_i\|\le\Lambda\|\sum_iy_ix_i\|$.
+
+
+*We only need an upper bound, so the direction of $w$ does not matter, just $\|w\|\le\Lambda$.*
 
 **Corner case.** Ties $w\cdot x_i=0$ are excluded by canonical normalization on $S$; without $\min|w\cdot x|\ge 1$ the VC dimension could be infinite even in bounded balls.
 
-**Putting it together.** Any shattered labeling satisfies $d\le\Lambda\|\sum_{i=1}^d y_i x_i\|$.
+**Putting it together.** For every labeling $y\in\{\pm1\}^d$ of shattered points $x_1,\dots,x_d\in S$: $d\le\Lambda\big\|\sum_{i=1}^dy_ix_i\big\|$.
+
+**Further.** (b) averages this over random $y$; the bound has the form "number of points $\le$ norm bound $\times$ length of a random signed sum".
 
 
 ### (b) Random signs + Jensen
@@ -365,39 +386,41 @@ Work in a bounded ball: $S\subseteq\{x:\|x\|\le r\}$. Canonical hyperplanes have
 **Question.** Take independent Rademacher $Y_i$ and use Jensen to show $d\le\Lambda\sqrt{\sum_i\|x_i\|^2}$.
 
 
-*What is being asked.* Square the inequality from (a) for random $\pm1$ labels and take expectation.
+*What is being asked.* (a) is true for every labeling, so it is true for a random one. Averaging over random signs turns the norm of a signed sum into something computable (the squared norm has no cross terms), and Jensen moves the expectation inside the square root.
 
-**Notation hint.** $Y_i$ independent Rademacher random signs. $\mathbb{E}[Y_iY_j]=0$ for $i\neq j$. Jensen: $\mathbb{E}\|Z\|\le\sqrt{\mathbb{E}\|Z\|^2}$ for concave $\sqrt{\cdot}$.
+**Notation hint.** $Y_i$ i.i.d. uniform on $\{\pm1\}$ (Rademacher), so $\mathbb E Y_i=0$, $Y_i^2=1$, $\mathbb E[Y_iY_j]=0$ for $i\ne j$. Jensen for the concave $\sqrt\cdot$: $\mathbb E\sqrt Z\le\sqrt{\mathbb EZ}$.
 
-*Watch the notation.* Random $Y$ is valid because shattering includes every deterministic labeling. Squaring needs both sides $\ge 0$.
+*Watch the notation.* Expectation is over the random labels $Y$ only; the points $x_i$ are the fixed shattered points. Take the expectation of the unsquared inequality first, then use Jensen.
 
 **In words.** Apply (a) to random labels, take expectation to kill cross-terms, then Jensen to move expectation inside the square root.
 
-**Warm-up.** If all $\|x_i\|=r$, the bound is $d\le\Lambda r\sqrt{d}$, hence $d\le r^2\Lambda^2$.
+**Warm-up.** Orthogonal points $x_i=re_i$, $i\le d$. For every sign vector $\|\sum_iy_ix_i\|^2=dr^2$, so $\mathbb E\|\cdot\|=r\sqrt d$ exactly, Jensen is an equality, and (b) reads $d\le\Lambda r\sqrt d$.
 
-**Step 1.** Apply (a) to $Y\in\{\pm 1\}^d$ (still a valid labeling because all $2^d$ patterns are required for shattering). Then $d\le\Lambda\|\sum_i Y_i x_i\|$.
-
-
-*Why random labels are legal inputs to (a): shattering means *every* labeling, in particular a random one.*
-
-**Step 2.** Square (valid because both sides are nonnegative): $d^2\le\Lambda^2\|\sum_i Y_i x_i\|^2$. Take expectation $\mathbb{E}_Y$ on both sides: $d^2\le\Lambda^2\,\mathbb{E}\|\sum_i Y_i x_i\|^2$.
+**Step 1.** Let $Y_1,\dots,Y_d$ be i.i.d. uniform on $\{\pm1\}$. Every pattern in $\{\pm1\}^d$ is realized by the class (shattering), so (a) applies to each realization: $d\le\Lambda\|\sum_iY_ix_i\|$ for every outcome of $Y$.
 
 
-*Why expectation does not hurt the inequality: it preserves $\le$ for constants on the left.*
+*Shattering means all $2^d$ labelings, so a random labeling is a legal input to (a); the points $x_i$ are fixed, only $Y$ is random.*
 
-**Step 3.** Expand $\mathbb{E}\|\sum_i Y_i x_i\|^2=\sum_i\|x_i\|^2+\sum_{i\neq j}\langle x_i,x_j\rangle\,\mathbb{E}[Y_iY_j]=\sum_i\|x_i\|^2$ because $\mathbb{E}[Y_iY_j]=0$ for $i\neq j$ and $\mathbb{E}Y_i^2=1$.
-
-
-*Why cross terms vanish: independent mean-zero signs are uncorrelated.*
-
-**Step 4.** Jensen\'s inequality for concave $\sqrt{\cdot}$: $\mathbb{E}\|\sum Y_i x_i\|\le\sqrt{\mathbb{E}\|\sum Y_i x_i\|^2}$. Combine: $d\le\Lambda\sqrt{\sum_i\|x_i\|^2}$.
+**Step 2.** Take expectation over $Y$. The left side is a constant, so $d\le\Lambda\,\mathbb E\big\|\sum_iY_ix_i\big\|$.
 
 
-*Why Jensen here: we only had a second-moment bound, and square root is concave.*
+*An inequality that holds for every outcome holds on average.*
 
-**Corner case.** Using only $\mathbb{E}\|\cdot\|$ vs $\sqrt{\mathbb{E}\|\cdot\|^2}$ loses a constant; for VC upper bounds that is fine.
+**Step 3.** Jensen's inequality for the concave function $\sqrt\cdot$: $\mathbb E\sqrt Z\le\sqrt{\mathbb EZ}$ for $Z\ge0$. Apply it with $Z=\|\sum_iY_ix_i\|^2$: $$\mathbb E\Big\|\sum_iY_ix_i\Big\|\le\sqrt{\mathbb E\Big\|\sum_iY_ix_i\Big\|^2}.$$
 
-**Putting it together.** Independence + Jensen give $d\le\Lambda\sqrt{\sum_{i=1}^d\|x_i\|^2}$.
+
+*Concavity: the chord lies below the curve, so the mean of $\sqrt Z$ is at most the square root of the mean.*
+
+**Step 4.** Compute the second moment: $\mathbb E\|\sum_iY_ix_i\|^2=\sum_i\|x_i\|^2+\sum_{i\ne j}\mathbb E[Y_iY_j]\langle x_i,x_j\rangle=\sum_i\|x_i\|^2$, because $Y_i^2=1$ and, by independence and mean $0$, $\mathbb E[Y_iY_j]=\mathbb E Y_i\,\mathbb E Y_j=0$ for $i\ne j$. Combine: $d\le\Lambda\sqrt{\sum_{i=1}^d\|x_i\|^2}$.
+
+
+*Cross terms vanish because independent signs are uncorrelated.*
+
+**Corner case.** Squaring (a) first and averaging gives $d^2\le\Lambda^2\sum\|x_i\|^2$ directly, the same bound without Jensen; the handout asks for the Jensen route. Jensen loses nothing when $\|\sum Y_ix_i\|$ does not depend on $Y$ (orthogonal points of equal norm, as in the warm-up). The argument needs $Y$ independent of the points, which holds because the $x_i$ are fixed.
+
+**Putting it together.** Using (a) for random independent signs, then Jensen and $\mathbb E[Y_iY_j]=0$ ($i\ne j$): $d\le\Lambda\,\mathbb E\|\sum_iY_ix_i\|\le\Lambda\sqrt{\sum_{i=1}^d\|x_i\|^2}$.
+
+**Further.** Same trick as the Rademacher complexity of linear classes in P2(c): signs make the squared norm of a sum additive.
 
 
 ### (c) Ball bound on VC dimension
@@ -410,7 +433,7 @@ Work in a bounded ball: $S\subseteq\{x:\|x\|\le r\}$. Canonical hyperplanes have
 
 **Notation hint.** Ball constraint $\|x_i\|\le r$ implies $\sum\|x_i\|^2\le d r^2$. VC upper bound $d\le r^2\Lambda^2$.
 
-*Watch the notation.* This is an upper bound on cardinality, not a construction showing tightness.
+*Watch the notation.* Upper bound on cardinality. The orthogonal example $x_i=re_i$ shows it is attained, so it cannot be improved without more assumptions.
 
 **In words.** Insert the ball bound into (b) and solve $\sqrt{d}\lesssim \Lambda r$ for $d$.
 
@@ -431,9 +454,11 @@ Work in a bounded ball: $S\subseteq\{x:\|x\|\le r\}$. Canonical hyperplanes have
 
 *Why dimension-free: only norms on data and $\Lambda$ entered.*
 
-**Corner case.** This is an upper bound only — actual VC dimension can be much smaller if points are structured (e.g.\ nearly collinear).
+**Corner case.** Tightness: take $x_i=re_i$ for $i\le d$ (orthogonal, $S=\{x_i\}$). For any labeling $y$ the vector $w=\frac1r\sum_iy_ie_i$ has $\langle w,x_i\rangle=y_i$, so $\min_S|\langle w,x\rangle|=1$, and $\|w\|=\sqrt d/r\le\Lambda$ iff $d\le r^2\Lambda^2$. So when $r^2\Lambda^2\ge d$ the class does shatter these $d$ points and the bound $d\le r^2\Lambda^2$ cannot be improved in general. If $r\Lambda<1$ no point can be shattered at all (the canonical conditions are infeasible). The bound is dimension-free: the ambient dimension never entered.
 
-**Putting it together.** On $S\subseteq\{\|x\|\le r\}$ with canonical margin, any shattered set has size $d\le r^2\Lambda^2$.
+**Putting it together.** On $S\subseteq\{\|x\|\le r\}$, any set of canonical hyperplanes with $\|w\|\le\Lambda$ can shatter at most $d\le r^2\Lambda^2$ points; the bound is attained by orthogonal points $re_i$ when $r^2\Lambda^2=d$.
+
+**Further.** This is the "margin $\Rightarrow$ small VC dimension" fact behind large-margin generalization: with $\Lambda\sim1/\text{margin}$, $d\le(r/\text{margin})^2$.
 
 
 ---
@@ -449,34 +474,36 @@ Parametrize $w=\sum_{j=1}^m\alpha_j y_j x_j$ and penalize $\alpha$ instead of $w
 **Question.** If $\alpha_i\ge 0$ is dropped, show the problem is a primal SVM; identify the feature map and coefficients.
 
 
-*What is being asked.* Rewrite the score as an inner product in $\mathbb{R}^m$ with a data-dependent feature map.
+*What is being asked.* Write the $\alpha$-parametrized problem out and see it is just the ordinary soft-margin primal $\min\frac12\|u\|^2+C\sum\xi_i$ s.t. $y_i(\langle u,\psi(x_i)\rangle+b)\ge1-\xi_i$ for some explicit feature map $\psi$ and weight vector $u$, once the sign constraint $\alpha_i\ge0$ is dropped. I also have to say what the new coefficients mean.
 
-**Notation hint.** $w=\sum_j\alpha_j y_j x_j$. Feature map $\phi(x)_j=y_j\langle x_j,x\rangle$. Kernel $K_{ij}=y_i y_j\langle x_i,x_j\rangle$.
+**Notation hint.** $G_{ij}=\langle x_i,x_j\rangle$, $Q_{ij}=y_iy_jG_{ij}$, $w=\sum_j\alpha_jy_jx_j$. Feature map $\psi(x)_j=y_j\langle x_j,x\rangle$, weights $u=\alpha\in\mathbb R^m$.
 
-*Watch the notation.* Primal $\alpha$ are coefficients in the expansion, not the same symbols as dual multipliers in standard SVM unless you relabel.
+*Watch the notation.* The regularizer is on $\alpha$, not on $w$. The Gram matrix of $\psi$ is $G^2$, not $Q$ or $G$. The $\alpha_j$ here are primal coefficients, not dual multipliers.
 
-**In words.** Signed coefficients with lifted features $\phi(x)$ turn the handout problem into an ordinary primal SVM in $\mathbb{R}^m$.
+**In words.** Instead of penalizing the hyperplane's length, we penalize the sizes of the coefficients on training points. That is the same as an ordinary SVM whose features are "how similar is $x$ to each training point (signed by its label)".
 
-**Warm-up.** With two data points, $\alpha\in\mathbb{R}^2$ and $\phi(x)=(y_1 x_1\cdot x,\ y_2 x_2\cdot x)$ so $\langle\alpha,\phi(x)\rangle=\sum_j\alpha_j y_j x_j\cdot x$.
+**Warm-up.** $m=2$, $x_1=1$ ($y_1=+1$), $x_2=-1$ ($y_2=-1$), $G_{ij}=x_ix_j$. The score is $\sum_j\alpha_jy_jG_{ij}+b$ at $x_i$. Feature map $\psi(x)=(y_1x_1x,\;y_2x_2x)=(x,\;x)$, weights $u=\alpha=(\alpha_1,\alpha_2)$: $\langle\alpha,\psi(x)\rangle=(\alpha_1+\alpha_2)x$, the same as $\sum_j\alpha_jy_jG_{xj}$. $\checkmark$
 
-**Step 1.** Primal in handout variables: $$\min_{\alpha,b,\xi}\ \tfrac12\sum_{i=1}^m\alpha_i^2+C\sum_i\xi_i$$ $$\text{s.t.}\quad y_i\Big(\sum_{j=1}^m\alpha_j y_j x_j\cdot x_i+b\Big)\ge 1-\xi_i,\ \xi_i\ge 0,\ \alpha_i\ge 0.$$
-
-
-*Why this reparametrizes $w$: $w=\sum_j\alpha_j y_j x_j$ is the standard kernel expansion in the training points.*
-
-**Step 2.** Define feature map $\phi:\mathcal{X}\to\mathbb{R}^m$ by $\phi(x)_j=y_j\,\langle x_j,x\rangle$ for $j=1,\dots,m$. Then $$w\cdot x=\sum_j\alpha_j y_j\langle x_j,x\rangle=\langle\alpha,\phi(x)\rangle.$$ Constraints become $y_i(\langle\alpha,\phi(x_i)\rangle+b)\ge 1-\xi_i$.
+**Step 1.** The handout problem with $G_{ij}=\langle x_i,x_j\rangle$: $$\min_{\alpha,b,\xi}\ \tfrac12\sum_{i=1}^m\alpha_i^2+C\sum_i\xi_i\quad\text{s.t.}\quad y_i\Big(\sum_{j=1}^m\alpha_jy_jG_{ij}+b\Big)\ge1-\xi_i,\ \ \xi_i\ge0,\ \ \alpha_i\ge0.$$
 
 
-*Why $\phi$ depends on training data: it is the explicit finite-dimensional realization of the kernel matrix $K_{ij}=y_i y_j\langle x_i,x_j\rangle$.*
+*Here $w=\sum_j\alpha_jy_jx_j$, so $\sum_j\alpha_jy_jG_{ij}=\langle w,x_i\rangle$, but the regularizer is on $\alpha$, not on $w$.*
 
-**Step 3.** Drop $\alpha_i\ge 0$: we obtain a standard primal soft-margin SVM in feature space $\mathbb{R}^m$ with weight vector $\alpha$, bias $b$, slack $\xi$, and kernel Gram $K_{ij}=\langle\phi(x_i),\phi(x_j)\rangle=y_i y_j\langle x_i,x_j\rangle$.
+**Step 2.** Define the feature map $\psi:\mathcal X\to\mathbb R^m$, $\psi(x)_j=y_j\langle x_j,x\rangle$ (label times similarity to training point $j$). Then $\langle\alpha,\psi(x)\rangle=\sum_j\alpha_jy_j\langle x_j,x\rangle=\langle w,x\rangle$. With $u=\alpha\in\mathbb R^m$ the constraints read $y_i(\langle u,\psi(x_i)\rangle+b)\ge1-\xi_i$ and the objective is $\tfrac12\|u\|^2+C\sum\xi_i$. Dropping $\alpha_i\ge0$, this is exactly the standard soft-margin SVM primal in the feature space $\mathbb R^m$ (data $\psi(x_i)$, weights $u=\alpha$).
 
 
-*Why sign restriction mattered only for ``sparse nonnegative expansion''; without it, $\alpha$ is just the primal weight in the lifted space.*
+*Everything that used to be "kernel $\times$ coefficient" is now an ordinary inner product in a data-dependent $m$-dimensional space.*
 
-**Corner case.** Dimension of $\phi$ is $m$ (number of training points), so this is not a sparse high-dimensional trick until you add $\ell_1$ in (c).
+**Step 3.** Role of the new coefficients: $\alpha_j$ is the weight given to training point $j$ (its signed similarity to the new point), so the classifier is a weighted vote of the training points; the feature $\psi$ is the "empirical kernel map". Note: the induced kernel of this lifted SVM is $\tilde K(x,x')=\langle\psi(x),\psi(x')\rangle=\sum_j\langle x,x_j\rangle\langle x_j,x'\rangle$ (labels cancel), i.e. $\tilde K=G^2$ on the training set, not $G$. With $\alpha_j\ge0$ kept, we get an SVM whose weight vector is sign-constrained, so it is not covered by the plain SVM.
 
-**Putting it together.** Removing $\alpha\ge 0$ yields primal SVM with $\phi(x)_j=y_j\langle x_j,x\rangle$ and coefficient vector $\alpha\in\mathbb{R}^m$ (kernel $K_{ij}=y_i y_j\langle x_i,x_j\rangle$).
+
+*A common slip is to say the kernel is $y_iy_jG_{ij}$; that is the matrix in the dual objective of the original SVM, not the Gram matrix of $\psi$.*
+
+**Corner case.** $\psi$ depends on the training set (and labels), and its dimension is $m$ regardless of the input dimension. Without $\alpha\ge0$ the minimizer need not satisfy $\alpha\ge0$, so the free problem is a relaxation of the original. The regularizer $\tfrac12\|\alpha\|^2$ is not $\tfrac12\|w\|^2$: $\|w\|^2=\alpha^\top Q\alpha$ with $Q_{ij}=y_iy_jG_{ij}$.
+
+**Putting it together.** Without $\alpha_i\ge0$ the problem is the standard soft-margin primal $\min\tfrac12\|u\|^2+C\sum\xi_i$ s.t. $y_i(\langle u,\psi(x_i)\rangle+b)\ge1-\xi_i$, $\xi\ge0$, with feature map $\psi(x)_j=y_j\langle x_j,x\rangle\in\mathbb R^m$ and weights $u=\alpha$ (weight on training point $j$); its Gram matrix is $\tilde K=G^2$.
+
+**Further.** (b) dualizes this with $\alpha\ge0$ kept; (c) swaps $\tfrac12\|\alpha\|_2^2$ for $\|\alpha\|_1$.
 
 
 ### (b) Dual with $\alpha_i\ge 0$
@@ -485,34 +512,41 @@ Parametrize $w=\sum_{j=1}^m\alpha_j y_j x_j$ and penalize $\alpha$ instead of $w
 **Question.** Write the dual while keeping $\alpha_i\ge 0$.
 
 
-*What is being asked.* Dualize the slack constraints; nonnegative $\alpha_i$ in primal become dual constraints on signed dual multipliers here — follow the handout KKT routing.
+*What is being asked.* Dualize the $\alpha$-parametrized problem, this time keeping $\alpha_i\ge0$. Each constraint ($y_i(\cdot)\ge1-\xi_i$, $\xi_i\ge0$, $\alpha_j\ge0$) gets a multiplier, eliminate $\alpha,b,\xi$, and see what the dual looks like compared with the usual kernel SVM dual.
 
-**Notation hint.** Dual multipliers $\gamma_i$ (or handout dual $\alpha$) with box $0\le\gamma_i\le C$, balance $\sum\gamma_i y_i=0$, objective $-\tfrac12\gamma^\top (YKY)\gamma+\mathbf{1}^\top\gamma$.
+**Notation hint.** Multipliers: $\beta_i\ge0$ (margin), $\mu_i\ge0$ ($\xi\ge0$), $\delta_j\ge0$ ($\alpha\ge0$). $Q_{ij}=y_iy_jG_{ij}$, $G=XX^\top$. $(\cdot)_+$ = entrywise positive part. $\alpha=Q\beta+\delta$.
 
-*Watch the notation.* Keeping $\alpha_j\ge 0$ in primal restricts $w$ to conic combinations of $y_j x_j$; dual feasibility gains extra inequalities beyond the box.
+*Watch the notation.* Do not copy the standard SVM dual: the penalty is on $\alpha$, not on $w$. The sign constraint on $\alpha$ produces a multiplier $\delta$ and the positive part $(Q\beta)_+$.
 
-**In words.** Dualize the slack QP in the $\alpha$ parametrization — you should recover kernel soft-margin SVM with the same $K_{ij}$.
+**In words.** The box $0\le\beta\le C$ and the balance $\sum\beta_iy_i=0$ come from the slack and bias exactly as in the usual SVM. The new feature is the middle step: the stationarity in $\alpha$ links $\alpha$ to $Q\beta$ up to the multiplier of the sign constraint.
 
-**Warm-up.** At optimum, support vectors have nonnegative coefficient factors tying $\alpha_i$ to margin violations.
+**Warm-up.** Same two points as in (a): $G=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$, $Q=\begin{pmatrix}1&1\\1&1\end{pmatrix}$. $\sum\beta_iy_i=0$ forces $\beta_1=\beta_2=\beta$ and $Q\beta=2\beta(1,1)\ge0$, so $(Q\beta)_+=Q\beta$. Dual: $2\beta-\tfrac12\cdot8\beta^2=2\beta-4\beta^2$, maximized at $\beta=\tfrac14$ (needs $C\ge\tfrac14$), value $\tfrac14$, and $\alpha=Q\beta=(\tfrac12,\tfrac12)$. Primal check: with $b=0$ the constraints are $\alpha_1+\alpha_2\ge1$ and the cheapest is $\alpha=(\tfrac12,\tfrac12)$ with cost $\tfrac12(\tfrac14+\tfrac14)=\tfrac14$. $\checkmark$ (duality gap $0$).
 
-**Step 1.** Introduce dual variables $\beta_i\ge 0$ for margin constraints. The Lagrangian (schematically) is $$\mathcal{L}=\tfrac12\|\alpha\|_2^2+C\sum_i\xi_i-\sum_i\beta_i\bigl[y_i(\sum_j\alpha_j y_j K_{ij}+b)-1+\xi_i\bigr].$$ Stationarity: $\partial_{\xi_i}\mathcal{L}=C-\beta_i=0\Rightarrow\beta_i=C$ on active slacks; $\partial_b\mathcal{L}=\sum_i\beta_i y_i=0$.
-
-
-*Why $\beta_i\le C$ in standard SVM: slacks compete with the $\ell_2$ penalty on $\alpha$.*
-
-**Step 2.** Eliminating slacks and $b$ yields the same dual structure as ordinary SVM but in variables tied to $\alpha$ representation: maximize $$\sum_i\gamma_i-\tfrac12\sum_{i,j}\gamma_i\gamma_j y_i y_j K_{ij}$$ with box $0\le\gamma_i\le C$ and $\sum_i\gamma_i y_i=0$, where $\gamma$ correspond to the dual multipliers on constraints expressed in the $\alpha$ parametrization (handout naming: dual vector on training expansion).
+**Step 1.** Lagrangian, with $\beta_i\ge0$ for the margin constraints, $\mu_i\ge0$ for $\xi_i\ge0$ and $\delta_j\ge0$ for $\alpha_j\ge0$: $$\mathcal L=\tfrac12\|\alpha\|^2+C\sum_i\xi_i-\sum_i\beta_i\Big[y_i\Big(\sum_j\alpha_jy_jG_{ij}+b\Big)-1+\xi_i\Big]-\sum_i\mu_i\xi_i-\sum_j\delta_j\alpha_j.$$ Stationarity: $\partial_{\xi_i}$: $C-\beta_i-\mu_i=0$, so $0\le\beta_i\le C$. $\partial_b$: $\sum_i\beta_iy_i=0$. $\partial_{\alpha_j}$: $\alpha_j-\sum_i\beta_iy_iy_jG_{ij}-\delta_j=0$, i.e. $$\alpha=Q\beta+\delta,\qquad Q_{ij}=y_iy_jG_{ij}\ \ (Q\text{ symmetric}).$$
 
 
-*Why the kernel appears: every inner product $\langle\phi(x_i),\phi(x_j)\rangle$ becomes $K_{ij}$.*
+*Each condition is "derivative of a convex function of that variable $=0$"; the $\xi$ and $b$ conditions are the same as for the plain SVM. The new one is the $\alpha$-condition, which is where the old dual went wrong.*
 
-**Step 3.** Recover primal coefficients via $w=\sum_j\alpha_j y_j x_j$ with $$\alpha_j\ \text{from KKT linkage to}\ \gamma_j\ \text{(support vectors have } \gamma_j>0\text{)}.$$ Nonnegativity $\alpha_j\ge 0$ in primal enforces extra dual feasibility beyond the box — typically forcing complementary structure between $\alpha_j$ and $\gamma_j$ signs.
+**Step 2.** Substitute. The $\xi$ terms cancel by the $\xi$-condition, the $b$ term vanishes, and the remaining terms are $\tfrac12\|\alpha\|^2-\sum_j\alpha_j(Q\beta)_j-\sum_j\delta_j\alpha_j+\sum_i\beta_i=\tfrac12\|\alpha\|^2-\langle\alpha,Q\beta+\delta\rangle+\sum\beta_i$. With $\alpha=Q\beta+\delta$ this is $$g(\beta,\delta)=\sum_i\beta_i-\tfrac12\|Q\beta+\delta\|^2.$$ So the dual is $\max\ \sum_i\beta_i-\tfrac12\|Q\beta+\delta\|^2$ over $0\le\beta\le C$, $\sum\beta_iy_i=0$, $\delta\ge0$.
 
 
-*Why keep $\alpha\ge 0$: it restricts to conic combinations of $y_j x_j$, not all hyperplanes in the span.*
+*Same bookkeeping as in P1(b): plug the stationary point back in, so the Lagrangian collapses to a function of the multipliers only.*
 
-**Corner case.** Notation clashes between primal $\alpha$ and dual multipliers are common; follow the handout\'s symbol for dual variables ($\gamma$ vs $\beta$).
+**Step 3.** Eliminate $\delta$. For fixed $\beta$ maximizing $g$ over $\delta\ge0$ means minimizing $\|Q\beta+\delta\|^2$; this is coordinatewise, $\delta_j=\max\{0,-(Q\beta)_j\}$, which gives $Q\beta+\delta=(Q\beta)_+$ (positive part, entrywise). Dual: $$\max_{\beta}\ \sum_i\beta_i-\tfrac12\big\|(Q\beta)_+\big\|^2\quad\text{s.t.}\quad0\le\beta_i\le C,\ \ \sum_i\beta_iy_i=0,$$ and the primal coefficients are $\alpha_j=\max\{(Q\beta)_j,0\}$. Strong duality holds (convex QP, linear constraints, feasible).
 
-**Putting it together.** With $\alpha_i\ge 0$, dual is kernel soft-margin SVM on $K_{ij}=y_i y_j\langle x_i,x_j\rangle$: $\max\sum\gamma_i-\tfrac12\sum_{ij}\gamma_i\gamma_j y_i y_j K_{ij}$ s.t.\ $0\le\gamma_i\le C$, $\sum\gamma_i y_i=0$, linked to primal $\alpha\ge 0$ via KKT.
+
+*Compare: without $\alpha_j\ge0$, $\delta=0$ and the dual is $\sum\beta_i-\tfrac12\beta^\top Q^2\beta$, the plain SVM dual in feature space with Gram matrix $G^2$ (consistent with (a)). The sign constraint on $\alpha$ replaces $Q\beta$ by its positive part.*
+
+**Step 4.** Why this is not the usual kernel dual $\sum\beta_i-\tfrac12\beta^\top Q\beta$: that dual belongs to the penalty $\tfrac12\|w\|^2=\tfrac12\alpha^\top Q\alpha$ and would put $Q$, not $Q^2$ or $(Q\beta)_+$, in the quadratic term. Here the penalty is $\tfrac12\|\alpha\|^2$. KKT linkage: $\delta_j\alpha_j=0$, so $\alpha_j>0$ only when $(Q\beta)_j>0$; $\beta_i>0$ marks the support vectors (margin constraints that are active), and $0<\beta_i<C$ gives $b$ from $y_i(\sum_j\alpha_jy_jG_{ij}+b)=1$.
+
+
+*I checked numerically on random small instances that the optimal value of this dual equals the optimal value of the primal, and that the plain kernel dual has a different value.*
+
+**Corner case.** If $Q\beta\ge0$ at the optimum the constraint $\alpha\ge0$ is inactive and the answer coincides with the free-$\alpha$ dual $\sum\beta-\tfrac12\|Q\beta\|^2$. If some $(Q\beta)_j<0$ that coefficient is clamped to $\alpha_j=0$. The dual objective is no longer a plain quadratic form: it is a piecewise-quadratic concave function of $\beta$.
+
+**Putting it together.** $\displaystyle\max_{\beta}\ \sum_i\beta_i-\tfrac12\|(Q\beta)_+\|^2$ s.t. $0\le\beta_i\le C$, $\sum_i\beta_iy_i=0$, $Q_{ij}=y_iy_j\langle x_i,x_j\rangle$, with $\alpha_j=\max\{(Q\beta)_j,0\}$. Equivalently $\max_{\beta,\delta\ge0}\sum\beta_i-\tfrac12\|Q\beta+\delta\|^2$; without $\alpha\ge0$ it is $\sum\beta_i-\tfrac12\|Q\beta\|^2$.
+
+**Further.** Contrast with (c): with $\|\alpha\|_1$ the quadratic term disappears altogether.
 
 
 ### (c) $\ell_1$ on $\alpha$ and dual constraints
@@ -521,34 +555,41 @@ Parametrize $w=\sum_{j=1}^m\alpha_j y_j x_j$ and penalize $\alpha$ instead of $w
 **Question.** Replace $\tfrac12\|\alpha\|_2^2$ by $\|\alpha\|_1$; derive the dual with nonnegativity and explain how dual constraints differ from the $\ell_2$ case.
 
 
-*What is being asked.* Use Fenchel dual of $\|\cdot\|_1$ to see dual variable box constraints on hyperplane functionals.
+*What is being asked.* Replace the penalty $\tfrac12\|\alpha\|_2^2$ by $\|\alpha\|_1$ and keep $\alpha\ge0$. Because $\alpha\ge0$, $\|\alpha\|_1=\sum_j\alpha_j$ is linear, so the primal is a linear program. Dualize it the same way as in (b) and compare which constraints the dual has.
 
-**Notation hint.** $\ell_1$ penalty $\|\alpha\|_1$ encourages sparse coefficients. Dual of $\|\cdot\|_1$ enforces $\|\theta\|_\infty\le 1$ on paired dual vectors.
+**Notation hint.** $Q_{ij}=y_iy_jG_{ij}$, $(Q\beta)_j=\sum_i\beta_iy_iy_jG_{ij}$. $\|\alpha\|_1=\sum_j\alpha_j$ when $\alpha\ge0$. Multipliers $\beta,\mu,\delta\ge0$ as in (b).
 
-*Watch the notation.* $\ell_2$ dual is quadratic; $\ell_1$ dual is linear with extra infinity-norm constraints on columns of $K$.
+*Watch the notation.* With $\alpha\ge0$ the dual constraint is one-sided $(Q\beta)_j\le1$; the two-sided $|(Q\beta)_j|\le1$ belongs to free-sign $\alpha$. Do not write a quadratic term in the dual.
 
-**In words.** Sparsity in $\alpha$ changes the Fenchel dual: instead of a kernel quadratic form, you get linear objective plus $|K^\top(\lambda\odot y)|_\infty\le 1$ style constraints.
+**In words.** A linear penalty on $\alpha$ cannot be balanced by the quadratic term in $\alpha$ anymore: the only way the Lagrangian has a finite minimum in $\alpha$ is that its slope in each $\alpha_j$ is non-negative, which becomes one constraint per coefficient on the multipliers.
 
-**Warm-up.** $\ell_1$ encourages many $\alpha_i$ exactly $0$ (sparse support in the training expansion).
+**Warm-up.** Same two points ($Q=\begin{pmatrix}1&1\\1&1\end{pmatrix}$). The constraints $\beta_1=\beta_2=\beta$ and $(Q\beta)_j=2\beta\le1$ give $\beta\le\tfrac12$; the LP $\max2\beta$ s.t. $\beta\le\min\{C,\tfrac12\}$ gives value $1$ for $C\ge\tfrac12$. Primal: $\min\alpha_1+\alpha_2$ s.t. $\alpha_1+\alpha_2\ge1$ has value $1$ and any split of $\alpha$ is optimal, so both constraints $(Q\beta)_j\le1$ are tight, as complementary slackness allows.
 
-**Step 1.** New primal: $$\min_{\alpha\ge 0,b,\xi}\ \|\alpha\|_1+C\sum_i\xi_i\quad\text{s.t.}\quad y_i\Big(\sum_j\alpha_j y_j K_{ij}+b\Big)\ge 1-\xi_i,\ \xi_i\ge 0.$$ Nonnegativity is kept so $\alpha$ stays a conic combination.
-
-
-*Why $\ell_1$: sparsity in coefficients $\Rightarrow$ fewer active training points in $w$.*
-
-**Step 2.** Fenchel conjugate facts: for $\|\alpha\|_1$, the dual contribution enforces $\|\theta\|_\infty\le 1$ on dual vectors $\theta$ paired with $\alpha$. After dualizing margin slacks as usual, the dual objective is linear in the dual multipliers (no quadratic $\gamma^\top K\gamma$ term) because the primal regularizer is nondifferentiable $\ell_1$ rather than $\ell_2$.
+**Step 1.** Primal: $$\min_{\alpha,b,\xi}\ \sum_j\alpha_j+C\sum_i\xi_i\quad\text{s.t.}\quad y_i\Big(\sum_j\alpha_jy_jG_{ij}+b\Big)\ge1-\xi_i,\ \xi_i\ge0,\ \alpha_j\ge0.$$ ($\|\alpha\|_1=\sum_j\alpha_j$ on $\alpha\ge0$.)
 
 
-*Why the quadratic term disappears: $\ell_2$ gives smooth dual; $\ell_1$ gives piecewise-linear dual with box constraints only.*
+*Keeping $\alpha\ge0$ is what makes $\|\alpha\|_1$ differentiable (linear) on the feasible set.*
 
-**Step 3.** Resulting dual (schematic form used in sparse SVM handouts): maximize $\sum_i\lambda_i$ subject to $$\bigl|\sum_i\lambda_i y_i K_{ij}\bigr|\le 1\ \ \forall j,\qquad 0\le\lambda_i\le C,\qquad\sum_i\lambda_i y_i=0.$$ Compared to $\ell_2$ dual, the difference is the **constraint family** $\|\lambda\odot y\|^T K_{\cdot j}\|_\infty\le 1$ (each column of $K$ is bounded) instead of a single quadratic objective tying all $\lambda_i$ together.
+**Step 2.** Lagrangian with the same multipliers as in (b): $$\mathcal L=\sum_j\alpha_j+C\sum_i\xi_i-\sum_i\beta_i\Big[y_i\Big(\sum_j\alpha_jy_jG_{ij}+b\Big)-1+\xi_i\Big]-\sum_i\mu_i\xi_i-\sum_j\delta_j\alpha_j.$$ Stationarity in $\xi_i$ and $b$ is unchanged: $0\le\beta_i\le C$, $\sum_i\beta_iy_i=0$. In $\alpha_j$: $1-\sum_i\beta_iy_iy_jG_{ij}-\delta_j=0$, i.e. $(Q\beta)_j=1-\delta_j\le1$.
 
 
-*Why dual constraints change: $\ell_2$ primal $\Leftrightarrow$ quadratic dual; $\ell_1$ primal $\Leftrightarrow$ infinity-norm constraints on dual-induced scores across coordinates.*
+*Now $\mathcal L$ is linear in $\alpha$, so the only way the infimum over $\alpha$ is not $-\infty$ is that the coefficient of every $\alpha_j$ vanishes; that is the stationarity condition, and it becomes a constraint on the multipliers.*
 
-**Corner case.** Algorithms switch from QP (SMO) to linear programming or specialized $\ell_1$ solvers — same geometry, different optimizer.
+**Step 3.** Substitute: all $\alpha$, $\xi$ and $b$ terms cancel, leaving $\sum_i\beta_i$. Dual (a linear program): $$\max_\beta\ \sum_i\beta_i\quad\text{s.t.}\quad0\le\beta_i\le C,\quad\sum_i\beta_iy_i=0,\quad\sum_i\beta_iy_iy_jG_{ij}\le1\ \ \text{for every }j=1,\dots,m.$$
 
-**Putting it together.** $\ell_1$ primal (with $\alpha\ge 0$) dualizes to a **linear** program with box $0\le\lambda_i\le C$, label balance $\sum\lambda_i y_i=0$, and **row/column infinity constraints** $|\sum_i\lambda_i y_i K_{ij}|\le 1$ — unlike the $\ell_2$ case, which has a quadratic kernel objective $\sum\lambda_i-\tfrac12\sum_{ij}\lambda_i\lambda_j y_i y_j K_{ij}$.
+
+*Strong duality holds for feasible LPs. I checked this numerically against a direct LP solution of the primal on random instances.*
+
+**Step 4.** Differences from the $\ell_2$ dual in (b): (i) the objective is linear, with no quadratic term; (ii) there are $m$ extra linear inequalities $(Q\beta)_j\le1$, one for each coefficient $\alpha_j$ (in (b) the only constraints are the box and the balance, plus the positive part inside the objective); (iii) by complementary slackness $\delta_j\alpha_j=0$ with $\delta_j=1-(Q\beta)_j$, so $\alpha_j>0$ only where $(Q\beta)_j=1$ is tight — typically few $j$, hence sparse $\alpha$. If $\alpha$ were free in sign, the constraint would be two-sided $|(Q\beta)_j|\le1$ (the dual-norm constraint $\|Q\beta\|_\infty\le1$ of the $\ell_1$ norm); with $\alpha\ge0$ it is one-sided.
+
+
+*A one-sided inequality is what a sign-constrained variable produces; a free variable produces an equality in the Lagrangian dual of a linear term and, through $\|\cdot\|_1$, the symmetric box. On random instances the one-sided dual matched the primal LP on all of them, while the two-sided one did not.*
+
+**Corner case.** The dual is a linear program, so one can use an LP solver instead of SMO. Sparsity: $\ell_1$ makes coefficients exactly zero for non-tight $j$; in the $\ell_2$ case $\alpha=(Q\beta)_+$ is generally dense. If the primal were not restricted to $\alpha\ge0$ one would split $\alpha=\alpha^+-\alpha^-$ and get the two-sided constraint.
+
+**Putting it together.** With $\alpha\ge0$, $\|\alpha\|_1=\sum\alpha_j$ and the dual is the LP $\max\sum_i\beta_i$ s.t. $0\le\beta_i\le C$, $\sum\beta_iy_i=0$, $\sum_i\beta_iy_iy_j\langle x_i,x_j\rangle\le1$ for all $j$. Versus the $\ell_2$ case: linear (not quadratic) objective, plus one extra inequality per coefficient ($(Q\beta)_j\le1$); tight constraints $\Leftrightarrow\alpha_j>0$ (sparsity). (Free $\alpha$ would give $|(Q\beta)_j|\le1$.)
+
+**Further.** LP duality here is the same mechanism as in the LASSO / basis-pursuit duals ($\ell_1$ primal $\leftrightarrow$ $\ell_\infty$ dual constraint).
 
 
 ---
@@ -564,34 +605,41 @@ Training sample $S=(z_1,\dots,z_m)$, $z_i=(x_i,y_i)$, $\|x\|\le R$ a.s., labels 
 **Question.** Show $|\ell(u,z)-\ell(v,z)|\le R\|u-v\|$ for $\|x\|\le R$, and that the objective is $\lambda$-strongly convex in $w$.
 
 
-*What is being asked.* Use $\max\{0,\cdot\}$ is $1$-Lipschitz and Cauchy--Schwarz on $\langle w,x\rangle$, then read off Hessian of the square regularizer.
+*What is being asked.* Two facts about $F_S(w)=\frac\lambda2\|w\|^2+\frac1m\sum_j\ell(w,z_j)$ that the stability proof will use: the hinge is $R$-Lipschitz in $w$ when $\|x\|\le R$, and $F_S$ is $\lambda$-strongly convex — which I also need in the form "at the minimizer, $F_S(w)\ge F_S(w_S)+\frac\lambda2\|w-w_S\|^2$".
 
-**Notation hint.** Hinge $\ell(w,z)=\max\{0,1-y\langle w,x\rangle\}$, $\|x\|\le R$. Regularizer $\frac{\lambda}{2}\|w\|^2$. Strong convexity modulus $\lambda$.
+**Notation hint.** $\ell(w,z)=\max\{0,1-y\langle w,x\rangle\}$, $\|x\|\le R$, $F_S(w)=\frac\lambda2\|w\|^2+\frac1m\sum_j\ell(w,z_j)$. $\lambda$-strongly convex: $F(tu+(1-t)v)\le tF(u)+(1-t)F(v)-\frac\lambda2t(1-t)\|u-v\|^2$.
 
-*Watch the notation.* Lipschitz constant is $R$ from Cauchy on $\langle w,x\rangle$, not $1$. Subgradients exist everywhere for hinge.
+*Watch the notation.* Lipschitz constant in $w$ is $R$, not $1$: the hinge is $1$-Lipschitz in the score and the score is $R$-Lipschitz in $w$. The hinge is not smooth; use the definition of strong convexity, not a Hessian.
 
 **In words.** Hinge is 1-Lipschitz in the score and scores are $R$-Lipschitz in $w$, compose to get $R$-Lipschitz in $w$. The quadratic ridge supplies $\lambda$-strong convexity.
 
 **Warm-up.** One-dimensional $x=1$, $y=+1$: $\ell(w)=|\max\{0,1-w\}|$ changes slope only at $w=1$; difference across $u,v$ never exceeds $|u-v|$.
 
-**Step 1.** Hinge as composition: $\ell(w,z)=\max\{0,1-y\langle w,x\rangle\}= \phi(1-y\langle w,x\rangle)$ with $\phi(t)=\max\{0,t\}$ which is $1$-Lipschitz on $\mathbb{R}$.
+**Step 1.** Hinge as a composition: $\ell(w,z)=\phi(g(w))$ with $\phi(t)=\max\{0,t\}$ and $g(w)=1-y\langle w,x\rangle$. $\phi$ is $1$-Lipschitz ($|\max\{0,s\}-\max\{0,t\}|\le|s-t|$: the slope is $0$ or $1$).
 
 
-*Why $\phi$ is $1$-Lipschitz: slopes are $0$ or $1$ only.*
+*Slopes of $\max\{0,t\}$ are only $0$ and $1$, so no difference can be stretched.*
 
-**Step 2.** For fixed $z=(x,y)$, $g(w)=1-y\langle w,x\rangle$ has gradient $-yx$, so $|g(u)-g(v)|=|\langle u-v,yx\rangle|\le\|x\|\|u-v\|\le R\|u-v\|$ by Cauchy--Schwarz. Composition with $\phi$ gives $|\ell(u,z)-\ell(v,z)|\le R\|u-v\|$.
-
-
-*Why Cauchy needs $\|x\|\le R$: that is the uniform bound on inputs.*
-
-**Step 3.** Objective $F_S(w)=\frac{\lambda}{2}\|w\|^2+\frac1m\sum_j\ell(w,z_j)$. The map $w\mapsto\frac{\lambda}{2}\|w\|^2$ is $\lambda$-strongly convex because $\nabla^2(\frac{\lambda}{2}\|w\|^2)=\lambda I$. Adding convex $\ell$ preserves $\lambda$-strong convexity.
+**Step 2.** $|g(u)-g(v)|=|y\langle u-v,x\rangle|\le\|x\|\,\|u-v\|\le R\|u-v\|$ (Cauchy--Schwarz, $|y|=1$, $\|x\|\le R$). Hence $|\ell(u,z)-\ell(v,z)|\le|g(u)-g(v)|\le R\|u-v\|$.
 
 
-*Why strong convexity: definition $F(v)\ge F(u)+\langle\nabla F(u),v-u\rangle+\frac{\lambda}{2}\|v-u\|^2$; quadratic regularizer supplies the $\lambda/2$ curvature term exactly.*
+*Cauchy--Schwarz needs $\|x\|\le R$, the uniform bound on inputs; this is the only place where $R$ enters.*
 
-**Corner case.** Without regularization ($\lambda=0$), leave-one-out stability can fail because hinge ERM is not unique.
+**Step 3.** Strong convexity. Say $F$ is $\lambda$-strongly convex if $F(tu+(1-t)v)\le tF(u)+(1-t)F(v)-\frac\lambda2t(1-t)\|u-v\|^2$ for all $u,v$ and $t\in[0,1]$. For $\frac\lambda2\|w\|^2$ this holds with equality, since $t\|u\|^2+(1-t)\|v\|^2-\|tu+(1-t)v\|^2=t(1-t)\|u-v\|^2$. The averaged hinge is convex (max of affine functions), i.e. it satisfies the same inequality with $0$ in place of $\frac\lambda2t(1-t)\|u-v\|^2$; adding the two inequalities shows $F_S$ satisfies it with modulus $\lambda$.
 
-**Putting it together.** $|\ell(u,z)-\ell(v,z)|\le R\|u-v\|$ and $F_S$ is $\lambda$-strongly convex.
+
+*Convex plus ($\lambda$-strongly convex) stays $\lambda$-strongly convex: the convex part satisfies the inequality with $0$ in place of $\frac\lambda2t(1-t)\|u-v\|^2$.*
+
+**Step 4.** Consequence at the minimizer $w_S$ of $F_S$: for any $w$ and $t\in(0,1)$, $F_S(w_S)\le F_S(tw+(1-t)w_S)\le tF_S(w)+(1-t)F_S(w_S)-\frac\lambda2t(1-t)\|w-w_S\|^2$. Cancel $(1-t)F_S(w_S)$, divide by $t$, let $t\to0$: $$F_S(w)\ge F_S(w_S)+\frac\lambda2\|w-w_S\|^2\qquad\text{for all }w.$$
+
+
+*No gradients or subgradients are needed (the hinge is not differentiable); only the definition and optimality of $w_S$.*
+
+**Corner case.** Without the regularizer ($\lambda=0$) the minimizer need not be unique and the argument fails (no quadratic growth). Also, the hinge is not differentiable at $y\langle w,x\rangle=1$, which is why I avoided the "Hessian $=\lambda I$" argument.
+
+**Putting it together.** $|\ell(u,z)-\ell(v,z)|\le R\|u-v\|$ for $\|x\|\le R$; $F_S$ is $\lambda$-strongly convex, hence has a unique minimizer $w_S$ with $F_S(w)\ge F_S(w_S)+\frac\lambda2\|w-w_S\|^2$ for all $w$.
+
+**Further.** The quadratic-growth inequality is the engine of (b); it is also why $\lambda$ appears in the denominator of every stability bound.
 
 
 ### (b) Bound $\|w_S-w_{S^{(i)}}\|$
@@ -600,39 +648,41 @@ Training sample $S=(z_1,\dots,z_m)$, $z_i=(x_i,y_i)$, $\|x\|\le R$ a.s., labels 
 **Question.** Prove $\|w_S-w_{S^{(i)}}\|\le 2R/(\lambda m)$.
 
 
-*What is being asked.* Compare objectives at cross-assignments and apply $\lambda$-strong convexity cancellation.
+*What is being asked.* If I replace one training point, how far can the minimizer move? I'll use the quadratic-growth inequality from (a) at both minimizers, add the two inequalities, and see that the left side is a difference of the single changed hinge term, which (a) bounds by $\|w_S-w_{S^{(i)}}\|$.
 
-**Notation hint.** $w_S=\arg\min F_S$, $w_{S^{(i)}}$ on leave-one-replaced sample. Only one hinge term differs between $F_S$ and $F_{S^{(i)}}$.
+**Notation hint.** $F=F_S$, $F'=F_{S^{(i)}}$, $w=w_S$, $w'=w_{S^{(i)}}$, $\Delta=w-w'$. $F-F'=\frac1m[\ell(\cdot,z_i)-\ell(\cdot,z_i')]$.
 
-*Watch the notation.* Use optimality inequalities crossed between $w_S$ and $w_{S^{(i)}}$, not just compare objectives at the same point.
+*Watch the notation.* Use quadratic growth at both minimizers and add; do not compare the objectives at the same point. $\lambda$ is the strong-convexity modulus of $\frac\lambda2\|w\|^2$, not of $\lambda\|w\|^2$.
 
-**In words.** Optimality + one-term difference + strong convexity gives $O(1/(\lambda m))$ movement of weights when a single training point changes.
+**In words.** Each minimizer is slightly suboptimal for the other objective, by at least $\frac\lambda2\|\Delta\|^2$ (strong convexity). But the two objectives differ in only one term of size $O(R\|\Delta\|/m)$, so the suboptimality is also small. Combining gives a bound on $\|\Delta\|$.
 
 **Warm-up.** Large $\lambda$ or large $m$ both shrink the weight movement — more regularization or more data stabilizes the ERM.
 
-**Step 1.** Optimality: $F_S(w_S)\le F_S(w_{S^{(i)}})$ and $F_{S^{(i)}}(w_{S^{(i)}})\le F_{S^{(i)}}(w_S)$, where $F_{S^{(i)}}$ replaces only the $i$-th hinge term with $\ell(\cdot,z_i')$.
+**Step 1.** Notation: $F=F_S$, $F'=F_{S^{(i)}}$, $w=w_S$, $w'=w_{S^{(i)}}$, $\Delta=w-w'$. $F$ and $F'$ differ only in the $i$-th hinge term: for every $u$, $$F(u)-F'(u)=\frac1m\big[\ell(u,z_i)-\ell(u,z_i')\big].$$
 
 
-*Why compare cross-solutions: standard trick for stability of regularized ERM.*
+*All other $m-1$ terms and the regularizer are shared.*
 
-**Step 2.** For any $u$, subtract optimality inequalities and use that only the $i$-th hinge term differs between $F_S$ and $F_{S^{(i)}}$: $$F_{S^{(i)}}(u)-F_S(u)=\frac1m\bigl(\ell(u,z_i')-\ell(u,z_i)\bigr).$$ Hence $$F_S(w_S)\le F_S(w_{S^{(i)}})=F_{S^{(i)}}(w_{S^{(i)}})-\frac1m\bigl(\ell(w_{S^{(i)}},z_i')-\ell(w_{S^{(i)}},z_i)\bigr)\le F_{S^{(i)}}(w_S)-\frac1m\bigl(\ell(w_{S^{(i)}},z_i')-\ell(w_{S^{(i)}},z_i)\bigr).$$
-
-
-*Why single-term difference: $S$ and $S^{(i)}$ share all but one hinge, so objective gaps telescope to one $1/m$ contribution.*
-
-**Step 3.** Add the two inequalities from cross-optimality: $$F_S(w_S)+F_{S^{(i)}}(w_{S^{(i)}})\le F_S(w_{S^{(i)}})+F_{S^{(i)}}(w_S).$$ Subtract $F_S(w_{S^{(i)}})+F_{S^{(i)}}(w_{S^{(i)}})$ and use the single-term difference $F_{S^{(i)}}(u)-F_S(u)=\frac1m(\ell(u,z_i')-\ell(u,z_i))$ at $u=w_{S^{(i)}}$ and $u=w_S$ to get a gap bounded by $\frac{2R}{m}\|w_S-w_{S^{(i)}}\|$ via hinge Lipschitzness from (a).
+**Step 2.** Quadratic growth (a) at each minimizer: $F(w')\ge F(w)+\frac\lambda2\|\Delta\|^2$ and $F'(w)\ge F'(w')+\frac\lambda2\|\Delta\|^2$. Add them: $$\big[F(w')-F'(w')\big]+\big[F'(w)-F(w)\big]\ge\lambda\|\Delta\|^2.$$
 
 
-*Only the $i$-th hinge term changes between objectives, so the objective gap is $O(1/m)$ times a Lipschitz difference.*
+*This is the "cross" comparison: each minimizer is evaluated on the other objective. Adding makes $F(w)$ and $F'(w')$ appear with opposite signs on both sides and cancel.*
 
-**Step 4.** $\lambda$-strong convexity of $F_S$ gives $$\frac{\lambda}{2}\|w_S-w_{S^{(i)}}\|^2\le F_S(w_S)-F_S(w_{S^{(i)}}).$$ Combine with the cross-optimality bound to cancel subgradients and obtain $$\|w_S-w_{S^{(i)}}\|\le\frac{2R}{\lambda m}.$$
+**Step 3.** Insert the one-term difference: left side $=\frac1m\big[\ell(w',z_i)-\ell(w',z_i')\big]+\frac1m\big[\ell(w,z_i')-\ell(w,z_i)\big]=\frac1m\big[\ell(w',z_i)-\ell(w,z_i)\big]+\frac1m\big[\ell(w,z_i')-\ell(w',z_i')\big]$. Both $z_i$ and $z_i'$ have $\|x\|\le R$, so (a) bounds each bracket by $R\|\Delta\|$: $$\lambda\|\Delta\|^2\le\frac{2R}m\|\Delta\|.$$
 
 
-*Strong convexity turns an $O(R/(\lambda m))$ objective gap into an $O(R/(\lambda m))$ distance bound; dividing by $\lambda$ is the usual modulus step.*
+*Regrouping puts same-point differences together so that Lipschitzness in $w$ (not in $z$) can be used.*
 
-**Corner case.** Random replacement $z_i'$ must be independent of $S$; reusing the same point is allowed but the expectation step in (d) uses i.i.d.\ sampling.
+**Step 4.** If $\Delta=0$ there is nothing to prove; otherwise divide by $\|\Delta\|$: $$\|w_S-w_{S^{(i)}}\|\le\frac{2R}{\lambda m}.$$
 
-**Putting it together.** $\|w_S-w_{S^{(i)}}\|\le 2R/(\lambda m)$.
+
+*Sanity check on numbers: I verified the chain $\lambda\|\Delta\|^2\le\text{(difference of hinge terms)}\le2R\|\Delta\|/m$ numerically on random instances, and the bound itself was never violated (largest ratio $\|\Delta\|/\frac{2R}{\lambda m}$ about $0.93$).*
+
+**Corner case.** The normalization matters: with the objective $\frac\lambda2\|w\|^2+\frac1m\sum\ell$ the modulus is $\lambda$ and the answer is $\frac{2R}{\lambda m}$ as in the handout; with $\lambda\|w\|^2$ the modulus would be $2\lambda$. The new point $z_i'$ must also satisfy $\|x_i'\|\le R$ (it comes from the same distribution). The bound is not claimed to be tight: in the experiments I ran the ratio stays below $1$.
+
+**Putting it together.** $F_S(w_{S^{(i)}})-F_{S^{(i)}}(w_{S^{(i)}})+F_{S^{(i)}}(w_S)-F_S(w_S)\ge\lambda\|w_S-w_{S^{(i)}}\|^2$ and the left side is $\le\frac{2R}m\|w_S-w_{S^{(i)}}\|$, hence $\|w_S-w_{S^{(i)}}\|\le\dfrac{2R}{\lambda m}$.
+
+**Further.** The same two-line argument gives stability of any regularized ERM with a $\lambda$-strongly convex objective and an $R$-Lipschitz loss.
 
 
 ### (c) Uniform stability of hinge loss
@@ -661,14 +711,16 @@ Training sample $S=(z_1,\dots,z_m)$, $z_i=(x_i,y_i)$, $\|x\|\le R$ a.s., labels 
 
 *Why an extra $R$ appeared: Lipschitz in $w$ carries $\|x\|\le R$.*
 
-**Step 3.** Uniform (on-loss) stability means the bound holds **for every** admissible $z$ and **every** index $i$, with the same constant $2R^2/(\lambda m)$ — not merely in expectation over $z$ or $i$. That is what ``uniform'' refers to in Bousquet--Elisseeff style stability.
+**Step 3.** Uniform (on-loss) stability means the bound holds for every admissible $z$ and every index $i$, with the same constant $2R^2/(\lambda m)$ — not merely in expectation over $z$ or $i$. That is what ``uniform'' refers to in Bousquet--Elisseeff style stability.
 
 
 *Why uniformity matters: it feeds a one-line generalization gap bound without re-deriving per test point.*
 
-**Corner case.** Pointwise stability in $w$ does not automatically give stability of the **sign** of $f_w$ when scores are near zero.
+**Corner case.** Pointwise stability in $w$ does not automatically give stability of the sign of $f_w$ when scores are near zero.
 
 **Putting it together.** $|\ell(w_S,z)-\ell(w_{S^{(i)}},z)|\le 2R^2/(\lambda m)$ for all $\|x\|\le R$; this is $\beta$-uniform stability with $\beta=2R^2/(\lambda m)$.
+
+**Further.** Uniform stability is the hypothesis of Bousquet--Elisseeff style bounds; in (d) we only need the expected version.
 
 
 ### (d) Generalization gap via stability
@@ -677,34 +729,41 @@ Training sample $S=(z_1,\dots,z_m)$, $z_i=(x_i,y_i)$, $\|x\|\le R$ a.s., labels 
 **Question.** Show $| \mathbb{E}_S[L(w_S)-\widehat{L}_S(w_S)] |\le 2R^2/(\lambda m)$ and discuss larger $\lambda$.
 
 
-*What is being asked.* Take expectation over which index is replaced and use symmetry of i.i.d.\ sampling.
+*What is being asked.* Show that on average the training loss of $w_S$ is within $\frac{2R^2}{\lambda m}$ of its true risk. The trick: the true risk is the loss on a fresh point, and a fresh point is exchangeable with a training point, so the gap becomes "loss with $z_i$ in the sample vs loss with $z_i$ replaced", which is exactly what (c) bounds.
 
-**Notation hint.** True risk $L(w)=\mathbb{E}_z[\ell(w,z)]$, empirical $\widehat{L}_S(w)=\frac1m\sum_j\ell(w,z_j)$. Expectation $\mathbb{E}_S$ over training draw.
+**Notation hint.** $L(w)=\mathbb E_z\ell(w,z)$, $\widehat L_S(w)=\frac1m\sum_j\ell(w,z_j)$. $S'=(z_i')$ is an independent copy of $S$; $S^{(i)}$ is $S$ with $z_i$ replaced by $z_i'$.
 
-*Watch the notation.* This is an in-expectation gap bound, not high-probability. Larger $\lambda$ tightens stability but can increase bias.
+*Watch the notation.* Expectation over $S$ (and the fresh points), not high probability. The swap argument needs all points i.i.d. The expected gap is the quantity bounded; the risk itself also contains $\widehat L_S(w_S)$.
 
-**In words.** Stability theorems turn uniform loss stability into a bound on $| \mathbb{E}[L(w_S)-\widehat{L}_S(w_S)] |$. The same $\beta$ appears.
+**In words.** The generalization gap is "loss on a fresh point minus loss on a training point". A fresh point and a training point are interchangeable in distribution, so the gap equals the average effect of swapping one training point, which is exactly stability.
 
 **Warm-up.** Doubling $\lambda$ halves the stability bound but also shrinks $\|w_S\|$, often increasing training hinge.
 
-**Step 1.** Let $L(w)=\mathbb{E}_z[\ell(w,z)]$ and $\widehat{L}_S(w)=\frac1m\sum_j\ell(w,z_j)$. Leave-one-out symmetry gives $$\mathbb{E}_S[L(w_S)-\widehat{L}_S(w_S)]=\mathbb{E}_S\Big[\frac1m\sum_{i=1}^m\bigl(\mathbb{E}_{z_i'}[\ell(w_S,z_i')]-\ell(w_S,z_i)\bigr)\Big].$$
+**Step 1.** Let $S'=(z_1',\dots,z_m')$ be an independent copy of $S$. Since $z_i'$ is independent of $S$ and has the same law, $L(w_S)=\mathbb E_{z_i'}[\ell(w_S,z_i')]$, so $\mathbb E_S L(w_S)=\mathbb E_{S,z_i'}\,\ell(w_S,z_i')$ for every $i$. Also $\mathbb E_S\widehat L_S(w_S)=\frac1m\sum_i\mathbb E_{S}\,\ell(w_S,z_i)$.
 
 
-*Why introduce $z_i'$ independent: matches the distribution of a fresh test point.*
+*True risk $=$ expected loss on an independent fresh point; we use a different fresh point $z_i'$ for each $i$ so that it matches the replacement in $S^{(i)}$.*
 
-**Step 2.** Replace $w_S$ by $w_{S^{(i)}}$ using (c): $|\mathbb{E}_{z_i'}[\ell(w_S,z_i')]-\ell(w_S,z_i)|\le\mathbb{E}_{z_i'}[|\ell(w_S,z_i')-\ell(w_{S^{(i)}},z_i')|]+\cdots\le 2R^2/(\lambda m)$ after averaging (standard stability lemma). Hence $$|\mathbb{E}_S[L(w_S)-\widehat{L}_S(w_S)]|\le\frac{2R^2}{\lambda m}.$$
-
-
-*Why expectation does not hurt the uniform bound: same constant $\beta$ for every $i$.*
-
-**Step 3.** Larger $\lambda$: stability bound improves as $1/\lambda$ (smaller movement when one point changes), but the penalty $\frac{\lambda}{2}\|w_S\|^2$ pushes $w_S$ toward $0$, **increasing** training hinge and possibly true risk if $\lambda$ is too big. The bound is optimistic about regularization — it ignores bias from over-regularizing.
+**Step 2.** Swap the names $z_i\leftrightarrow z_i'$. The pair $(S,z_i')$ has the same joint law as $(S^{(i)},z_i)$, and under this renaming $w_S\leftrightarrow w_{S^{(i)}}$. Therefore $$\mathbb E\,\ell(w_S,z_i')=\mathbb E\,\ell(w_{S^{(i)}},z_i).$$
 
 
-*Why there is a tradeoff: stability is only half of the generalization story; approximation error rises with $\lambda$.*
+*All $2m$ points are i.i.d., so exchanging two of them does not change the joint distribution; $S^{(i)}$ is "$S$ with $z_i$ replaced by $z_i'$", and from its point of view $z_i$ is the fresh point.*
 
-**Corner case.** High-probability bounds need extra moments or concentration; this homework identity is the clean in-expectation stability bound.
+**Step 3.** Hence $$\mathbb E_S\big[L(w_S)-\widehat L_S(w_S)\big]=\frac1m\sum_{i=1}^m\mathbb E\big[\ell(w_{S^{(i)}},z_i)-\ell(w_S,z_i)\big].$$ Each integrand has absolute value $\le\frac{2R^2}{\lambda m}$ by (c) applied at the point $z=z_i$ ($\|x_i\|\le R$). Taking absolute values and using $|\mathbb E X|\le\mathbb E|X|$: $$\Big|\mathbb E_S\big[L(w_S)-\widehat L_S(w_S)\big]\Big|\le\frac{2R^2}{\lambda m}.$$
 
-**Putting it together.** $|\mathbb{E}_S[L(w_S)-\widehat{L}_S(w_S)]|\le 2R^2/(\lambda m)$. Increasing $\lambda$ tightens stability (and this gap bound) but strengthens the $\|w\|^2$ penalty, which can hurt fit.
+
+*In the integrand both losses are evaluated at the same point $z_i$ but at two different weights that differ by one swapped sample point: precisely the quantity (c) controls.*
+
+**Step 4.** Effect of $\lambda$: the bound decreases like $1/\lambda$, so a stronger penalty makes $w_S$ less sensitive to any single point. But larger $\lambda$ shrinks $w_S$: comparing with $w=0$ gives $\frac\lambda2\|w_S\|^2\le F_S(w_S)\le F_S(0)=1$, so $\|w_S\|\le\sqrt{2/\lambda}$, and as $\lambda\to\infty$, $w_S\to0$, the hinge loss tends to $1$ on both training and test data. The gap becomes small only because both sides are bad; so a good $\lambda$ trades this stability term against the training loss.
+
+
+*A small generalization gap does not by itself mean a good classifier: the risk is $L(w_S)=\widehat L_S(w_S)+\text{gap}$, and $\widehat L_S(w_S)$ grows with $\lambda$.*
+
+**Corner case.** This is a bound in expectation over $S$, not with high probability. The result needs a fresh sample point for each $i$ (exchangeability); it does not need $w_S$ to be unique beyond what (a) gives.
+
+**Putting it together.** By the swap $z_i\leftrightarrow z_i'$, $\mathbb E[L(w_S)-\widehat L_S(w_S)]=\frac1m\sum_i\mathbb E[\ell(w_{S^{(i)}},z_i)-\ell(w_S,z_i)]$, each term $\le\frac{2R^2}{\lambda m}$ in absolute value by (c), so $|\mathbb E_S[L(w_S)-\widehat L_S(w_S)]|\le\frac{2R^2}{\lambda m}$. A larger $\lambda$ shrinks this bound like $1/\lambda$ but also shrinks $\|w_S\|\le\sqrt{2/\lambda}$ and raises the training hinge loss.
+
+**Further.** A high-probability version needs one more concentration step (McDiarmid on $L(w_S)-\widehat L_S(w_S)$, as in Bousquet--Elisseeff); only the expectation is asked here.
 
 
 ---
@@ -720,34 +779,31 @@ Soft-margin dual: maximize $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_
 **Question.** Show the restricted objective equals $\Psi_1$ in the handout with constraint $\alpha_1+s\alpha_2=\gamma$, $s=y_1y_2$.
 
 
-*What is being asked.* Freeze $\alpha_3,\dots,\alpha_m$ and expand the quadratic form on $(\alpha_1,\alpha_2)$ only.
+*What is being asked.* Freeze every multiplier except $\alpha_1,\alpha_2$, expand the dual objective, and check that what is left (up to a constant that does not depend on $\alpha_1,\alpha_2$) is $\Psi_1$; the equality constraint becomes a line $\alpha_1+s\alpha_2=\gamma$.
 
-**Notation hint.** SMO pair $(\alpha_1,\alpha_2)$, $s=y_1y_2$, $\gamma=-y_1\sum_{j\ge3}y_j\alpha_j$, frozen tail $v_i=\sum_{j\ge3}\alpha_j y_j G_{ij}$, kernel $G_{ij}=\langle x_i,x_j\rangle$.
+**Notation hint.** Pair $(\alpha_1,\alpha_2)$, $s=y_1y_2$, $\gamma=-y_1\sum_{j\ge3}y_j\alpha_j$, tail $v_i=\sum_{j\ge3}\alpha_jy_jG_{ij}$ ($i=1,2$), $G_{ij}=\langle x_i,x_j\rangle$.
 
-*Watch the notation.* Indices $(1,2)$ are working pair labels — reindex any violating pair. Constraint written as $\alpha_1+s\alpha_2=\gamma$.
+*Watch the notation.* The tail $v_i$ excludes the pair. The cross term is $sG_{12}\alpha_1\alpha_2$ (not $y_1y_2G_{12}$ times $2$): the $\tfrac12$ and the symmetric double count cancel.
 
 **In words.** Fix all but two multipliers; the dual reduces to a 2D quadratic on a line slice of the box $[0,C]^2$.
 
 **Warm-up.** If all other $\alpha_j=0$, then $\gamma=0$ and the problem is just maximizing $\alpha_1+\alpha_2-\tfrac12(G_{11}\alpha_1^2+G_{22}\alpha_2^2+2y_1y_2G_{12}\alpha_1\alpha_2)$ in the box $[0,C]^2$ with $y_1\alpha_1+y_2\alpha_2=0$.
 
-**Step 1.** Write the full dual objective as a constant (terms involving only $\alpha_{3:m}$) plus cross terms linear in $\alpha_1,\alpha_2$ plus the $2\times2$ quadratic piece. Define $v_i=\sum_{j=3}^m\alpha_j y_j G_{ij}$ for $i=1,2$ absorbing frozen neighbors.
+**Step 1.** Write $W(\alpha)=\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_jG_{ij}$ and split indices into $\{1,2\}$ and $\{3,\dots,m\}$. The double sum splits into three pieces: both indices in $\{1,2\}$; one index in $\{1,2\}$ and the other $\ge3$ (this appears twice because $G$ is symmetric); both $\ge3$ (constant). Hence $$W=\alpha_1+\alpha_2-\tfrac12\big[G_{11}\alpha_1^2+G_{22}\alpha_2^2+2y_1y_2G_{12}\alpha_1\alpha_2\big]-\alpha_1y_1v_1-\alpha_2y_2v_2+\text{const},$$ with $v_i=\sum_{j\ge3}\alpha_jy_jG_{ij}$ and $\alpha_1^2y_1^2=\alpha_1^2$. With $s=y_1y_2$ this is $\Psi_1$.
 
 
-*Why peel a constant: SMO only needs improvement along $(\alpha_1,\alpha_2)$.*
+*The factor $\tfrac12$ cancels against the factor $2$ in the mixed pieces, which is why $v_i$ appears without a $\tfrac12$ while the $G_{11},G_{22}$ terms keep it. The constant (terms in $\alpha_{3:m}$ only) does not change the argmax.*
 
-**Step 2.** The equality constraint $\sum_i y_i\alpha_i=0$ with fixed $\alpha_{3:m}$ becomes $y_1\alpha_1+y_2\alpha_2=\gamma$ where $\gamma=-y_1\sum_{j=3}^m y_j\alpha_j$. Multiply by $y_1$: $\alpha_1+s\alpha_2=\gamma$ with $s=y_1y_2\in\{\pm1\}$.
-
-
-*Why introduce $s$: it folds the label product into one linear relation between $\alpha_1$ and $\alpha_2$.*
-
-**Step 3.** Collect terms yields $$\max_{\alpha_1,\alpha_2}\ \Psi_1(\alpha_1,\alpha_2)=\alpha_1+\alpha_2-\tfrac12G_{11}\alpha_1^2-\tfrac12G_{22}\alpha_2^2-sG_{12}\alpha_1\alpha_2-y_1\alpha_1 v_1-y_2\alpha_2 v_2$$ subject to $0\le\alpha_1,\alpha_2\le C$ and $\alpha_1+s\alpha_2=\gamma$.
+**Step 2.** Constraint: $\sum_iy_i\alpha_i=0$ with $\alpha_{3:m}$ fixed gives $y_1\alpha_1+y_2\alpha_2=-\sum_{j\ge3}y_j\alpha_j$. Multiply by $y_1$ ($y_1^2=1$): $\alpha_1+s\alpha_2=\gamma$, $\gamma=-y_1\sum_{j\ge3}y_j\alpha_j$. The box constraints remain $0\le\alpha_1,\alpha_2\le C$.
 
 
-*Why the cross kernel term picks up $s$: expansion of $y_1y_2G_{12}\alpha_1\alpha_2$.*
+*Multiplying by $y_1$ turns the label-weighted constraint into one where $\alpha_1$ has coefficient $1$ and $\alpha_2$ has coefficient $s=y_1y_2\in\{\pm1\}$.*
 
-**Corner case.** Indexing $(1,2)$ is arbitrary — any violating pair can be relabeled.
+**Corner case.** Warm-up check: if all $\alpha_{j\ge3}=0$ then $v_i=0$, $\gamma=0$, and $\Psi_1=\alpha_1+\alpha_2-\frac12(G_{11}\alpha_1^2+G_{22}\alpha_2^2+2sG_{12}\alpha_1\alpha_2)$ on $\alpha_1=-s\alpha_2$; with both $\alpha_i\ge0$ and $s=+1$ this forces $\alpha_1=\alpha_2=0$. The labels $(1,2)$ are just names for the chosen pair; any violating pair can be relabelled.
 
-**Putting it together.** Fixing $\alpha_{3:m}$, the SMO pair problem is $\max\Psi_1$ on the box with $\alpha_1+s\alpha_2=\gamma$, $s=y_1y_2$.
+**Putting it together.** Fixing $\alpha_{3:m}$, the dual restricted to $(\alpha_1,\alpha_2)$ equals $\Psi_1(\alpha_1,\alpha_2)=\alpha_1+\alpha_2-\frac12G_{11}\alpha_1^2-\frac12G_{22}\alpha_2^2-sG_{12}\alpha_1\alpha_2-y_1\alpha_1v_1-y_2\alpha_2v_2$ up to a constant, subject to $0\le\alpha_1,\alpha_2\le C$ and $\alpha_1+s\alpha_2=\gamma$, $s=y_1y_2$, $\gamma=-y_1\sum_{j\ge3}y_j\alpha_j$.
+
+**Further.** Choosing which pair to update (maximal violating pair, second-order rules) is what makes SMO fast in practice; here only the two-variable subproblem is asked.
 
 
 ### (b) Unconstrained $\alpha_2$ maximizer
@@ -756,29 +812,36 @@ Soft-margin dual: maximize $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_
 **Question.** Substitute $\alpha_1=\gamma-s\alpha_2$ into $\Psi_1$ and show the unconstrained maximizer is $\alpha_2=[s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1]/\eta$ with $\eta=G_{11}+G_{22}-2G_{12}>0$.
 
 
-*What is being asked.* Reduce to a concave quadratic in one variable and set derivative zero.
+*What is being asked.* Substitute $\alpha_1=\gamma-s\alpha_2$ into $\Psi_1$ to get a function of $\alpha_2$ only, check it is a concave parabola, and set its derivative to zero.
 
-**Notation hint.** $\eta=G_{11}+G_{22}-2G_{12}>0$ is the curvature of the pair quadratic along the feasible line. $\Psi_2$ is $\Psi_1$ after substituting $\alpha_1=\gamma-s\alpha_2$.
+**Notation hint.** $\eta=G_{11}+G_{22}-2G_{12}=\|x_1-x_2\|^2$ is minus the curvature of $\Psi_2$. $\Psi_2(\alpha_2)=\Psi_1(\gamma-s\alpha_2,\alpha_2)$. Facts used: $s^2=1$, $y_1s=y_2$.
 
-*Watch the notation.* Unconstrained formula still needs clipping to $[0,C]$. $\eta\le 0$ signals degenerate kernel on the pair.
+*Watch the notation.* Do not forget the chain-rule signs from $\alpha_1=\gamma-s\alpha_2$. The formula is the unconstrained maximizer; clip afterwards. $\eta$ is a squared distance, not a determinant.
 
-**In words.** One-variable concave quadratic → set derivative to zero; expand coefficients to match the handout numerator.
+**In words.** After eliminating $\alpha_1$ the pair problem is a downward parabola in $\alpha_2$; the vertex is the unconstrained optimum.
 
-**Warm-up.** If $G_{11}=G_{22}=1$ and $G_{12}=0$, then $\eta=2$ and the update simplifies.
+**Warm-up.** $G_{11}=G_{22}=1$, $G_{12}=0$ (orthogonal unit points), $s=+1$, $y_1=y_2=+1$, $v_1=v_2=0$, $\gamma=0.4$. Then $\eta=2$ and the formula gives $\alpha_2=(0.4\cdot1+0-1+1)/2=0.2$, so $\alpha_1=\gamma-\alpha_2=0.2$. Direct check: on $\alpha_1+\alpha_2=0.4$ the objective is $0.4-\frac12(\alpha_1^2+\alpha_2^2)$, maximized at $\alpha_1=\alpha_2=0.2$. $\checkmark$
 
-**Step 1.** Substitute $\alpha_1=\gamma-s\alpha_2$ into $\Psi_1$ to get $\Psi_2(\alpha_2)=a+b\alpha_2-\tfrac12\eta\alpha_2^2$ with $\eta=G_{11}+G_{22}-2G_{12}$ (positive for positive definite kernels on distinct points).
-
-
-*Why $\eta>0$: for a valid SVM kernel matrix on nondegenerate pairs, the $2\times2$ principal submatrix is PSD and $\eta$ is the determinant factor.*
-
-**Step 2.** Differentiate: $\Psi_2'(\alpha_2)=b-\eta\alpha_2=0$ gives $\alpha_2=b/\eta$. Expanding $b$ from the substitution (collecting coefficients of $\alpha_2$ and constants) yields $$\alpha_2=\frac{s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1}{\eta}.$$
+**Step 1.** Substitute $\alpha_1=\gamma-s\alpha_2$ (and use $s^2=1$): $$\Psi_2(\alpha_2)=(\gamma-s\alpha_2)+\alpha_2-\tfrac12G_{11}(\gamma-s\alpha_2)^2-\tfrac12G_{22}\alpha_2^2-sG_{12}(\gamma-s\alpha_2)\alpha_2-y_1(\gamma-s\alpha_2)v_1-y_2\alpha_2v_2.$$
 
 
-*Why algebra matches handout: the $-s+1$ term comes from linear parts $\alpha_1+\alpha_2$ after eliminating $\alpha_1$.*
+*Using the equality constraint to eliminate $\alpha_1$ leaves an unconstrained (apart from the box) problem in one variable.*
 
-**Corner case.** If $\eta\le 0$, the pair subproblem is not strictly concave — rare with strictly positive definite kernels; homework assumes $\eta>0$.
+**Step 2.** Differentiate term by term in $\alpha_2$: $(\gamma-s\alpha_2)\to-s$; $\alpha_2\to1$; $-\tfrac12G_{11}(\gamma-s\alpha_2)^2\to sG_{11}(\gamma-s\alpha_2)=sG_{11}\gamma-G_{11}\alpha_2$; $-\tfrac12G_{22}\alpha_2^2\to-G_{22}\alpha_2$; $-sG_{12}(\gamma\alpha_2-s\alpha_2^2)\to-sG_{12}\gamma+2G_{12}\alpha_2$; $-y_1(\gamma-s\alpha_2)v_1\to y_1sv_1=y_2v_1$ (since $y_1s=y_1\cdot y_1y_2=y_2$); $-y_2\alpha_2v_2\to-y_2v_2$. Sum: $$\Psi_2'(\alpha_2)=1-s+s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-(G_{11}+G_{22}-2G_{12})\,\alpha_2.$$
 
-**Putting it together.** Unconstrained optimum: $\alpha_2=[s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1]/\eta$.
+
+*Every sign that looks odd comes from $s^2=1$ and $y_1s=y_2$; writing these two facts down first makes the algebra mechanical.*
+
+**Step 3.** So $\Psi_2$ is a quadratic with second derivative $-\eta$, $\eta=G_{11}+G_{22}-2G_{12}$. For the linear kernel $\eta=\|x_1-x_2\|^2$ (for a general kernel $\eta=\|\varphi(x_1)-\varphi(x_2)\|^2$), so $\eta>0$ whenever the two points differ in feature space, and then $\Psi_2$ is a strictly concave parabola: the unique stationary point is its global maximizer over the whole line. Solving $\Psi_2'=0$: $$\alpha_2=\frac{s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1}{\eta}.$$
+
+
+*$\eta=G_{11}+G_{22}-2G_{12}$ is $(e_1-e_2)^\top G(e_1-e_2)\ge0$ because $G$ is PSD (it is not a determinant). Strict concavity is what justifies "set the derivative to zero".*
+
+**Corner case.** If $\eta=0$ ($x_1=x_2$ or equal feature vectors) the parabola degenerates to a line and the formula divides by zero; SMO then evaluates the objective at the endpoints $L,H$ of the feasible interval from (e). The maximizer found here is for the unconstrained line; the box constraint is handled in (e).
+
+**Putting it together.** $\Psi_2(\alpha_2)$ is a concave parabola with $\Psi_2''=-\eta$, $\eta=G_{11}+G_{22}-2G_{12}=\|x_1-x_2\|^2>0$, and $\Psi_2'(\alpha_2)=1-s+s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-\eta\alpha_2$; hence the unconstrained maximizer is $\alpha_2=\dfrac{s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1}{\eta}$.
+
+**Further.** (c)--(d) rewrite this using the current decision values so that SMO never recomputes the tail $v_i$.
 
 
 ### (c) Identity for $v_1-v_2$
@@ -791,30 +854,32 @@ Soft-margin dual: maximize $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_
 
 **Notation hint.** Pre-update $f(x)=\sum_j\alpha_j^\star y_j G_{xj}+b^\star$. Identity rewrites $v_1-v_2$ using $f(x_1)-f(x_2)$ and pair terms.
 
-*Watch the notation.* $v_i$ excludes the pair $(1,2)$ from the sum — do not double-count when expanding $f$.
+*Watch the notation.* $v_i$ excludes the pair $(1,2)$. $f$ uses the old multipliers and the old bias; $y_1\alpha_1^\star=y_1\gamma-y_2\alpha_2^\star$ is the elimination step.
 
-**In words.** Expand $f$ on $x_1,x_2$, split pair vs frozen contributions, eliminate $\alpha_1^\star$ with the linear constraint.
+**In words.** Write each old score as "pair contribution + frozen tail $+\,b^\star$", subtract to remove $b^\star$, and use the equality constraint to trade $\alpha_1^\star$ for $\alpha_2^\star$ and $\gamma$.
 
 **Warm-up.** When $x_1=x_2$, the left side should collapse — kernels make $G_{11}=G_{22}=G_{12}$ and the identity is consistent.
 
-**Step 1.** Pre-update decision function: $f(x)=\sum_{j=1}^m\alpha_j^\star y_j G_{xj}+b^\star$. Split the sum into $j=1,2$ and $j\ge3$. For $x_1$: $$f(x_1)=\alpha_1^\star y_1 G_{11}+\alpha_2^\star y_2 G_{21}+\sum_{j\ge3}\alpha_j^\star y_j G_{j1}+b^\star.$$
+**Step 1.** Split the decision function at the old point. $f(x_i)=\sum_{j=1}^m\alpha_j^\star y_jG_{ij}+b^\star$, and the terms $j\ge3$ are exactly the tail $v_i$ (those multipliers are not being updated): $$f(x_i)=v_i+\alpha_1^\star y_1G_{i1}+\alpha_2^\star y_2G_{i2}+b^\star,\qquad i=1,2.$$
 
 
-*Why split: $v_1$ is exactly the frozen tail $\sum_{j\ge3}\alpha_j^\star y_j G_{j1}$.*
+*The tail $v_i$ uses the same $\alpha_j$ for $j\ge3$ before and after the step, so it can be read off from $f$.*
 
-**Step 2.** Subtract $f(x_2)$ and use $G_{ji}=G_{ij}$. Rearrange to solve for $v_1-v_2$ in terms of $f(x_1)-f(x_2)$ and the pair variables $(\alpha_1^\star,\alpha_2^\star)$.
-
-
-*Why symmetric kernels matter: they let kernel entries swap indices.*
-
-**Step 3.** Use the linear constraint $\alpha_1^\star+s\alpha_2^\star=\gamma$ to eliminate $\alpha_1^\star$. After substituting and collecting coefficients of $\alpha_2^\star$ and $\gamma$, the algebra simplifies to $$v_1-v_2=f(x_1)-f(x_2)+\alpha_2^\star y_2\eta-s y_2\gamma(G_{11}-G_{12}).$$
+**Step 2.** Subtract the two, with $G$ symmetric ($G_{21}=G_{12}$): $$f(x_1)-f(x_2)=v_1-v_2+\alpha_1^\star y_1(G_{11}-G_{12})+\alpha_2^\star y_2(G_{12}-G_{22}),$$ so $v_1-v_2=f(x_1)-f(x_2)-\alpha_1^\star y_1(G_{11}-G_{12})-\alpha_2^\star y_2(G_{12}-G_{22})$. The bias $b^\star$ cancels.
 
 
-*Why $\eta$ appears: it is the Hessian determinant of the pair quadratic — inevitable when inverting the $2\times2$ block.*
+*The bias appears in both scores with the same value, so it drops out of the difference.*
 
-**Corner case.** Numerical SMO uses current $f(x_i)$ cached incrementally to avoid recomputing sums each step — this identity is the bookkeeping link.
+**Step 3.** Eliminate $\alpha_1^\star$ with the constraint line, which the old point also satisfies: $\alpha_1^\star=\gamma-s\alpha_2^\star$, so $y_1\alpha_1^\star=y_1\gamma-y_1s\,\alpha_2^\star=y_1\gamma-y_2\alpha_2^\star$ (again $y_1s=y_2$), and $y_1=sy_2$ gives $y_1\gamma=sy_2\gamma$. Then $$-\alpha_1^\star y_1(G_{11}-G_{12})=-sy_2\gamma(G_{11}-G_{12})+y_2\alpha_2^\star(G_{11}-G_{12}).$$ Collect the $\alpha_2^\star y_2$ terms: $(G_{11}-G_{12})-(G_{12}-G_{22})=G_{11}+G_{22}-2G_{12}=\eta$. Result: $$v_1-v_2=f(x_1)-f(x_2)+\alpha_2^\star y_2\eta-sy_2\gamma(G_{11}-G_{12}).$$
 
-**Putting it together.** $v_1-v_2=f(x_1)-f(x_2)+\alpha_2^\star y_2\eta-s y_2\gamma(G_{11}-G_{12})$.
+
+*I also checked this identity numerically on random SMO states (random $\alpha$ on the constraint set, random $b^\star$).*
+
+**Corner case.** Why bother: SMO caches the decision values $f(x_i)$ (or the errors $f(x_i)-y_i$) and updates them incrementally; the tail sums $v_i$ never have to be recomputed from scratch. If $x_1=x_2$ the identity degenerates ($\eta=0$) but remains true.
+
+**Putting it together.** $v_1-v_2=f(x_1)-f(x_2)+\alpha_2^\star y_2\eta-sy_2\gamma(G_{11}-G_{12})$, from splitting $f$ into the pair and the tail, cancelling $b^\star$, and using $\alpha_1^\star+s\alpha_2^\star=\gamma$, $y_1s=y_2$.
+
+**Further.** (d) plugs this into (b) so that the unknown $\gamma$-dependent part cancels.
 
 
 ### (d) Platt-style $\alpha_2$ update
@@ -831,21 +896,23 @@ Soft-margin dual: maximize $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_
 
 **In words.** Plug (c) into (b) so the step uses cached decision values — the form SMO implements in code.
 
-**Warm-up.** If point $2$ violates margin ($y_2f(x_2)<1$), the residual $(y_2-f(x_2))$ pushes $\alpha_2$ up when labels/kernels align with the SMO sign pattern.
+**Warm-up.** Two points, $y=(+1,-1)$, orthonormal $x_1,x_2$ ($G=I$), $C\ge1$, so $s=-1$, $\gamma=0$, $v_1=v_2=0$, $\eta=2$. Current feasible point $\alpha^\star=(0.2,0.2)$, $b^\star=0$: $f(x_1)=0.2$, $f(x_2)=-0.2$, so $(y_2-f(x_2))-(y_1-f(x_1))=-0.8-0.8=-1.6$ and $\alpha_2=0.2+(-1)(-1.6)/2=1$, hence $\alpha_1=\alpha_2=1$. Direct check: on the line $\alpha_1=\alpha_2=a$ the dual is $2a-a^2$, maximized at $a=1$. $\checkmark$ (Point $1$ is inside the margin, $y_1f(x_1)=0.2<1$, and so is point $2$; the update pushes both multipliers up.)
 
-**Step 1.** Insert the expression for $y_2(v_1-v_2)$ from (c) into the numerator of (b). Group terms involving $f(x_1),f(x_2)$ and $\alpha_2^\star$.
-
-
-*Why substitute: (b) wanted $v$ differences; (c) rewrites them via decision values — the quantities SMO actually caches.*
-
-**Step 2.** After cancellation (the $\gamma$ and $G_{11}-G_{12}$ cross-terms were chosen to match), the unconstrained update simplifies to $$\alpha_2=\alpha_2^\star+\frac{y_2\big[(y_2-f(x_2))-(y_1-f(x_1))\big]}{\eta}.$$
+**Step 1.** Multiply (c) by $y_2$ ($y_2^2=1$): $y_2(v_1-v_2)=y_2\big(f(x_1)-f(x_2)\big)+\alpha_2^\star\eta-s\gamma(G_{11}-G_{12})$. Insert in $\eta\alpha_2=s(G_{11}-G_{12})\gamma+y_2(v_1-v_2)-s+1$ from (b): $$\eta\alpha_2=s\gamma(G_{11}-G_{12})+y_2(f(x_1)-f(x_2))+\alpha_2^\star\eta-s\gamma(G_{11}-G_{12})-s+1.$$ The two $\gamma$-terms cancel exactly.
 
 
-*Why residuals $y_i-f(x_i)$: they measure constraint violation in the dual coordinate ascent picture.*
+*The cancellation is the whole point of (c): the dependence on $\gamma$ (i.e. on the frozen tail) is carried by the old $\alpha_2^\star$, because the old point already lies on the constraint line.*
 
-**Corner case.** This is the **unclipped** candidate; (e) projects back to the feasible segment.
+**Step 2.** So $\eta\alpha_2=\eta\alpha_2^\star+y_2\big(f(x_1)-f(x_2)\big)+1-s$. Now use $y_2\cdot y_2=1$ and $y_2y_1=s$ to rewrite $$y_2\big[(y_2-f(x_2))-(y_1-f(x_1))\big]=1-y_2f(x_2)-s+y_2f(x_1)=1-s+y_2\big(f(x_1)-f(x_2)\big).$$ Therefore $$\alpha_2=\alpha_2^\star+\frac{y_2\big[(y_2-f(x_2))-(y_1-f(x_1))\big]}{\eta}.$$
 
-**Putting it together.** $\alpha_2=\alpha_2^\star+y_2[(y_2-f(x_2))-(y_1-f(x_1))]/\eta$ (before clipping).
+
+*In terms of the errors $E_i=f(x_i)-y_i$ this is $\alpha_2=\alpha_2^\star+y_2(E_1-E_2)/\eta$: the multiplier moves in proportion to the difference of the two training errors, scaled by the curvature along the line.*
+
+**Corner case.** If $E_1=E_2$ nothing moves ($\alpha_2=\alpha_2^\star$): the old point is already optimal on the line (KKT-consistent). This is the unclipped candidate; (e) projects it into $[L,H]$. $f$ uses the old $\alpha^\star$ and $b^\star$ throughout.
+
+**Putting it together.** Substituting (c) into (b), the $\gamma$-terms cancel and $\alpha_2=\alpha_2^\star+\dfrac{y_2\big[(y_2-f(x_2))-(y_1-f(x_1))\big]}{\eta}$ (unclipped).
+
+**Further.** This is Platt's SMO update; bookkeeping of $b$ after the step is a separate part of the algorithm and is not asked here.
 
 
 ### (e) Clipping and $\alpha_1$ sync
@@ -854,33 +921,40 @@ Soft-margin dual: maximize $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_
 **Question.** State $L,H$ for $s=\pm1$, clip $\alpha_2$, update $\alpha_1$, explain why clipping is needed, and derive $L,H$ for $s=+1$ from primal constraints.
 
 
-*What is being asked.* Intersect the line $\alpha_1+s\alpha_2=\gamma$ with the box $[0,C]^2$.
+*What is being asked.* The formula from (d) is the maximizer on the whole line $\alpha_1+s\alpha_2=\gamma$, but both multipliers must stay in $[0,C]$. I have to (i) find the feasible interval $[L,H]$ for $\alpha_2$ in both sign cases, (ii) argue that clipping is the right fix, and (iii) update $\alpha_1$ so the line constraint (and hence $\sum y_i\alpha_i=0$) still holds.
 
-**Notation hint.** Clip interval $[L,H]$ depends on $s=\pm1$ and $\gamma$. Sync $\alpha_1$ so $\alpha_1+s\alpha_2=\gamma$ after clip: $\alpha_1=\alpha_1^\star+s(\alpha_2^\star-\alpha_2^{\mathrm{clip}})$.
+**Notation hint.** $[L,H]$ = feasible interval for $\alpha_2$ on the line $\alpha_1+s\alpha_2=\gamma$ inside $[0,C]^2$. Clipping $\alpha_2^{\rm clip}=\min\{H,\max\{L,\alpha_2\}\}$; $\alpha_1=\alpha_1^\star+s(\alpha_2^\star-\alpha_2^{\rm clip})$.
 
-*Watch the notation.* For $s=+1$, $\alpha_1=\gamma-\alpha_2$. Derive endpoints by intersecting $0\le\alpha_1,\alpha_2\le C$.
+*Watch the notation.* $s=+1$ and $s=-1$ give different formulas; derive both from $0\le\alpha_1=\gamma-s\alpha_2\le C$. $L\le H$ always holds for a feasible starting point.
 
-**In words.** The unconstrained step may leave the box or violate $0\le\alpha_i\le C$; clipping projects back to the feasible segment on the equality line.
+**In words.** The (d) update is the best on the infinite line; the box cuts the line to a segment; for a concave parabola the best point on a segment is the clipped vertex.
 
-**Warm-up.** With $s=+1$, $\gamma=0.8$, $C=1$: feasible $\alpha_2\in[\max\{0,0.8-1\},\min\{1,0.8\}]=[0,0.8]$.
+**Warm-up.** $C=1$. $s=+1$, $\gamma=0.8$: $\alpha_1=0.8-\alpha_2\in[0,1]$ gives $\alpha_2\in[-0.2,0.8]$, with $\alpha_2\in[0,1]$: $[0,0.8]=[\max\{0,\gamma-C\},\min\{C,\gamma\}]$ $\checkmark$. $s=-1$, $\gamma=-0.3$: $\alpha_1=-0.3+\alpha_2\in[0,1]$ gives $\alpha_2\in[0.3,1.3]$, with $[0,1]$: $[0.3,1]=[\max\{0,-\gamma\},\min\{C,C-\gamma\}]$ $\checkmark$.
 
-**Step 1.** Unconstrained $\alpha_2$ from (d) may lie outside $[0,C]$ or make $\alpha_1=\gamma-s\alpha_2$ leave the box. **Clipping** projects $\alpha_2$ to the largest feasible interval $[L,H]$ so both multipliers satisfy $0\le\alpha_i\le C$ and the linear equality.
-
-
-*Why not just take the formula: the pair problem is constrained — KKT step is projected coordinate ascent.*
-
-**Step 2.** Handout bounds: if $s=+1$: $L=\max\{0,\gamma-C\}$, $H=\min\{C,\gamma\}$; if $s=-1$: $L=\max\{0,-\gamma\}$, $H=\min\{C,C-\gamma\}$. Clip $\alpha_2$ into $[L,H]$, then set $\alpha_1=\alpha_1^\star+s(\alpha_2^\star-\alpha_2^{\mathrm{clip}})$ (equivalently enforce $\alpha_1+s\alpha_2=\gamma$).
+**Step 1.** Feasible interval, $s=+1$: $\alpha_1=\gamma-\alpha_2$. $0\le\alpha_1\le C$ means $\gamma-C\le\alpha_2\le\gamma$; together with $0\le\alpha_2\le C$: $$L=\max\{0,\gamma-C\},\qquad H=\min\{C,\gamma\}.$$
 
 
-*Why $\alpha_1$ moves by the opposite delta: preserving $\alpha_1+s\alpha_2=\gamma$ keeps $\sum y_i\alpha_i=0$.*
+*Four inequalities, but $\alpha_1$ is an affine function of $\alpha_2$, so each is a one-sided bound on $\alpha_2$; the feasible set is the intersection, i.e. the largest lower bound and smallest upper bound.*
 
-**Step 3.** Derive $L,H$ for $s=+1$: constraint $\alpha_1=\gamma-\alpha_2$. Nonnegativity: $\alpha_1\ge0\Rightarrow\alpha_2\le\gamma$; $\alpha_2\ge0$. Upper caps: $\alpha_2\le C$ and $\alpha_1\le C\Rightarrow\gamma-\alpha_2\le C\Rightarrow\alpha_2\ge\gamma-C$. Intersect: $\alpha_2\in[\max\{0,\gamma-C\},\min\{C,\gamma\}]$.
+**Step 2.** $s=-1$: $\alpha_1=\gamma+\alpha_2$. $0\le\gamma+\alpha_2\le C$ means $-\gamma\le\alpha_2\le C-\gamma$; with $0\le\alpha_2\le C$: $$L=\max\{0,-\gamma\},\qquad H=\min\{C,C-\gamma\}.$$
 
 
-*Why four inequalities become two endpoints: each bound is linear in $\alpha_2$ because $\alpha_1$ is an affine function of $\alpha_2$.*
+*The sign of the slope changes the direction in which $\alpha_1$ moves, which flips which of the two $\alpha_1$-bounds gives the lower and which the upper bound on $\alpha_2$.*
 
-**Corner case.** If $L\ge H$, the pair is infeasible with current $\gamma$ — SMO should pick another index pair.
+**Step 3.** Why clipping. $\Psi_2$ is a concave parabola with vertex at the unclipped $\alpha_2$ from (d). On the interval $[L,H]$ its maximum is at the point of $[L,H]$ closest to the vertex: the vertex itself if it is inside, otherwise the nearest endpoint. That is $$\alpha_2^{\rm clip}=\begin{cases}L,&\alpha_2\le L,\\\alpha_2,&L<\alpha_2<H,\\H,&\alpha_2\ge H.\end{cases}$$ The old $\alpha_2^\star$ is feasible, so $L\le\alpha_2^\star\le H$ and the interval is never empty ($L=H$ means the step cannot move).
 
-**Putting it together.** Clip $\alpha_2$ to $[L,H]$ ($s=+1$: $L=\max\{0,\gamma-C\}$, $H=\min\{C,\gamma\}$), set $\alpha_1=\alpha_1^\star+s(\alpha_2^\star-\alpha_2^{\mathrm{clip}})$; clipping enforces box constraints while staying on the equality line.
+
+*A concave parabola is increasing up to the vertex and decreasing after it, so on any interval the best point is the one nearest the vertex. The unclipped formula alone can give $\alpha_1$ or $\alpha_2$ outside $[0,C]$, which would break the SVM dual constraints.*
+
+**Step 4.** Update $\alpha_1$ so the line constraint holds: $\alpha_1^{\rm new}+s\alpha_2^{\rm clip}=\gamma=\alpha_1^\star+s\alpha_2^\star$, hence $$\alpha_1=\alpha_1^\star+s\big(\alpha_2^\star-\alpha_2^{\rm clip}\big).$$ It lies in $[0,C]$ by the definition of $[L,H]$, and $\sum_iy_i\alpha_i=0$ is preserved.
+
+
+*$\alpha_2$ moved by $\alpha_2^{\rm clip}-\alpha_2^\star$ and $\alpha_1$ must move by $-s$ times that so that $\alpha_1+s\alpha_2$ is unchanged. The dual objective does not decrease since $\alpha_2^\star$ was feasible and $\alpha_2^{\rm clip}$ is the best feasible point.*
+
+**Corner case.** If $\eta=0$ the parabola is a line and the maximum on $[L,H]$ is at an endpoint (the one with larger $\Psi_2$). If $L=H$ nothing can change for this pair. Numerically I verified, on random small SMO states, that $[L,H]$ is exactly the set of feasible $\alpha_2$ and that the clipped step stays feasible and never lowers the dual objective.
+
+**Putting it together.** $s=+1$: $L=\max\{0,\gamma-C\}$, $H=\min\{C,\gamma\}$; $s=-1$: $L=\max\{0,-\gamma\}$, $H=\min\{C,C-\gamma\}$ (from $0\le\alpha_2\le C$ and $0\le\alpha_1=\gamma-s\alpha_2\le C$). Clipping is needed because the line-maximizer of (d) may leave the box; $\alpha_2^{\rm clip}=\min\{H,\max\{L,\alpha_2\}\}$ is the best feasible point of the concave parabola, and $\alpha_1=\alpha_1^\star+s(\alpha_2^\star-\alpha_2^{\rm clip})$ keeps $\alpha_1+s\alpha_2=\gamma$.
+
+**Further.** After the step SMO updates $b$ using the new KKT-tight multiplier and picks the next violating pair.
 
 

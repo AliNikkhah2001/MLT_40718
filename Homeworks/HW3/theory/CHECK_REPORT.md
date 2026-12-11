@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-11.** This self-check (same author as the answers) missed 5 WRONG and ~12 WEAK parts. Use `TA_AUDIT_2026-12-11.md`.
+
 # HW3 theory QA check report
 
 **Date:** 2026-12-09 (hard-TA re-check)  

@@ -14,7 +14,7 @@ import html
 import re
 from pathlib import Path
 
-from walkgen_common import html_text, mathjax_head, prerender_math, tex_text
+from walkgen_common import html_text, md_text, mathjax_head, prerender_math, tex_text
 from walkthrough_data import COURSE, HW, PROBLEMS, TERM
 
 try:
@@ -102,7 +102,7 @@ def emit_md() -> str:
         "",
         f"*{TERM}*",
         "",
-        INTRO,
+        md_text(INTRO),
         "",
     ]
     for prob in PROBLEMS:
@@ -111,22 +111,22 @@ def emit_md() -> str:
             "",
         ]
         if prob.get("setup"):
-            lines += [prob["setup"], ""]
+            lines += [md_text(prob["setup"]), ""]
         for part in prob["parts"]:
             p = _part_payload(prob["num"], part)
             lines += [
                 f"### ({p['id']}) {p['title']}",
                 "",
-                f"**Question.** {p['question']}",
+                f"**Question.** {md_text(p['question'])}",
                 "",
                 "**Write.**",
                 "",
             ]
             for i, step in enumerate(p["steps"], 1):
-                lines += [f"{i}. {step}", ""]
+                lines += [f"{i}. {md_text(step)}", ""]
             if p.get("note"):
-                lines += [f"*Note.* {p['note']}", ""]
-            lines += [f"**Answer.** {p['final']}", ""]
+                lines += [f"*Note.* {md_text(p['note'])}", ""]
+            lines += [f"**Answer.** {md_text(p['final'])}", ""]
     return "\n".join(lines)
 
 
@@ -255,7 +255,7 @@ def emit_html() -> str:
   </div>
   <div class="meta-bar">
     <span>{html.escape(TERM)}</span>
-    <span>31 parts · full answers · no study boxes</span>
+    <span>{sum(len(pr['parts']) for pr in PROBLEMS)} parts · full answers · no study boxes</span>
   </div>
   <nav aria-label="Contents">
     <h2>Contents</h2>

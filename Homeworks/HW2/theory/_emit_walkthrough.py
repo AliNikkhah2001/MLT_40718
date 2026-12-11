@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 from hints_data import HINTS
-from walkgen_common import PREAMBLE, html_text, mathjax_head, prerender_math, tex_text
+from walkgen_common import PREAMBLE, html_text, md_text, mathjax_head, prerender_math, tex_text
 from walkthrough_data import COURSE, HW, INTRO, PROBLEMS, TERM
 
 
@@ -38,19 +38,22 @@ MATHJAX_LOCAL = "../../assets/vendor/mathjax/es5/tex-chtml.js"
 
 
 def render_body_md(part: dict) -> str:
-    lines = [f"*What is being asked.* {part['asking']}\n"]
+    m = md_text
+    lines = [f"*What is being asked.* {m(part['asking'])}\n"]
     if part.get("notation"):
-        lines.append(f"**Notation hint.** {part['notation']}\n")
+        lines.append(f"**Notation hint.** {m(part['notation'])}\n")
     if part.get("watch"):
-        lines.append(f"*Watch the notation.* {part['watch']}\n")
+        lines.append(f"*Watch the notation.* {m(part['watch'])}\n")
     if part.get("in_words"):
-        lines.append(f"**In words.** {part['in_words']}\n")
-    lines.append(f"**Warm-up.** {part['example']}\n")
+        lines.append(f"**In words.** {m(part['in_words'])}\n")
+    lines.append(f"**Warm-up.** {m(part['example'])}\n")
     for i, step in enumerate(part["steps"], 1):
-        lines.append(f"**Step {i}.** {step['text']}")
-        lines.append(f"\n\n*{step['why']}*\n" if step.get("why") else "")
-    lines.append(f"**Corner case.** {part['corner']}\n")
-    lines.append(f"**Putting it together.** {part['final']}\n")
+        lines.append(f"**Step {i}.** {m(step['text'])}")
+        lines.append(f"\n\n*{m(step['why'])}*\n" if step.get("why") else "")
+    lines.append(f"**Corner case.** {m(part['corner'])}\n")
+    lines.append(f"**Putting it together.** {m(part['final'])}\n")
+    if part.get("further"):
+        lines.append(f"**Further.** {m(part['further'])}\n")
     return "\n".join(lines)
 
 
@@ -69,6 +72,8 @@ def render_body_tex(part: dict) -> str:
             c.append("\\why{" + tex_text(step["why"]) + "}\n")
     c.append("\\begin{cornerbox}\n" + tex_text(part["corner"]) + "\n\\end{cornerbox}\n")
     c.append("\\finalans{" + tex_text(part["final"]) + "}\n")
+    if part.get("further"):
+        c.append("\\par{\\small\\textbf{Further.}\\enspace " + tex_text(part["further"]) + "}\n")
     return "\n".join(c)
 
 
@@ -88,19 +93,21 @@ def render_body_html(part: dict) -> str:
         c.append("</div>\n")
     c.append(f'<div class="corner">{html_text(part["corner"])}</div>\n')
     c.append(f'<div class="final">{html_text(part["final"])}</div>\n')
+    if part.get("further"):
+        c.append(f'<div class="further">{html_text(part["further"])}</div>\n')
     return "".join(c)
 
 
 def emit_md() -> str:
-    out = [f"# {COURSE} — {HW} theory solutions\n", f"*{TERM}*\n", INTRO + "\n"]
+    out = [f"# {COURSE} — {HW} theory solutions\n", f"*{TERM}*\n", md_text(INTRO) + "\n"]
     for prob in PROBLEMS:
         out.append(f"\n---\n\n## Problem {prob['num']}. {prob['title']} ({prob['points']})\n")
         if prob.get("setup"):
-            out.append(prob["setup"] + "\n")
+            out.append(md_text(prob["setup"]) + "\n")
         for part in prob["parts"]:
             part = _with_hints(prob["num"], part)
             out.append(f"\n### ({part['id']}) {part['title']}\n")
-            out.append(f"\n**Question.** {part['question']}\n")
+            out.append(f"\n**Question.** {md_text(part['question'])}\n")
             out.append("\n" + render_body_md(part))
     out.append("\n")
     return "\n".join(out)
@@ -109,7 +116,7 @@ def emit_md() -> str:
 def emit_tex() -> str:
     out = [r"\documentclass[11pt,a4paper]{article}", r"\input{student-walkthrough-preamble}",
            rf"\title{{{HW} -- theory solutions\\[0.35em]\large {tex_text(COURSE)}}}",
-           r"\author{Problems 1--7}", rf"\date{{{tex_text(TERM)}}}",
+           r"\author{Problems 1--8}", rf"\date{{{tex_text(TERM)}}}",
            r"\begin{document}", r"\maketitle", r"\noindent " + tex_text(INTRO), "", r"\tableofcontents", ""]
     for prob in PROBLEMS:
         sec = f"Problem {prob['num']}. {tex_text(prob['title'])} ({prob['points']})"
@@ -170,7 +177,6 @@ def emit_html() -> str:
     <a href="../../index.html">Course</a>
     <a href="../index.html">Homeworks</a>
     <a href="./theory/MLT-HW02.pdf">HW2 PDF</a>
-    <a href="./study/hw2-theory-guide.html">Study guide</a>
     <a href="./theory-solutions.html" aria-current="page">Theory solutions</a>
     <a href="./theory-solutions-handwrite.html">Handwriting sheet</a>
     <a href="./theory/hw2-theory-qa.pdf">Solutions PDF</a>

@@ -64,9 +64,46 @@ def prose_clean(s: str) -> str:
     return "".join(out)
 
 
+_FMT = {"textbf": "B", "emph": "E", "textit": "E"}
+_FMT_RE = re.compile(r"\\(textbf|emph|textit)\{")
+
+
+def _marks(s: str) -> str:
+    """Replace \\textbf{..}/\\emph{..}/\\textit{..} (balanced braces, escaped braces skipped)
+    by control-character markers so they can be turned into HTML/Markdown emphasis."""
+    out, pos = [], 0
+    while True:
+        m = _FMT_RE.search(s, pos)
+        if not m:
+            out.append(s[pos:])
+            break
+        out.append(s[pos:m.start()])
+        depth, i = 1, m.end()
+        while i < len(s) and depth:
+            c = s[i]
+            if c == "\\":
+                i += 2
+                continue
+            depth += (c == "{") - (c == "}")
+            i += 1
+        kind = _FMT[m.group(1)]
+        out.append("\x01" + kind + _marks(s[m.end():i - 1]) + "\x02" + kind)
+        pos = i
+    return "".join(out)
+
+
 def html_text(s: str) -> str:
-    """Prose cleanup + HTML escaping (math included)."""
-    return html.escape(prose_clean(s), quote=False)
+    """Prose cleanup + HTML escaping (math included); \\textbf/\\emph become <strong>/<em>."""
+    t = html.escape(prose_clean(_marks(s)), quote=False)
+    return (t.replace("\x01B", "<strong>").replace("\x02B", "</strong>")
+             .replace("\x01E", "<em>").replace("\x02E", "</em>"))
+
+
+def md_text(s: str) -> str:
+    """Prose cleanup for Markdown output; \\textbf/\\emph become **..** / *..*."""
+    t = prose_clean(_marks(s))
+    return (t.replace("\x01B", "**").replace("\x02B", "**")
+             .replace("\x01E", "*").replace("\x02E", "*"))
 
 
 _TEX_UNI = {
