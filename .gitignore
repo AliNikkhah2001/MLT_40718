@@ -7,3 +7,6 @@ Homeworks/HW1/theory/node_modules/
 Homeworks/HW1/theory/package-lock.json
 Homeworks/*/theory/node_modules/
 Homeworks/*/theory/package-lock.json
+
+# Large local-only files (>20MB; 2026-12-12 cleanup) - kept on disk, not committed
+/Record/MLT 9-21-SAT.webm
