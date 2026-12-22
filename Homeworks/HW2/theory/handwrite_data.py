@@ -30,7 +30,7 @@ OVERRIDES = {
     },
     (1, "c"): {
         "steps": [
-            r'''Learner: $\hat a_i=\min,\ \hat b_i=\max$ of $x_i$ over positives (tightest box). Positives $\subset B^\star$, so $\hat B\subseteq B^\star$; errors $=B^\star\setminus\hat B$.''',
+            r'''Learner: $\hat a_i=\min,\ \hat b_i=\max$ of $x_i$ over positives (tightest box; output $\varnothing$ if no positive sample appears). Positives $\subset B^\star$, so $\hat B\subseteq B^\star$; errors $=B^\star\setminus\hat B$.''',
             r'''For each of the $2n$ faces choose the slab $L_j\subseteq B^\star$ at that face, with the smallest cut such that $\mathbb P(L_j)\ge\frac\varepsilon{2n}$; every strictly shorter slab has mass $<\frac\varepsilon{2n}$, so their union has mass $\le\frac\varepsilon{2n}$.''',
             r'''If every $L_j$ contains a sample point, $B^\star\setminus\hat B\subseteq\bigcup_j(\text{shorter slab }j)$, mass $\le2n\cdot\frac\varepsilon{2n}=\varepsilon$. So error $>\varepsilon$ $\Rightarrow$ some $L_j$ empty.''',
             r'''Union bound: $\mathbb P(\mathrm{err}>\varepsilon)\le2n(1-\frac\varepsilon{2n})^m\le2n\,e^{-\varepsilon m/(2n)}\le\delta\iff m\ge\frac{2n}\varepsilon\ln\frac{2n}\delta$.''',
@@ -40,7 +40,7 @@ OVERRIDES = {
     (1, "d"): {
         "steps": [
             r'''Learner: among unions of $\le p$ intervals with endpoints at \emph{positive} sample points, output one consistent with all data. One exists: shrink each true component to $[\min,\max]$ of the positives it contains.''',
-            r'''Sorted endpoints $z_1\le\dots\le z_{2q}$ ($q\le p$) give $[z_1,z_2]\cup[z_3,z_4]\cup\cdots$, so output $=\rho(S_I)$, $|I|\le2p$, $\rho$ fixed.''',
+            r'''Sorted endpoints $z_1\le\dots\le z_{2q}$ ($q\le p$) give $[z_1,z_2]\cup[z_3,z_4]\cup\cdots$, so output $=\rho(S_I)$ with $I\in\{0,1,\dots,m\}^{2p}$ an ordered $2p$-tuple allowing repeats (for singletons $[x_k,x_k]$; $0=$ unused) and $\rho$ fixed.''',
             r'''Fix $I$, condition on $S_I$: $h_I$ fixed, other $m-2p$ points i.i.d.\ independent. If $\mathrm{err}(h_I)>\varepsilon$ they are all correct w.p.\ $\le(1-\varepsilon)^{m-2p}$.''',
             r'''Union over $\le(m+1)^{2p}$ lists $I$: $\mathbb P(\mathrm{err}>\varepsilon)\le(m+1)^{2p}e^{-\varepsilon(m-2p)}$.''',
             r'''With $\ln(m+1)\le\ln\frac{4p}\varepsilon+\frac{\varepsilon(m+1)}{4p}$ this is $\le\delta$ for $m\ge4p+1+\frac{4p}\varepsilon\ln\frac{4p}\varepsilon+\frac2\varepsilon\ln\frac1\delta$.''',
@@ -57,7 +57,7 @@ OVERRIDES = {
     (2, "b"): {
         "steps": [
             r'''$\sum\sigma_i(f+g)(x_i)=\sum\sigma_i f(x_i)+\sum\sigma_i g(x_i)$.''',
-            r'''$\sup_{f,g}(\cdot)\le\sup_f\sum\sigma_i f+\sup_g\sum\sigma_i g$; equality at $(f^\star,g^\star)$.''',
+            r'''$\sup_{f,g}(\cdot)\le\sup_f\sum_i\sigma_i f(x_i)+\sup_g\sum_i\sigma_i g(x_i)$. Reverse: for any $\eta>0$, pick $f_\eta\in\mathcal F,g_\eta\in\mathcal G$ within $\eta$ of each sup; then $\sup_{f,g}\sum_i\sigma_i(f+g)(x_i)\ge\sup_f\sum_i\sigma_i f(x_i)+\sup_g\sum_i\sigma_i g(x_i)-2\eta$; let $\eta\to0^+$.''',
             r'''$\mathfrak{R}(\mathcal{F}+\mathcal{G})=\mathbb{E}_S\hat{\mathfrak{R}}_S(\mathcal{F}+\mathcal{G})$ same split.''',
         ],
     },
@@ -170,7 +170,7 @@ OVERRIDES = {
     (4, "e"): {
         "steps": [
             r'''$x_j=10^{-j}$ ($j\le m$); for $b\in\{0,1\}^m$ let $\omega=\pi(1+\sum_i(1-b_i)10^i)$.''',
-            r'''$\omega x_j=\theta_j+\pi(1-b_j)+\pi\sum_{i>j}(1-b_i)10^{i-j}$ with $\theta_j=\pi(10^{-j}+\sum_{i<j}(1-b_i)10^{i-j})\in(0,\pi)$ (since $\sum_{i<j}10^{i-j}<\tfrac19$); the last sum is a multiple of $2\pi$ ($10^{i-j}$ is a multiple of $10$).''',
+            r'''$\omega x_j=\theta_j+\pi(1-b_j)+\pi\sum_{i>j}(1-b_i)10^{i-j}$ with $\theta_j=\pi(10^{-j}+\sum_{i<j}(1-b_i)10^{i-j})\in(0,\pi)$ (since $10^{-j}+\sum_{i=1}^{j-1}10^{i-j}=\sum_{r=1}^j10^{-r}<\tfrac19$); the last sum is a multiple of $2\pi$ ($10^{i-j}$ is a multiple of $10$).''',
             r'''So $\omega x_j\equiv\theta_j\in(0,\pi)$ ($\sin>0$) if $b_j=1$ and $\equiv\theta_j+\pi\in(\pi,2\pi)$ ($\sin<0$) if $b_j=0$. All labelings, any $m$.''',
         ],
         "final": r'''$\mathrm{VCdim}(\mathcal H_{\sin})=\infty$.''',
@@ -225,7 +225,7 @@ OVERRIDES = {
     (7, "b"): {
         "steps": [
             r'''$E=\{\le1$ error slot in $S\}\subseteq\bigcup_{j=1}^\ell F_j$, $F_j=\{$all error slots except $e_j$ lie in $S'\}$. Union bound: $\mathbb P(E)\le\sum_j\mathbb P(F_j)$.''',
-            r'''$S$ is a uniform $m$-subset of the $2m$ slots, so placing the $\ell-1$ slots into $S'$ one by one: $\mathbb P(F_j)=\prod_{i=0}^{\ell-2}\frac{m-i}{2m-i}\le2^{-(\ell-1)}$ (each factor $\le\frac12$).''',
+            r'''If $\ell>m+1$, at least $\ell-m\ge2$ errors fall in $S$, so $\mathbb P(E)=0\le\ell\,2^{-(\ell-1)}$. Otherwise $1\le\ell\le m+1$: placing the $\ell-1$ slots into $S'$ one by one gives $\mathbb P(F_j)=\prod_{i=0}^{\ell-2}\frac{m-i}{2m-i}\le2^{-(\ell-1)}$ (each factor $\in[0,\tfrac12]$).''',
             r'''$\mathbb P(E)\le\ell\,2^{-(\ell-1)}$.''',
         ],
         "final": r'''$\mathbb P(\le1\text{ error on }S)\le\ell\,2^{-(\ell-1)}$.''',
@@ -245,7 +245,7 @@ OVERRIDES = {
             r'''Let $\varepsilon_0=\frac2m\bigl(d\log_2\frac{2em}d+\log_2\frac{8m}\delta\bigr)$. Then $8m\,\Pi(2m)\,2^{-m\varepsilon_0/2}\le\delta$.''',
             r'''If $\varepsilon_0\ge1$ the claim $R\le1\le\varepsilon_0$ is trivial; else $m\varepsilon_0\ge2(2.4+3)\ge8$ and (c) gives: w.p. $\ge1-\delta$ all $h$ with $\hat R_S\le\frac1m$ have $R(h)\le\varepsilon_0$.''',
             r'''$\log_2\frac{2em}d\le2\log_2\frac{em}d$; $d\ln\frac{em}d\ge\ln(em)$ ($f'=\ln\frac md\ge0$) gives $\log_2(8m)\le3d\log_2\frac{em}d$.''',
-            r'''So $\varepsilon_0\le\frac{10\,d\log_2(em/d)+2\log_2(1/\delta)}m=C\,\frac{d\log(em/d)+\log(1/\delta)}m$ with $C=10/\ln2$.''',
+            r'''So $\varepsilon_0\le\frac{10\,d\log_2(em/d)+2\log_2(1/\delta)}m\le C\,\frac{d\log(em/d)+\log(1/\delta)}m$ with $C=10/\ln2$.''',
         ],
         "final": r'''$R(h)\le C\,\frac{d\log(em/d)+\log(1/\delta)}m$ for all $h$ with $\hat R_S(h)\le\frac1m$, w.p. $\ge1-\delta$.''',
     },
@@ -261,7 +261,7 @@ OVERRIDES = {
     },
     (8, "b"): {
         "steps": [
-            r'''Suppose $A$ PAC-learns $\{0,1\}^{\mathcal X}$: for $\varepsilon=\frac1{10}$, $\delta=\frac1{10}$ it uses $m_0$ samples ($\mathbb P[\ell_D>\varepsilon]\le\delta$ for all realizable $D$). $\mathcal X$ infinite $\Rightarrow|\mathcal X|\ge2m_0$.''',
+            r'''Suppose $A$ PAC-learns $\{0,1\}^{\mathcal X}$: for $\varepsilon=\frac1{10}$, $\delta=\frac1{10}$ it uses $m_0$ samples ($\mathbb P[\ell_D>\varepsilon]\le\delta$ for all realizable $D$). $\mathcal X$ infinite $\Rightarrow$ pick finite $C\subseteq\mathcal X$ with $|C|=2m_0$ (zero probability outside $C$, extend $f$ arbitrarily to $\mathcal X$).''',
             r'''By (a) $\exists D$ realizable with $\mathbb P[\ell_D(A(S))\ge\frac18]\ge\frac17$. As $\frac18>\varepsilon$, $\{\ell_D\ge\frac18\}\subseteq\{\ell_D>\varepsilon\}$, so $\frac17\le\delta=\frac1{10}$: contradiction. So not PAC-learnable (same for any $\varepsilon<\frac18,\delta<\frac17$).''',
             r'''No contradiction with practice: NFL is worst case over all $(D,f)$; networks use inductive bias (architecture, SGD implicit regularization), real data are structured, and capacity-based bounds are not what explains generalization (norm/margin/PAC-Bayes/stability are).''',
         ],

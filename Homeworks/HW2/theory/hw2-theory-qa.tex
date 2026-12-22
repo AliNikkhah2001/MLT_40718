@@ -155,7 +155,7 @@ In words: each coordinate is an interval-learning problem glued together. A bad 
 $n=2$, true box $[0,4]\times[0,3]$, positives at $(1,1),(3,2),(2,2.5)$. The tightest box is $[1,3]\times[1,2.5]$. It sits inside the true box, so all its mistakes are positives in the four L-shaped strips between the boxes.
 \end{exbox}
 
-\stephead{Step 1} $h_{\mathbf a,\mathbf b}(x)=\mathbf{1}\{\forall i:\ a_i\le x_i\le b_i\}$. \textbf{Learner:} $\hat a_i=\min\{x_i:(x,1)\in S\}$, $\hat b_i=\max\{x_i:(x,1)\in S\}$ (tightest box around the positives). All positives lie in $B^\star$, so $\hat B\subseteq B^\star$: $\hat B$ has no false positives and its errors are $B^\star\setminus\hat B$.
+\stephead{Step 1} $h_{\mathbf a,\mathbf b}(x)=\mathbf{1}\{\forall i:\ a_i\le x_i\le b_i\}$. \textbf{Learner:} $\hat a_i=\min\{x_i:(x,1)\in S\}$, $\hat b_i=\max\{x_i:(x,1)\in S\}$ (tightest box around the positives; output $\varnothing$ if no positive sample appears). All positives lie in $B^\star$, so $\hat B\subseteq B^\star$: $\hat B$ has no false positives and its errors are $B^\star\setminus\hat B$.
 
 \why{It is the smallest box containing every positive I saw, and it is inside the truth because the positives are.}
 
@@ -210,7 +210,7 @@ $p=2$, true set $[0,1]\cup[3,4]$. Positives at $0.2,0.9,3.1,3.5$; negatives at $
 
 \why{Shrinking an interval to the extreme positives it contains never uncovers a positive and never gains a negative.}
 
-\stephead{Step 2} \textbf{It is pinned by $\le2p$ sample points.} Sort the endpoints $z_1\le z_2\le\dots\le z_{2q}$ ($q\le p$); the intervals are $[z_1,z_2],[z_3,z_4],\dots$ (disjoint after merging; a single point is $[z,z]$). List the endpoints with repetition (a one-point interval $[z,z]$ lists $z$ twice), so the output is $\rho(S_I)$ with $I$ a list of $\le2p$ sample indices and $\rho$ a fixed deterministic map (sort the listed points and pair them two by two).
+\stephead{Step 2} \textbf{It is pinned by $\le2p$ sample points.} Sort the endpoints $z_1\le z_2\le\dots\le z_{2q}$ ($q\le p$); the intervals are $[z_1,z_2],[z_3,z_4],\dots$ (disjoint after merging; a single point is $[z,z]$). List the endpoints with repetition (a one-point interval $[z,z]$ lists $z$ twice), so the output is $\rho(S_I)$ with $I\in\{0,1,\dots,m\}^{2p}$ an ordered $2p$-tuple of sample indices allowing repeats (for singletons $[x_k,x_k]$, with $0$ for unused slots) and $\rho$ a fixed deterministic map (sort the listed points and pair them two by two).
 
 \why{This is the compression property: knowing the $\le2p$ endpoints is enough to rebuild the hypothesis.}
 
@@ -233,7 +233,7 @@ $p$ is only an upper bound on the number of intervals; fewer is fine (unused end
 \end{hwsolbox}
 
 \section*{Problem 2. Rademacher complexity: thresholds, monotonicity, intervals (15 (+5 bonus))}\addcontentsline{toc}{section}{Problem 2. Rademacher complexity: thresholds, monotonicity, intervals (15 (+5 bonus))}
-Finite classes $\mathcal{F},\mathcal{G}$ on $\mathcal{X}$; empirical Rademacher $\hat{\mathfrak{R}}_S(\mathcal{F})=\frac1m\mathbb{E}_\sigma\sup_{f\in\mathcal{F}}\sum_i\sigma_i f(x_i)$. On $\mathcal{X}=[n]$, $S=(1,\ldots,n)$, thresholds $f_t(x)=\mathbf{1}\{x\le t\}$, monotone $\mathcal{M}$, intervals $\mathcal{I},\mathcal{I}_k$.
+Nonempty classes $\mathcal{F},\mathcal{G}$ on $\mathcal{X}$ with finite empirical Rademacher complexities; empirical Rademacher $\hat{\mathfrak{R}}_S(\mathcal{F})=\frac1m\mathbb{E}_\sigma\sup_{f\in\mathcal{F}}\sum_i\sigma_i f(x_i)$. On $\mathcal{X}=[n]$, $S=(1,\ldots,n)$, thresholds $f_t(x)=\mathbf{1}\{x\le t\}$, monotone $\mathcal{M}$, intervals $\mathcal{I},\mathcal{I}_k$.
 
 \subsection*{(a) Convex hull}\addcontentsline{toc}{subsection}{(a) Convex hull}
 \begin{hwqbox}
@@ -311,7 +311,7 @@ One point, $\mathcal{F}=\{0,1\}$, $\mathcal{G}=\{0,1\}$: $\sup_{f+g}\sigma(f+g)=
 
 \why{Sup of a sum is at most sum of sups (always).}
 
-\stephead{Step 2} Reverse inequality: pick $f^\star,g^\star$ attaining (or $\varepsilon$-attaining) each sup separately; $f^\star+g^\star\in\mathcal{F}+\mathcal{G}$ gives \[\sup_{f,g}\sum\sigma_i(f+g)(x_i)\ge\sum\sigma_i f^\star(x_i)+\sum\sigma_i g^\star(x_i).\] Hence equality for each $\sigma$. Take $\mathbb{E}_\sigma$ of both sides and divide by $m$.
+\stephead{Step 2} Reverse inequality: for any $\eta>0$, choose $f_\eta\in\mathcal{F}$ and $g_\eta\in\mathcal{G}$ with $\sum_i\sigma_i f_\eta(x_i)\ge\sup_{f\in\mathcal{F}}\sum_i\sigma_i f(x_i)-\eta$ and $\sum_i\sigma_i g_\eta(x_i)\ge\sup_{g\in\mathcal{G}}\sum_i\sigma_i g(x_i)-\eta$. Since $f_\eta+g_\eta\in\mathcal{F}+\mathcal{G}$, \[\sup_{f,g}\sum_i\sigma_i(f+g)(x_i)\ge\sup_f\sum_i\sigma_i f(x_i)+\sup_g\sum_i\sigma_i g(x_i)-2\eta.\] Letting $\eta\to0^+$ gives equality for every $\sigma$. Take $\mathbb{E}_\sigma$ of both sides and divide by $m$.
 
 \why{Independence of choice of $f$ and $g$ in the Cartesian product class.}
 
@@ -320,7 +320,7 @@ One point, $\mathcal{F}=\{0,1\}$, $\mathcal{G}=\{0,1\}$: $\sup_{f+g}\sigma(f+g)=
 \why{Empirical equality for every $S$ implies equality of expectations.}
 
 \begin{cornerbox}
-The classes are finite, so every supremum above is a maximum. For infinite classes use $\epsilon$-near maximizers and let $\epsilon\to0$; the identity is unchanged.
+Because $\mathcal{F},\mathcal{G}$ are only assumed nonempty with finite empirical Rademacher complexities (not necessarily finite classes), the $\eta$-optimal argument avoids assuming the suprema are attained.
 \end{cornerbox}
 
 \finalans{$\hat{\mathfrak{R}}_S(\mathcal{F}+\mathcal{G})=\hat{\mathfrak{R}}_S(\mathcal{F})+\hat{\mathfrak{R}}_S(\mathcal{G})$ and the same for $\mathfrak{R}$.}
@@ -522,7 +522,7 @@ Do not use $\max_t|W_t|$: that is a different (larger) quantity. Sanity check at
 \end{hwsolbox}
 
 \section*{Problem 3. Boolean combinations and tree cuts (15)}\addcontentsline{toc}{section}{Problem 3. Boolean combinations and tree cuts (15)}
-Finite classes $\mathcal{S}_i$ with VC dims $d_i$; Boolean operations build $\mathcal{T}$. Tree $T=(V,E)$ with root $r$, $\ge3$ leaves; classes $\mathcal{F},\mathcal{A}_k,\mathcal{B}_k$ from edge cuts.
+Nonempty classes $\mathcal{S}_i$ with finite VC dims $d_i$; Boolean operations build $\mathcal{T}$. Tree $T=(V,E)$ with root $r$, $\ge3$ leaves; classes $\mathcal{F},\mathcal{A}_k,\mathcal{B}_k$ from edge cuts.
 
 \subsection*{(a) Growth function product}\addcontentsline{toc}{subsection}{(a) Growth function product}
 \begin{hwqbox}
@@ -963,7 +963,7 @@ $m=2$, $x_1=\tfrac1{10},x_2=\tfrac1{100}$. Labeling $(b_1,b_2)=(0,1)$: $\omega=\
 
 \why{Each point $x_j$ sees the terms with $i>j$ as full multiples of $2\pi$ and the terms with $i<j$ as small corrections.}
 
-\stephead{Step 2} Compute $\omega x_j=\pi\,10^{-j}+\pi\sum_{i<j}(1-b_i)10^{i-j}+\pi(1-b_j)+\pi\sum_{i>j}(1-b_i)10^{i-j}$. The last sum is $\pi$ times a multiple of $10$, i.e.\ a multiple of $2\pi$, and disappears mod $2\pi$. The first two terms equal $\theta_j:=\pi\bigl(10^{-j}+\sum_{i<j}(1-b_i)10^{i-j}\bigr)\in\bigl(0,\pi(\tfrac1{10}+\tfrac19)\bigr)\subset(0,\pi)$. So $\omega x_j\equiv\theta_j+\pi(1-b_j)\pmod{2\pi}$.
+\stephead{Step 2} Compute $\omega x_j=\pi\,10^{-j}+\pi\sum_{i<j}(1-b_i)10^{i-j}+\pi(1-b_j)+\pi\sum_{i>j}(1-b_i)10^{i-j}$. The last sum is $\pi$ times a multiple of $10$, i.e.\ a multiple of $2\pi$, and disappears mod $2\pi$. The first two terms equal $\theta_j:=\pi\bigl(10^{-j}+\sum_{i<j}(1-b_i)10^{i-j}\bigr)$; since $0<10^{-j}+\sum_{i=1}^{j-1}10^{i-j}=\sum_{r=1}^{j}10^{-r}<\tfrac19$, we have $\theta_j\in(0,\pi/9)\subset(0,\pi)$. So $\omega x_j\equiv\theta_j+\pi(1-b_j)\pmod{2\pi}$.
 
 \why{$\sum_{i<j}10^{i-j}<\tfrac19$, so $\theta_j$ stays strictly inside $(0,\pi)$.}
 
@@ -1301,7 +1301,7 @@ $m=2$, $\ell=2$ (four slots, two errors): $\binom42=6$ splits; both errors in $S
 
 \why{Union bound over the choice of the ``one allowed'' error; the events overlap, so only $\le$.}
 
-\stephead{Step 2} Compute $\mathbb P(F_j)$ for $\ell-1$ fixed slots. Place them one at a time: the first lies in $S'$ with probability $\frac m{2m}$, the second (given the first) with $\frac{m-1}{2m-1}$, and so on: \[\mathbb P(F_j)=\prod_{i=0}^{\ell-2}\frac{m-i}{2m-i}\le\Bigl(\frac12\Bigr)^{\ell-1},\] since $\frac{m-i}{2m-i}\le\frac12$ for $i\ge0$ (cross-multiply: $2m-2i\le2m-i$). (If $\ell-1>m$ this probability is $0$.)
+\stephead{Step 2} Compute $\mathbb P(F_j)$ for $\ell-1$ fixed slots. Place them one at a time: the first lies in $S'$ with probability $\frac m{2m}$, the second (given the first) with $\frac{m-1}{2m-1}$, and so on: \[\mathbb P(F_j)=\prod_{i=0}^{\ell-2}\frac{m-i}{2m-i}\le\Bigl(\frac12\Bigr)^{\ell-1},\] since $\frac{m-i}{2m-i}\le\frac12$ for $i\ge0$ (cross-multiply: $2m-2i\le2m-i$). (If $\ell>m+1$, at least $\ell-m\ge2$ errors must fall in $S$, so $\mathbb P(E)=0\le\ell\,2^{-(\ell-1)}$ trivially.)
 
 \why{Sampling without replacement: each placement is at most as likely as a fair coin. This is exactly what is wrong with the i.i.d.-coin chain $(\ell+1)2^{-\ell}$ one sometimes sees: the split is a uniform $m$-subset, not independent coins.}
 
@@ -1399,7 +1399,7 @@ $d=10$, $m=1000$, $\delta=0.05$: $d\log_2(2em/d)=10\log_2(543.7)\approx90.9$ and
 
 \why{Both conditions of (c), $m\varepsilon\ge8$ and $\varepsilon<1$, are checked.}
 
-\stephead{Step 3} \textbf{Simplify.} $\log_2\frac{2em}d=1+\log_2\frac{em}d\le2\log_2\frac{em}d$ because $\frac{em}d\ge e>2$. Also $f(d)=d\ln(em/d)$ is increasing for $d\le m$ ($f'=\ln(m/d)\ge0$), so $d\ln\frac{em}d\ge\ln(em)$ and $\log_2(8m)=3+\log_2m\le3\log_2(em)\le3d\log_2\frac{em}d$. Hence \[\varepsilon_0\le\frac2m\Bigl(2d\log_2\tfrac{em}d+3d\log_2\tfrac{em}d+\log_2\tfrac1\delta\Bigr)\le\frac{10\,d\log_2(em/d)+2\log_2(1/\delta)}m.\] With $\log_2x=\ln x/\ln2$: $R(h)\le C\,\frac{d\log(em/d)+\log(1/\delta)}m$ with $C=10/\ln2<15$.
+\stephead{Step 3} \textbf{Simplify.} $\log_2\frac{2em}d=1+\log_2\frac{em}d\le2\log_2\frac{em}d$ because $\frac{em}d\ge e>2$. Also $f(d)=d\ln(em/d)$ is increasing for $d\le m$ ($f'=\ln(m/d)\ge0$), so $d\ln\frac{em}d\ge\ln(em)$ and $\log_2(8m)=3+\log_2m\le3\log_2(em)\le3d\log_2\frac{em}d$. Hence \[\varepsilon_0\le\frac2m\Bigl(2d\log_2\tfrac{em}d+3d\log_2\tfrac{em}d+\log_2\tfrac1\delta\Bigr)\le\frac{10\,d\log_2(em/d)+2\log_2(1/\delta)}m.\] With $\log_2x=\ln x/\ln2$ and $\frac{2}{\ln2}\le\frac{10}{\ln2}$: $\varepsilon_0\le\frac{10\,d\log_2(em/d)+2\log_2(1/\delta)}m\le C\,\frac{d\log(em/d)+\log(1/\delta)}m$ with $C=10/\ln2<15$, giving $R(h)\le C\,\frac{d\log(em/d)+\log(1/\delta)}m$.
 
 \why{Absorb the $\log m$ from the factor $8m$ into $d\log(em/d)$ (possible because $d\ge1$).}
 
@@ -1492,7 +1492,7 @@ In words: for every sample size there is a world defeating the learner; practice
 Take $\varepsilon=\tfrac1{10}$ and $\delta=\tfrac1{10}$ (any $\varepsilon<\tfrac18$, $\delta<\tfrac17$ works): a learner with sample size $m$ would need $\mathbb P[\ell_D(A(S))>\varepsilon]\le\delta$ for all realizable $D$. But $\{\ell_D\ge\tfrac18\}\subseteq\{\ell_D>\varepsilon\}$ has probability $\ge\tfrac17>\delta$ by (a), for every $m$.
 \end{exbox}
 
-\stephead{Step 1} \textbf{Not PAC-learnable.} Suppose some algorithm $A$ PAC-learns $\{0,1\}^{\mathcal X}$ with sample size $m_0=m(\varepsilon,\delta)$, where $\varepsilon=\tfrac1{10}<\tfrac18$ and $\delta=\tfrac1{10}<\tfrac17$. Since $\mathcal X$ is infinite, $|\mathcal X|\ge2m_0$. By (a) (with $m=m_0$) there is a realizable $D$ with $\mathbb P_S[\ell_D(A(S))\ge\tfrac18]\ge\tfrac17$. The event $\{\ell_D(A(S))\ge\tfrac18\}$ is contained in $\{\ell_D(A(S))>\varepsilon\}$ (as $\tfrac18>\varepsilon$), and PAC-learnability requires the latter to have probability $\le\delta<\tfrac17$. So $\tfrac17\le\mathbb P[\ell_D\ge\tfrac18]\le\delta<\tfrac17$. Contradiction; so no algorithm learns $\{0,1\}^{\mathcal X}$, whatever the sample size. (Equivalent to $\mathrm{VCdim}=\infty$ by the fundamental theorem.)
+\stephead{Step 1} \textbf{Not PAC-learnable.} Suppose some algorithm $A$ PAC-learns $\{0,1\}^{\mathcal X}$ with sample size $m_0=m(\varepsilon,\delta)$, where $\varepsilon=\tfrac1{10}<\tfrac18$ and $\delta=\tfrac1{10}<\tfrac17$. Since $\mathcal X$ is infinite, pick a finite subset $C\subseteq\mathcal X$ of size $|C|=2m_0$. Applying (a) on $C$ (with $m=m_0$, assigning zero probability outside $C$ and extending the target $f$ arbitrarily to $\mathcal X$) yields a realizable distribution $D$ on $\mathcal X\times\{0,1\}$ with $\mathbb P_S[\ell_D(A(S))\ge\tfrac18]\ge\tfrac17$. The event $\{\ell_D(A(S))\ge\tfrac18\}$ is contained in $\{\ell_D(A(S))>\varepsilon\}$ (as $\tfrac18>\varepsilon$), and PAC-learnability requires the latter to have probability $\le\delta<\tfrac17$. So $\tfrac17\le\mathbb P[\ell_D\ge\tfrac18]\le\delta<\tfrac17$. Contradiction; so no algorithm learns $\{0,1\}^{\mathcal X}$, whatever the sample size. (Equivalent to $\mathrm{VCdim}=\infty$ by the fundamental theorem.)
 
 \why{PAC learnability asks for a finite $m(\varepsilon,\delta)$ working for all $D$; NFL gives for each $m$ a $D$ that defeats it; infinite $\mathcal X$ makes the condition $m\le|\mathcal X|/2$ hold for every $m$.}
 
